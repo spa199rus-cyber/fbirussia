@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Федерация Бильярдного Искусства (ФБИ)</title>
+  <meta name="description" content="Федерация Бильярдного Искусства (ФБИ) — организация любительских турниров по русскому бильярду, единый спортивный регламент, медиапроект «1 стол» и консалтинг бильярдных клубов." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #071912;
+      --bg-surface: #0b241a;
+      --bg-card: #0f2e22;
+      --bg-card-hover: #143a2b;
+      --gold: #d4af37;
+      --gold-soft: #e6cb72;
+      --gold-dim: rgba(212, 175, 55, 0.28);
+      --text-main: #f3f5f4;
+      --text-muted: #a6b7af;
+      --border: rgba(212, 175, 55, 0.22);
+      --radius: 16px;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #103828 0%, var(--bg-deep) 55%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.01em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 25, 18, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.45));
+    }
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    nav a {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--gold-soft); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37, #b58d24);
+      color: #071912;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
+    }
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-soft);
+      border-color: var(--gold-dim);
+    }
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--gold);
+    }
+    .btn-sm {
+      padding: 8px 15px;
+      font-size: 0.84rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-logo {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      margin: 0 auto 22px;
+      display: block;
+      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.6));
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-dim);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-soft);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.1;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 30px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+    }
+    .section-head {
+      margin-bottom: 34px;
+    }
+    .section-kicker {
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.85rem, 3.5vw, 2.6rem);
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 720px;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-surface) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      font-size: 1.5rem;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
+    }
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Org Committee */
+    .org-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .org-role {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .org-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+
+    /* Tournament Card */
+    .t-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .t-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .pill-live { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .pill-soon { background: rgba(212, 175, 55, 0.16); color: var(--gold-soft); border: 1px solid var(--gold-dim); }
+    .pill-past { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.28); }
+
+    .t-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin: 12px 0;
+      font-size: 0.9rem;
+    }
+    .t-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.16);
+    }
+    .t-list span:first-child { color: var(--text-muted); }
+    .t-list span:last-child { color: #ffffff; font-weight: 500; text-align: right; }
+
+    .reglament-bar {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: rgba(212, 175, 55, 0.07);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+    }
+
+    /* Media 1 Stol */
+    .media-box {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .media-logo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .media-logo-wrap img {
+      width: 210px;
+      height: 210px;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.6));
+    }
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    /* Contacts */
+    .email-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+    }
+    .email-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--gold-soft);
+      word-break: break-all;
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 0;
+      background: #05120d;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-brand img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 12, 8, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 820px;
+      max-height: 88vh;
+      background: var(--bg-surface);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-deep);
+    }
+    .modal-header h3 {
+      font-size: 1.45rem;
+      color: var(--gold-soft);
+    }
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      font-size: 0.94rem;
+      color: #dbe3df;
+    }
+    .modal-body h4 {
+      color: var(--gold-soft);
+      margin: 18px 0 8px;
+      font-size: 1.05rem;
+    }
+    .modal-body p, .modal-body li {
+      margin-bottom: 8px;
+      color: var(--text-muted);
+    }
+    .modal-body ul {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+    .modal-footer {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background: var(--bg-deep);
+    }
+
+    @media (max-width: 840px) {
+      nav { display: none; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .media-box { grid-template-columns: 1fr; text-align: center; }
+      .social-row { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER (без упоминания доменного имени) -->
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <img src="logo-fbi.png" alt="Герб ФБИ" />
+        <div>
+          <div class="brand-title">Федерация Бильярдного Искусства</div>
+          <div class="brand-sub">Официальный портал ФБИ</div>
+        </div>
+      </a>
+      <nav>
+        <a href="#about">О Федерации</a>
+        <a href="#tournaments">Турниры</a>
+        <a href="#media">1 стол</a>
+        <a href="#clubs">Для клубов</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="#contacts" class="btn btn-gold btn-sm">Связаться</a>
+    </div>
+  </header>
+
+  <!-- HERO (без 4 карточек в начале) -->
+  <section class="hero">
+    <div class="container">
+      <img src="logo-fbi.png" alt="Федерация Бильярдного Искусства" class="hero-logo" />
+      <div class="hero-badge">Русский бильярд • Москва</div>
+      <h1>Федерация Бильярдного Искусства</h1>
+      <p>
+        Любительские турниры по русскому бильярду, единый спортивный регламент,
+        освещение матчей в рамках медиапроекта «1 стол» и профессиональный консалтинг бильярдных клубов.
+      </p>
+      <div class="hero-actions">
+        <a href="#tournaments" class="btn btn-gold">Турниры и Положения</a>
+        <button type="button" class="btn btn-outline" onclick="openDocModal('reglament')">Единый регламент ФБИ</button>
+        <a href="#clubs" class="btn btn-outline">Партнёрам и клубам</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- О ФЕДЕРАЦИИ (без 3 карточек миссии, без стандарта площадки, без главного судьи) -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">О Федерации</div>
+        <h2>Структура и Оргкомитет ФБИ</h2>
+        <p>
+          Федерация Бильярдного Искусства объединяет любителей русского бильярда,
+          организует регулярные турниры различных форматов и выстраивает системную работу с бильярдными клубами.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card org-card">
+          <div class="org-role">Президент ФБИ</div>
+          <div class="org-name">Колобов Антон Николаевич</div>
+          <p>Основатель Федерации Бильярдного Искусства, развитие турнирной системы, медиапроекта «1 стол» и партнёрских программ с клубами.</p>
+        </div>
+        <div class="card org-card">
+          <div class="org-role">Оргкомитет турниров</div>
+          <div class="org-name">Алексеев Андрей Олегович</div>
+          <p>Соорганизатор турнирных серий, координация игровых площадок и взаимодействие с участниками соревнований.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ТУРНИРЫ И ПОЛОЖЕНИЯ -->
+  <section id="tournaments">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Календарь и документы</div>
+        <h2>Турниры и Положения ФБИ</h2>
+        <p>Актуальные, предстоящие и прошедшие соревнования. Вы можете открыть Положение любого турнира и ознакомиться с Единым спортивным регламентом Федерации.</p>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Все турниры</button>
+        <button class="filter-btn" data-filter="live">Идущие</button>
+        <button class="filter-btn" data-filter="soon">Анонсы</button>
+        <button class="filter-btn" data-filter="past">Прошедшие</button>
+      </div>
+
+      <div class="grid-2" id="tournamentsGrid">
+        <!-- 1. Осенний марафон 2026 -->
+        <div class="card t-card" data-status="live">
+          <div>
+            <div class="t-meta-top">
+              <span class="pill pill-live">Идёт сейчас</span>
+              <span style="color: var(--text-muted); font-size: 0.84rem;">30 окт — 28 ноя 2026</span>
+            </div>
+            <h3 style="margin-top: 12px;">«Осенний марафон 2026»</h3>
+            <p>Любительский турнир в клубе «ВАДА» (Москва). Групповой этап с системой гандикапов и плей-офф ТОП-8 по сквозному рейтингу.</p>
+            <ul class="t-list">
+              <li><span>Площадка</span><span>Клуб «ВАДА», Москва</span></li>
+              <li><span>Дисциплина</span><span>Московская / Свободная пирамида</span></li>
+              <li><span>Финал</span><span>28 ноября 2026 г.</span></li>
+              <li><span>Оргвзнос</span><span>4 000 ₽</span></li>
+            </ul>
+          </div>
+          <div>
+            <button type="button" class="btn btn-gold btn-sm" onclick="openDocModal('autumn2026')">Читать Положение</button>
+          </div>
+        </div>
+
+        <!-- 2. Кубок одного дня -->
+        <div class="card t-card" data-status="soon">
+          <div>
+            <div class="t-meta-top">
+              <span class="pill pill-soon">Анонс • Блиц</span>
+              <span style="color: var(--text-muted); font-size: 0.84rem;">16 участников</span>
+            </div>
+            <h3 style="margin-top: 12px;">«Кубок одного дня»</h3>
+            <p>Динамичный турнир выходного дня с освещением матчей каналом «1 стол».</p>
+            <ul class="t-list">
+              <li><span>Формат</span><span>Олимпийка до 2-х поражений</span></li>
+              <li><span>Дисциплина</span><span>Свободная пирамида 75 мин</span></li>
+              <li><span>Медиа</span><span>Прямой эфир «1 стол»</span></li>
+              <li><span>Статус</span><span>Формирование списка игроков</span></li>
+            </ul>
+          </div>
+          <div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openDocModal('oneday')">Читать Положение</button>
+          </div>
+        </div>
+
+        <!-- 3. Зимний марафон 2027 -->
+        <div class="card t-card" data-status="soon">
+          <div>
+            <div class="t-meta-top">
+              <span class="pill pill-soon">Анонс • Сезон</span>
+              <span style="color: var(--text-muted); font-size: 0.84rem;">Зима 2027</span>
+            </div>
+            <h3 style="margin-top: 12px;">«Зимний марафон 2027»</h3>
+            <p>Открытая серия длительного формата с гибким расписанием встреч и рейтинговым зачётом ФБИ.</p>
+            <ul class="t-list">
+              <li><span>Формат</span><span>Групповой этап + Плей-офф</span></li>
+              <li><span>Столы</span><span>12 футов (русский бильярд)</span></li>
+              <li><span>Статус</span><span>Предварительная регистрация</span></li>
+            </ul>
+          </div>
+          <div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openDocModal('winter2027')">Читать Положение</button>
+          </div>
+        </div>
+
+        <!-- 4. Прошедший турнир -->
+        <div class="card t-card" data-status="past">
+          <div>
+            <div class="t-meta-top">
+              <span class="pill pill-past">Завершён</span>
+              <span style="color: var(--text-muted); font-size: 0.84rem;">Лето 2026</span>
+            </div>
+            <h3 style="margin-top: 12px;">«Летний кубок открытия 2026»</h3>
+            <p>Стартовый любительский турнир серии с солидарным судейством и памятными наградами каждому участнику.</p>
+            <ul class="t-list">
+              <li><span>Площадка</span><span>Клуб «ВАДА», Москва</span></li>
+              <li><span>Дисциплина</span><span>Московская пирамида</span></li>
+              <li><span>Статус</span><span>Итоги подведены</span></li>
+            </ul>
+          </div>
+          <div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openDocModal('summer2026')">Читать Положение</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="reglament-bar">
+        <div>
+          <h3 class="serif" style="font-size: 1.5rem; color: var(--gold-soft); margin-bottom: 4px;">Единый спортивный регламент ФБИ (Версия 1.4)</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">Базовый документ Федерации: правила допуска, медиаправа, судейство, дисциплина и целевое назначение взносов.</p>
+        </div>
+        <button type="button" class="btn btn-gold" onclick="openDocModal('reglament')">Открыть Регламент</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- МЕДИАПРОЕКТ 1 СТОЛ (без блока главный стол турнира, без плеера, с оригинальным логотипом) -->
+  <section id="media">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Информационное сопровождение</div>
+        <h2>Медиапроект «1 стол»</h2>
+      </div>
+
+      <div class="card media-box">
+        <div class="media-logo-wrap">
+          <img src="logo-1stol.png" alt="Логотип 1 стол" />
+        </div>
+        <div>
+          <h3>Атмосфера русского бильярда в кадре</h3>
+          <p>
+            Съёмка решающих партий, прямые трансляции и динамичные нарезки лучших шаров с турниров ФБИ.
+            Каждый участник соревнований становится героем спортивного эфира.
+          </p>
+          <div class="social-row">
+            <a href="https://t.me/+ojAK_Wuala1hNGY6" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Telegram-чат</a>
+            <a href="https://www.youtube.com/@1СТОЛ" target="_blank" rel="noopener" class="btn btn-outline btn-sm">YouTube «1 СТОЛ»</a>
+            <a href="https://www.tiktok.com/@sanusperaquamspa?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" class="btn btn-outline btn-sm">TikTok</a>
+            <a href="#" id="vkLinkMedia" target="_blank" rel="noopener" class="btn btn-outline btn-sm">ВКонтакте</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ДЛЯ ВЛАДЕЛЬЦЕВ КЛУБОВ (B2B) -->
+  <section id="clubs">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Сотрудничество B2B</div>
+        <h2>Для владельцев бильярдных клубов</h2>
+        <p>Помогаем бильярдным площадкам увеличивать загрузку столов, формировать активное игровое сообщество и грамотно запускать новые залы.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Турниры «под ключ»</h3>
+          <p>
+            Берём на себя полный цикл проведения любительских соревнований на вашей площадке:
+            разработка Положения, сбор участников, ведение турнирных таблиц, награждение и медийное освещение матчей каналом «1 стол».
+            Игроки не только играют матчи, но и регулярно приходят в клуб на тренировки между турами.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Консалтинг клубов</h3>
+          <p>
+            Сопровождение при открытии нового бильярдного клуба: подбор помещения, зонирование зала, подбор оборудования, сукна, шаров и освещения.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ (без формы обращения, с почтой manager.ofd@gmail.com) -->
+  <section id="contacts">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Обратная связь</div>
+        <h2>Контакты Оргкомитета ФБИ</h2>
+        <p>По вопросам участия в турнирах, партнёрства с бильярдными клубами и консалтинга свяжитесь с нами удобным способом.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Электронная почта</h3>
+          <p>Официальные обращения, предложения о сотрудничестве и запросы от владельцев клубов.</p>
+          <div class="email-box">
+            <a href="mailto:manager.ofd@gmail.com" class="email-text">manager.ofd@gmail.com</a>
+            <button type="button" class="btn btn-outline btn-sm" id="copyEmailBtn" onclick="copyEmail()">Скопировать</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Официальные площадки</h3>
+          <p>Анонсы ближайших турниров, регистрация участников, таблицы результатов и видеообзоры матчей.</p>
+          <div class="social-row">
+            <a href="https://t.me/+ojAK_Wuala1hNGY6" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Telegram</a>
+            <a href="#" id="vkLinkContacts" target="_blank" rel="noopener" class="btn btn-outline btn-sm">ВКонтакте</a>
+            <a href="https://www.youtube.com/@1СТОЛ" target="_blank" rel="noopener" class="btn btn-outline btn-sm">YouTube</a>
+            <a href="https://www.tiktok.com/@sanusperaquamspa?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" class="btn btn-outline btn-sm">TikTok</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="logo-fbi.png" alt="ФБИ" />
+        <div>
+          <div style="color: var(--gold-soft); font-weight: 600;">Федерация Бильярдного Искусства (ФБИ)</div>
+          <div>г. Москва • 2026</div>
+        </div>
+      </div>
+      <div>
+        Почта: <a href="mailto:manager.ofd@gmail.com" style="color: var(--gold-soft);">manager.ofd@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL FOR REGULATIONS & TOURNAMENT DOCS -->
+  <div class="modal-backdrop" id="docModal" onclick="if(event.target===this) closeDocModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Документ</h3>
+        <button type="button" class="modal-close" onclick="closeDocModal()" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Печать</button>
+        <button type="button" class="btn btn-gold btn-sm" onclick="closeDocModal()">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Вставьте точную ссылку на ваше сообщество ВКонтакте:
+    const VK_GROUP_URL = "https://vk.com";
+
+    document.getElementById("vkLinkMedia").href = VK_GROUP_URL;
+    document.getElementById("vkLinkContacts").href = VK_GROUP_URL;
+
+    // Фильтрация турниров
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const tCards = document.querySelectorAll(".t-card");
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        tCards.forEach(card => {
+          card.style.display = (filter === "all" || card.dataset.status === filter) ? "flex" : "none";
+        });
+      });
+    });
+
+    // Копирование email
+    function copyEmail() {
+      navigator.clipboard.writeText("manager.ofd@gmail.com").then(() => {
+        const btn = document.getElementById("copyEmailBtn");
+        btn.textContent = "Скопировано!";
+        setTimeout(() => { btn.textContent = "Скопировать"; }, 2000);
+      });
+    }
+
+    // Тексты документов
+    const DOCS = {
+      reglament: {
+        title: "Единый спортивный регламент ФБИ (Версия 1.4)",
+        html: `
+          <h4>1. Общие положения и цели</h4>
+          <p><strong>1.1.</strong> Настоящий Единый спортивный регламент устанавливает базовые правила, порядок судейства, дисциплинарные нормы и принципы формирования рейтингов на всех любительских турнирах, проводимых под эгидой Федерации Бильярдного Искусства (ФБИ) при информационном и трансляционном сопровождении профильного спортивного канала «1 стол».</p>
+          <p><strong>1.2.</strong> Конкретные параметры каждого отдельного соревнования (название, место проведения, сроки, размер оргвзноса, призовой фонд, дисциплина, система проведения и дистанция встреч) утверждаются Оргкомитетом в отдельном Положении о турнире (Приложении).</p>
+          <p><strong>1.3.</strong> Цели деятельности ФБИ: развитие и популяризация русского бильярда, повышение спортивного мастерства любителей, формирование прозрачной рейтинговой системы и пропаганда здорового образа жизни.</p>
+
+          <h4>2. Участники, допуск и регистрация</h4>
+          <p><strong>2.1.</strong> К участию в турнирах ФБИ допускаются любители русского бильярда без возрастных ограничений, подтвердившие заявку в официальном Telegram-канале/чате ФБИ или клуба-партнёра и своевременно оплатившие организационный взнос.</p>
+          <p><strong>2.2.</strong> Профессиональные спортсмены (МС, МСМК, ЗМС) допускаются к участию только по специальному решению Оргкомитета с установкой индивидуального гандикапа (форы) или в отдельных категориях.</p>
+          <p><strong>2.3.</strong> Оплата организационного взноса является полным и безоговорочным акцептом условий настоящего Регламента и Положения о конкретном турнире. При отказе игрока после утверждения сетки и жеребьёвки взнос не возвращается.</p>
+          <p><strong>2.4. Медиаправа:</strong> Принимая участие в турнирах ФБИ, игрок даёт безусловное согласие на фото- и видеосъёмку матчей со своим участием, проведение прямых трансляций, публикацию видеоматериалов и использование своего изображения на ресурсах ФБИ и канала «1 стол».</p>
+          <p><strong>2.5. Внешний вид:</strong> Одежда участников должна быть чистой и опрятной. На финальных матчах Оргкомитет вправе установить особый дресс-код, о чём сообщается в Положении о турнире.</p>
+
+          <h4>3. Оборудование, правила игр и форматы</h4>
+          <p><strong>3.1.</strong> Игры проводятся на 12-футовых столах для русского бильярда в соответствии с официальными правилами ФБСР, если иное не установлено Положением о конкретном турнире.</p>
+          <p><strong>3.2.</strong> Турниры ФБИ могут проводиться по различным дисциплинам (Свободная, Московская, Сибирская пирамида, «Колхоз» и др.) и по любым спортивным системам. Конкретная схема и дистанция фиксируются в Положении о турнире.</p>
+
+          <h4>4. Судейство, фиксация счёта и дисциплина</h4>
+          <p><strong>4.1.</strong> Применяется принцип солидарного судейства либо судейство назначенными арбитрами ФБИ. Итоговый счёт направляется организаторам сразу после окончания матча.</p>
+          <p><strong>4.2. Опоздания и неявки:</strong> допустимое время ожидания — 20 минут. При опоздании свыше 20 минут без предупреждения минимум за 3 часа засчитывается техническое поражение. При систематических срывах Оргкомитет вправе дисквалифицировать игрока без возврата взноса.</p>
+
+          <h4>5. Финансовые условия</h4>
+          <p><strong>5.1.</strong> Порядок оплаты игрового времени и скидка клуба фиксируются в Положении о турнире.</p>
+          <p><strong>5.2. Целевое назначение взносов:</strong> средства направляются на формирование призового фонда соревнований, изготовление наградной атрибутики (кубки, медали, грамоты), судейское и техническое обеспечение матчей, а также на развитие и популяризацию русского бильярда под эгидой ФБИ.</p>
+        `
+      },
+      autumn2026: {
+        title: "Положение о турнире «Осенний марафон 2026»",
+        html: `
+          <p><strong>Организаторы:</strong> Единая Лига & Федерация Бильярдного Искусства (ФБИ)<br/>
+          <strong>Место проведения:</strong> Клуб «ВАДА» (г. Москва)</p>
+
+          <h4>1. Сроки и этапы проведения</h4>
+          <ul>
+            <li>Регистрация и публикация Положения: до 26 октября 2026 г.</li>
+            <li>Оплата турнирного взноса (4 000 ₽) и фиксация состава: до 30 октября 2026 г.</li>
+            <li>Турнирные матчи по договорённости в клубе «ВАДА»: с 30 октября по 25 ноября 2026 г.</li>
+            <li>Финальный шоу-день и церемония награждения: 28 ноября 2026 г. (суббота).</li>
+          </ul>
+
+          <h4>2. Условия участия и оплата столов</h4>
+          <p>Оплата организационного взноса означает полное и безоговорочное согласие участника со всеми условиями Положения (реквизиты для оплаты публикуются в официальной Telegram-группе клуба «ВАДА»). Аренду стола оплачивает проигравший в матче; клуб «ВАДА» предоставляет участникам скидку 20% на аренду столов и на час разминки перед встречей.</p>
+          <p>Принимая участие в турнире, игрок даёт согласие на фото- и видеосъёмку матчей и публикацию материалов на ресурсах организаторов, клуба «ВАДА» и медиапроекта «1 стол».</p>
+
+          <h4>3. Система проведения и сквозной рейтинг (1–8)</h4>
+          <ul>
+            <li><strong>Дисциплины:</strong> первая партия — Московская пирамида; далее по договорённости (Московская или Свободная пирамида), при разногласиях — жребий.</li>
+            <li><strong>Гандикап (фора):</strong> действует только на групповом этапе; в плей-офф матчи играются на равных.</li>
+            <li><strong>Очки:</strong> за каждую выигранную партию начисляется 1 очко (2:0 → 2 и 0; 2:1 → 2 и 1).</li>
+            <li><strong>Дистанция:</strong> группы, 1/4 и 1/2 финала — до 2-х побед; финальные матчи — до 3-х побед.</li>
+            <li><strong>Посев в плей-офф (ТОП-8):</strong> место в группе не даёт автоматического преимущества. Все 8 вышедших игроков ранжируются в единой сквозной таблице (пары 1–8, 2–7, 3–6, 4–5) по: 1) очкам, 2) разнице встреч, 3) разнице партий, 4) разнице шаров, 5) личной встрече.</li>
+          </ul>
+
+          <h4>4. Призовой фонд и награждение</h4>
+          <ul>
+            <li><strong>1 место:</strong> 8 000 ₽ + стеклянная награда-статуэтка и грамота.</li>
+            <li><strong>2 место:</strong> 5 000 ₽ + стеклянная награда-статуэтка и грамота.</li>
+            <li><strong>3 место:</strong> 4 000 ₽ + стеклянная награда-статуэтка и грамота.</li>
+            <li><strong>Гарантия призов:</strong> все участники получают памятные медали и официальные грамоты Федерации.</li>
+          </ul>
+        `
+      },
+      oneday: {
+        title: "Положение: «Кубок одного дня» (Анонс • Блиц)",
+        html: `
+          <p><strong>Организатор:</strong> Федерация Бильярдного Искусства (ФБИ)<br/>
+          <strong>Статус:</strong> Формирование списка участников (лимит — 16 игроков)</p>
+          <h4>Основные параметры</h4>
+          <ul>
+            <li><strong>Дисциплина:</strong> Свободная пирамида 75 мин.</li>
+            <li><strong>Система проведения:</strong> олимпийская сетка до 2-х поражений.</li>
+            <li><strong>Оборудование:</strong> 12-футовые столы, базовые правила ФБСР и Единый спортивный регламент ФБИ (v1.4).</li>
+            <li><strong>Медиасопровождение:</strong> прямой эфир и видеообзор от проекта «1 стол».</li>
+          </ul>
+          <p>Точная дата, площадка и размер оргвзноса публикуются в официальном Telegram-чате при закрытии набора.</p>
+        `
+      },
+      winter2027: {
+        title: "Положение: «Зимний марафон 2027» (Анонс)",
+        html: `
+          <p><strong>Организатор:</strong> Федерация Бильярдного Искусства (ФБИ)<br/>
+          <strong>Сроки:</strong> Зима 2027 г.</p>
+          <p>Продолжение рейтинговой серии любительских марафонов ФБИ. Формат: групповой этап с гибким графиком встреч и финальный этап плей-офф на равных. Подробное Приложение будет опубликовано за 14 дней до старта регистрации.</p>
+        `
+      },
+      summer2026: {
+        title: "Архив: «Летний кубок открытия 2026»",
+        html: `
+          <p><strong>Статус:</strong> Турнир завершён<br/>
+          <strong>Место проведения:</strong> Клуб «ВАДА», г. Москва</p>
+          <p>Турнир проведён на 12-футовых столах по дисциплине «Московская пирамида» с солидарным судейством. Победители и призёры награждены кубками и грамотами Федерации Бильярдного Искусства.</p>
+        `
+      }
+    };
+
+    function openDocModal(key) {
+      const doc = DOCS[key];
+      if (!doc) return;
+      document.getElementById("modalTitle").textContent = doc.title;
+      document.getElementById("modalBody").innerHTML = doc.html;
+      document.getElementById("docModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDocModal() {
+      document.getElementById("docModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeDocModal();
+    });
+  </script>
+</body>
+</html>
