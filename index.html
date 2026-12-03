@@ -3,55 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ФБИ — Русский бильярд на скорость | Федерация бильярдного искусства</title>
-  <meta name="description" content="Коммерческая лига нового поколения. Свободная пирамида с ограничением времени по формату «Лиги Чемпионов». Турниры ФБИ в Москве и Московской области." />
+  <title>Федерация Бильярдного Искусства (ФБИ)</title>
+  <meta name="description" content="Федерация Бильярдного Искусства (ФБИ) — организация любительских турниров по русскому бильярду, единый спортивный регламент, медиапроект «1 стол» и консалтинг бильярдных клубов." />
   <link rel="canonical" href="https://fbirussia.ru/" />
   <link rel="icon" type="image/png" href="favicon.png" />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:url" content="https://fbirussia.ru/" />
-  <meta property="og:title" content="ФБИ — Русский бильярд на скорость" />
-  <meta property="og:description" content="Коммерческая лига нового поколения. Свободная пирамида на время. Атмосфера закрытого клуба." />
-  <meta property="og:image" content="https://fbirussia.ru/assets/img/dlock_2.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:site_name" content="Федерация бильярдного искусства" />
+  <meta property="og:title" content="Федерация Бильярдного Искусства (ФБИ)" />
+  <meta property="og:description" content="Любительские турниры по русскому бильярду, единый регламент, медиапроект «1 стол» и консалтинг клубов." />
+  <meta property="og:image" content="https://fbirussia.ru/assets/img/dlock_1.jpg" />
+  <meta property="og:site_name" content="Федерация Бильярдного Искусства" />
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ФБИ — Русский бильярд на скорость" />
-  <meta name="twitter:description" content="Коммерческая лига нового поколения. Свободная пирамида на время." />
-  <meta name="twitter:image" content="https://fbirussia.ru/assets/img/dlock_2.jpg" />
+  <meta name="twitter:title" content="Федерация Бильярдного Искусства (ФБИ)" />
+  <meta name="twitter:description" content="Официальный портал ФБИ: турниры, регламент, медиапроект «1 стол»." />
+  <meta name="twitter:image" content="https://fbirussia.ru/assets/img/dlock_1.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- ========== HEADER ========== -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#" class="brand" aria-label="ФБИ — на главную">
-        <span class="brand-mark" aria-hidden="true"></span>
+        <img src="logo-fbi.png" alt="Эмблема ФБИ" class="brand-logo" width="46" height="46" />
         <span class="brand-text">
-          <span class="brand-abbr">ФБИ</span>
-          <span class="brand-full">Федерация бильярдного искусства</span>
+          <span class="brand-title">Федерация Бильярдного Искусства</span>
+          <span class="brand-sub">Официальный портал ФБИ</span>
         </span>
       </a>
 
       <nav class="nav-desktop" aria-label="Основная навигация">
-        <a href="#tournament">Турнир 20-го</a>
-        <a href="#format">Формат на скорость</a>
-        <a href="#standards">Стандарты лиги</a>
-        <a href="#calendar">Календарь</a>
-        <a href="#partners">Клубам</a>
+        <a href="#about">О Федерации</a>
+        <a href="#tournaments">Турниры</a>
+        <a href="#media">1 стол</a>
+        <a href="#clubs">Для клубов</a>
+        <a href="#contacts">Контакты</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-outline btn-sm" data-open-modal="registerModal">Записаться</button>
+        <button type="button" class="btn btn-ruby btn-sm" data-open-modal="contactModal">Связаться</button>
         <button type="button" class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
           <span></span><span></span><span></span>
         </button>
@@ -59,274 +54,303 @@
     </div>
 
     <nav class="nav-mobile" id="mobileNav" aria-label="Мобильная навигация" hidden>
-      <a href="#tournament">Турнир 20-го</a>
-      <a href="#format">Формат на скорость</a>
-      <a href="#standards">Стандарты лиги</a>
-      <a href="#calendar">Календарь</a>
-      <a href="#partners">Клубам</a>
-      <button type="button" class="btn btn-ruby" data-open-modal="registerModal">Записаться</button>
+      <a href="#about">О Федерации</a>
+      <a href="#tournaments">Турниры и Положения</a>
+      <a href="#reglament">Единый регламент ФБИ</a>
+      <a href="#media">Медиапроект «1 стол»</a>
+      <a href="#clubs">Партнёрам и клубам</a>
+      <a href="#contacts">Контакты</a>
+      <button type="button" class="btn btn-ruby" data-open-modal="contactModal">Связаться с ФБИ</button>
     </nav>
   </header>
 
   <main>
-    <!-- ========== HERO ========== -->
-    <section class="hero" id="tournament" aria-labelledby="heroTitle">
-      <div class="hero-media" aria-hidden="true">
-        <img
-          src="assets/img/dlock_2.jpg"
-          alt=""
-          class="hero-bg"
-          width="1920"
-          height="1080"
-          fetchpriority="high"
-        />
-        <div class="hero-overlay"></div>
-      </div>
-
+    <!-- Блок 1: Hero — фон dlock_1 -->
+    <section class="hero section-bg section-bg--1" id="hero" aria-labelledby="heroTitle">
+      <div class="section-veil" aria-hidden="true"></div>
       <div class="container hero-content">
-        <div class="hero-badge reveal">
-          <span class="live-dot" aria-hidden="true"></span>
-          Открыта регистрация • 20 числа • БК «Sivakov Brothers» (Малаховка)
-        </div>
-
-        <h1 id="heroTitle" class="reveal">Русский бильярд на скорость</h1>
-
+        <img src="logo-fbi.png" alt="Федерация Бильярдного Искусства" class="hero-logo reveal" width="150" height="150" />
+        <div class="hero-badge reveal">Русский бильярд • Москва</div>
+        <h1 id="heroTitle" class="reveal">Федерация Бильярдного Искусства</h1>
         <p class="hero-lead reveal">
-          Коммерческая лига нового поколения. Свободная пирамида с ограничением времени
-          по формату «Лиги Чемпионов» — максимум драйва, честная сетка и атмосфера закрытого клуба.
+          Любительские турниры по русскому бильярду, единый спортивный регламент,
+          освещение матчей в рамках медиапроекта «1 стол» и профессиональный консалтинг бильярдных клубов.
         </p>
-
-        <!-- Параметры турнира: правьте значения внутри .meta-value -->
-        <div class="hero-meta reveal" role="list">
-          <div class="meta-tile" role="listitem">
-            <span class="meta-label">Дата и старт</span>
-            <!-- TODO: уточнить точное время старта у организатора -->
-            <span class="meta-value">20 числа • 19:00</span>
-          </div>
-          <div class="meta-tile" role="listitem">
-            <span class="meta-label">Локация</span>
-            <span class="meta-value">БК «Sivakov Brothers», Малаховка</span>
-          </div>
-          <div class="meta-tile" role="listitem">
-            <span class="meta-label">Дисциплина</span>
-            <span class="meta-value">Свободная пирамида на время</span>
-          </div>
-          <div class="meta-tile" role="listitem">
-            <span class="meta-label">Взнос / призовой</span>
-            <!-- TODO: заменить на точные суммы из положения турнира -->
-            <span class="meta-value">Уточняется в положении</span>
-          </div>
-        </div>
-
         <div class="hero-actions reveal">
-          <button type="button" class="btn btn-ruby" data-open-modal="registerModal" data-role="player">
-            Занять место за столом
-          </button>
-          <button type="button" class="btn btn-glass" data-open-modal="rulesModal">
-            Правила формата
-          </button>
+          <a href="#tournaments" class="btn btn-ruby">Турниры и Положения</a>
+          <button type="button" class="btn btn-glass" data-open-doc="reglament">Единый регламент ФБИ</button>
+          <a href="#clubs" class="btn btn-outline">Партнёрам и клубам</a>
         </div>
       </div>
     </section>
 
-    <!-- ========== 01 FORMAT ========== -->
-    <section class="section" id="format" aria-labelledby="formatTitle">
-      <div class="container">
+    <!-- Блок 2: О Федерации — фон dlock_2 -->
+    <section class="section section-bg section-bg--2" id="about" aria-labelledby="aboutTitle">
+      <div class="section-veil" aria-hidden="true"></div>
+      <div class="container section-content">
         <div class="section-head reveal">
-          <span class="section-num">[ 01 ]</span>
-          <h2 id="formatTitle">Новый формат: свободная пирамида на время</h2>
+          <div class="section-kicker">О Федерации</div>
+          <h2 id="aboutTitle">Структура и Оргкомитет ФБИ</h2>
+          <p>
+            Федерация Бильярдного Искусства объединяет любителей русского бильярда,
+            организует регулярные турниры различных форматов и выстраивает системную работу с бильярдными клубами.
+          </p>
         </div>
 
-        <div class="split-grid">
-          <figure class="visual-frame reveal">
-            <img src="assets/img/dlock_1.jpg" alt="Игра в свободную пирамиду на 12-футовом столе" width="800" height="800" loading="lazy" />
-          </figure>
+        <div class="grid-2">
+          <article class="glass-card org-card reveal">
+            <div class="org-role">Президент ФБИ</div>
+            <h3 class="org-name">Колобов Антон Николаевич</h3>
+            <p>Основатель Федерации Бильярдного Искусства, развитие турнирной системы, медиапроекта «1 стол» и партнёрских программ с клубами.</p>
+          </article>
+          <article class="glass-card org-card reveal">
+            <div class="org-role">Оргкомитет турниров</div>
+            <h3 class="org-name">Алексеев Андрей Олегович</h3>
+            <p>Соорганизатор турнирных серий, координация игровых площадок и взаимодействие с участниками соревнований.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-          <div class="feature-list reveal">
-            <article class="feature-item">
-              <h3>Таймер вместо тягомотины</h3>
-              <p>Жёсткий лимит времени на встречу — каждая минута и каждый удар решают исход матча.</p>
-            </article>
-            <article class="feature-item">
-              <h3>Любые шары по-любому</h3>
-              <p>Правила свободной пирамиды — забиваются как чужие, так и свой шар от любого шара на столе.</p>
-            </article>
-            <article class="feature-item">
-              <h3>Динамика до последней секунды</h3>
-              <p>Зрители и игроки в напряжении весь матч, камбэк возможен за 30 секунд до сирены.</p>
-            </article>
-            <article class="feature-item">
-              <h3>Честная турнирная сетка</h3>
-              <p>Прозрачный регламент ФБИ, равные условия и отсутствие «кабинетной» бюрократии.</p>
-            </article>
+    <!-- Блок 3: Турниры / Регламент / 1 стол — фон dlock_3 -->
+    <section class="section section-bg section-bg--3" id="tournaments" aria-labelledby="tournamentsTitle">
+      <div class="section-veil" aria-hidden="true"></div>
+      <div class="container section-content">
+        <div class="section-head reveal">
+          <div class="section-kicker">Календарь и документы</div>
+          <h2 id="tournamentsTitle">Турниры и Положения ФБИ</h2>
+          <p>Актуальные, предстоящие и прошедшие соревнования. Вы можете открыть Положение любого турнира и ознакомиться с Единым спортивным регламентом Федерации.</p>
+        </div>
+
+        <div class="filters reveal" role="group" aria-label="Фильтр турниров">
+          <button type="button" class="filter-btn active" data-filter="all">Все турниры</button>
+          <button type="button" class="filter-btn" data-filter="live">Идущие</button>
+          <button type="button" class="filter-btn" data-filter="soon">Анонсы</button>
+          <button type="button" class="filter-btn" data-filter="past">Прошедшие</button>
+        </div>
+
+        <div class="grid-2" id="tournamentsGrid">
+          <article class="glass-card t-card reveal" data-status="live">
+            <div>
+              <div class="t-meta-top">
+                <span class="pill pill-live">Идёт сейчас</span>
+                <span class="t-dates">30 окт — 28 ноя 2026</span>
+              </div>
+              <h3>«Осенний марафон 2026»</h3>
+              <p>Любительский турнир в клубе «ВАДА» (Москва). Групповой этап с системой гандикапов и плей-офф ТОП-8 по сквозному рейтингу.</p>
+              <ul class="t-list">
+                <li><span>Площадка</span><span>Клуб «ВАДА», Москва</span></li>
+                <li><span>Дисциплина</span><span>Московская / Свободная пирамида</span></li>
+                <li><span>Финал</span><span>28 ноября 2026 г.</span></li>
+                <li><span>Оргвзнос</span><span>4 000 ₽</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-ruby btn-sm" data-open-doc="autumn2026">Читать Положение</button>
+          </article>
+
+          <article class="glass-card t-card reveal" data-status="soon">
+            <div>
+              <div class="t-meta-top">
+                <span class="pill pill-soon">Анонс • Блиц</span>
+                <span class="t-dates">16 участников</span>
+              </div>
+              <h3>«Кубок одного дня»</h3>
+              <p>Динамичный турнир выходного дня с освещением матчей каналом «1 стол».</p>
+              <ul class="t-list">
+                <li><span>Формат</span><span>Олимпийка до 2-х поражений</span></li>
+                <li><span>Дисциплина</span><span>Свободная пирамида 75 мин</span></li>
+                <li><span>Медиа</span><span>Прямой эфир «1 стол»</span></li>
+                <li><span>Статус</span><span>Формирование списка игроков</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-open-doc="oneday">Читать Положение</button>
+          </article>
+
+          <article class="glass-card t-card reveal" data-status="soon">
+            <div>
+              <div class="t-meta-top">
+                <span class="pill pill-soon">Анонс • Сезон</span>
+                <span class="t-dates">Зима 2027</span>
+              </div>
+              <h3>«Зимний марафон 2027»</h3>
+              <p>Открытая серия длительного формата с гибким расписанием встреч и рейтинговым зачётом ФБИ.</p>
+              <ul class="t-list">
+                <li><span>Формат</span><span>Групповой этап + Плей-офф</span></li>
+                <li><span>Столы</span><span>12 футов (русский бильярд)</span></li>
+                <li><span>Статус</span><span>Предварительная регистрация</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-open-doc="winter2027">Читать Положение</button>
+          </article>
+
+          <article class="glass-card t-card reveal" data-status="past">
+            <div>
+              <div class="t-meta-top">
+                <span class="pill pill-past">Завершён</span>
+                <span class="t-dates">Лето 2026</span>
+              </div>
+              <h3>«Летний кубок открытия 2026»</h3>
+              <p>Стартовый любительский турнир серии с солидарным судейством и памятными наградами каждому участнику.</p>
+              <ul class="t-list">
+                <li><span>Площадка</span><span>Клуб «ВАДА», Москва</span></li>
+                <li><span>Дисциплина</span><span>Московская пирамида</span></li>
+                <li><span>Статус</span><span>Итоги подведены</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-open-doc="summer2026">Читать Положение</button>
+          </article>
+        </div>
+
+        <div class="glass-card reglament-bar reveal" id="reglament">
+          <div>
+            <h3>Единый спортивный регламент ФБИ (Версия 1.4)</h3>
+            <p>Базовый документ Федерации: правила допуска, медиаправа, судейство, дисциплина и целевое назначение взносов.</p>
+          </div>
+          <button type="button" class="btn btn-ruby" data-open-doc="reglament">Открыть Регламент</button>
+        </div>
+
+        <div class="media-block" id="media">
+          <div class="section-head reveal">
+            <div class="section-kicker">Информационное сопровождение</div>
+            <h2>Медиапроект «1 стол»</h2>
+          </div>
+
+          <div class="glass-card media-box reveal">
+            <div class="media-logo-wrap">
+              <img src="logo-1stol.png" alt="Логотип медиапроекта 1 стол" width="120" height="120" />
+            </div>
+            <div>
+              <h3>Атмосфера русского бильярда в кадре</h3>
+              <p>
+                Съёмка решающих партий, прямые трансляции и динамичные нарезки лучших шаров с турниров ФБИ.
+                Каждый участник соревнований становится героем спортивного эфира.
+              </p>
+              <div class="social-row">
+                <a href="https://t.me/+ojAK_Wuala1hNGY6" target="_blank" rel="noopener noreferrer" class="btn btn-ruby btn-sm">Telegram-чат</a>
+                <a href="https://www.youtube.com/@1СТОЛ" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">YouTube «1 СТОЛ»</a>
+                <a href="https://www.tiktok.com/@sanusperaquamspa?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">TikTok</a>
+                <a href="https://vk.com" id="vkLinkMedia" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">ВКонтакте</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========== 02 STANDARDS ========== -->
-    <section class="section section-alt" id="standards" aria-labelledby="standardsTitle">
-      <div class="container">
+    <!-- Блок 4: Партнёрам / Контакты — фон dlock_4 -->
+    <section class="section section-bg section-bg--4" id="clubs" aria-labelledby="clubsTitle">
+      <div class="section-veil" aria-hidden="true"></div>
+      <div class="container section-content">
         <div class="section-head reveal">
-          <span class="section-num">[ 02 ]</span>
-          <h2 id="standardsTitle">Эстетика и стандарты ФБИ</h2>
+          <div class="section-kicker">Сотрудничество B2B</div>
+          <h2 id="clubsTitle">Партнёрам и клубам</h2>
+          <p>Помогаем бильярдным площадкам увеличивать загрузку столов, формировать активное игровое сообщество и грамотно запускать новые залы.</p>
         </div>
 
-        <div class="split-grid split-grid--reverse">
-          <div class="standards-grid reveal">
-            <article class="glass-card">
-              <h3>Атмосфера закрытого клуба</h3>
-              <p>Мы объединяем людей, для которых бильярд — это стиль жизни, сильное окружение и красивый вечер.</p>
-            </article>
-            <article class="glass-card">
-              <h3>Оборудование и регламент</h3>
-              <p>Играем по стандартам русской пирамиды (шары 68&nbsp;мм, строгий контроль сукна и судейства).</p>
-            </article>
-            <article class="glass-card">
-              <h3>Медиа-продакшн «1 стол»</h3>
-              <p>Лучшие партии, хайлайты, интервью и обзоры турниров выходят на ресурсах лиги и канала «1 стол».</p>
-            </article>
-            <article class="glass-card">
-              <h3>Денежный призовой фонд</h3>
-              <p>Прозрачное распределение призовых среди финалистов в день турнира.</p>
-            </article>
+        <div class="grid-2">
+          <article class="glass-card reveal">
+            <h3>Турниры «под ключ»</h3>
+            <p>
+              Берём на себя полный цикл проведения любительских соревнований на вашей площадке:
+              разработка Положения, сбор участников, ведение турнирных таблиц, награждение и медийное освещение матчей каналом «1 стол».
+              Игроки не только играют матчи, но и регулярно приходят в клуб на тренировки между турами.
+            </p>
+          </article>
+          <article class="glass-card reveal">
+            <h3>Консалтинг клубов</h3>
+            <p>
+              Сопровождение при открытии нового бильярдного клуба: подбор помещения, зонирование зала, подбор оборудования, сукна, шаров и освещения.
+            </p>
+          </article>
+        </div>
+
+        <div class="contacts-block" id="contacts">
+          <div class="section-head reveal">
+            <div class="section-kicker">Обратная связь</div>
+            <h2>Контакты Оргкомитета ФБИ</h2>
+            <p>По вопросам участия в турнирах, партнёрства с бильярдными клубами и консалтинга свяжитесь с нами удобным способом.</p>
           </div>
 
-          <figure class="visual-frame visual-frame--portrait reveal">
-            <img src="assets/img/dlock_3.jpg" alt="Макрокадр: кий, шары и атмосфера турнирного стола" width="720" height="960" loading="lazy" />
-          </figure>
+          <div class="grid-2">
+            <article class="glass-card reveal">
+              <h3>Электронная почта</h3>
+              <p>Официальные обращения, предложения о сотрудничестве и запросы от владельцев клубов.</p>
+              <div class="email-box">
+                <a href="mailto:manager.ofd@gmail.com" class="email-text">manager.ofd@gmail.com</a>
+                <button type="button" class="btn btn-outline btn-sm" id="copyEmailBtn">Скопировать</button>
+              </div>
+              <button type="button" class="btn btn-ruby btn-sm contact-cta" data-open-modal="contactModal" data-role="general">
+                Написать в ФБИ
+              </button>
+            </article>
+            <article class="glass-card reveal">
+              <h3>Официальные площадки</h3>
+              <p>Анонсы ближайших турниров, регистрация участников, таблицы результатов и видеообзоры матчей.</p>
+              <div class="social-row">
+                <a href="https://t.me/+ojAK_Wuala1hNGY6" target="_blank" rel="noopener noreferrer" class="btn btn-ruby btn-sm">Telegram</a>
+                <a href="https://vk.com" id="vkLinkContacts" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">ВКонтакте</a>
+                <a href="https://www.youtube.com/@1СТОЛ" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">YouTube</a>
+                <a href="https://www.tiktok.com/@sanusperaquamspa?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">TikTok</a>
+              </div>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ========== 03 CALENDAR ========== -->
-    <section class="section" id="calendar" aria-labelledby="calendarTitle">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-num">[ 03 ]</span>
-          <h2 id="calendarTitle">Календарь и кейсы лиги</h2>
-        </div>
-
-        <div class="calendar-grid">
-          <!-- Active event -->
-          <article class="event-card event-card--active reveal">
-            <div class="event-card__top">
-              <span class="event-status event-status--live">
-                <span class="live-dot" aria-hidden="true"></span>
-                Идёт набор участников
-              </span>
-              <time class="event-date" datetime="2026-12-20">20 число</time>
-            </div>
-            <h3>Кубок скорости ФБИ</h3>
-            <p class="event-discipline">Свободная пирамида на время</p>
-            <p class="event-venue">БК «Sivakov Brothers» (Малаховка)</p>
-            <button type="button" class="btn btn-ruby btn-sm" data-open-modal="registerModal" data-role="player">
-              Подать заявку
-            </button>
-          </article>
-
-          <!-- Past event (social proof) -->
-          <article class="event-card reveal">
-            <div class="event-card__top">
-              <span class="event-status event-status--done">Завершён</span>
-              <span class="event-date">Осень 2026</span>
-            </div>
-            <h3>Осенний марафон 2026</h3>
-            <p class="event-discipline">Любительский турнир под эгидой ФБИ и Единой Лиги</p>
-            <p class="event-venue">БК «ВАДА»</p>
-          </article>
-
-          <!-- Upcoming teaser -->
-          <article class="event-card reveal">
-            <div class="event-card__top">
-              <span class="event-status event-status--soon">Анонс</span>
-              <span class="event-date">Скоро</span>
-            </div>
-            <h3>Следующий этап коммерческой серии ФБИ</h3>
-            <p class="event-discipline">Дата и клуб анонсируются</p>
-            <p class="event-venue">Площадка уточняется</p>
-            <button type="button" class="btn btn-outline btn-sm" data-open-modal="registerModal" data-role="waitlist">
-              Узнать первым
-            </button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== 04 B2B PARTNERS ========== -->
-    <section class="section partners" id="partners" aria-labelledby="partnersTitle">
-      <div class="partners-media" aria-hidden="true">
-        <img src="assets/img/dlock_4.jpg" alt="" class="partners-bg" width="1920" height="1080" loading="lazy" />
-        <div class="partners-overlay"></div>
-      </div>
-
-      <div class="container partners-content reveal">
-        <span class="section-num">[ 04 ]</span>
-        <h2 id="partnersTitle">Проведите этап ФБИ в вашем клубе</h2>
-        <p>
-          Мы берём на себя организацию турнира, регламент, судейство, привлечение платёжеспособных игроков
-          и медийную упаковку. Вы получаете полную посадку зала, выручку бара и статус площадки коммерческой лиги.
-        </p>
-        <button type="button" class="btn btn-ruby" data-open-modal="registerModal" data-role="club">
-          Стать клубом-партнёром
-        </button>
       </div>
     </section>
   </main>
 
-  <!-- ========== FOOTER ========== -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="brand-mark" aria-hidden="true"></span>
+        <img src="logo-fbi.png" alt="ФБИ" width="38" height="38" />
         <div>
-          <strong>Федерация бильярдного искусства (ФБИ)</strong>
-          <span>Москва и Московская область</span>
+          <strong>Федерация Бильярдного Искусства (ФБИ)</strong>
+          <span>г. Москва • 2026</span>
         </div>
       </div>
-
-      <div class="footer-social" aria-label="Медиаресурсы «1 стол»">
-        <!-- TODO: подставьте актуальный URL Telegram-канала / чата «1 стол» -->
-        <a href="https://t.me/+ojAK_Wuala1hNGY6" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Telegram «1 стол»">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-        </a>
-        <!-- TODO: подставьте актуальный URL VK Видео / сообщества -->
-        <a href="https://vk.com/video" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="VK Видео «1 стол»">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.678.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.372 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.305-.491.745-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg>
-        </a>
-        <!-- TODO: подставьте актуальный URL YouTube-канала «1 стол» -->
-        <a href="https://www.youtube.com/@1СТОЛ" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube «1 стол»">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        </a>
+      <div class="footer-mail">
+        Почта: <a href="mailto:manager.ofd@gmail.com">manager.ofd@gmail.com</a>
       </div>
-
-      <p class="footer-copy">© 2026 Федерация бильярдного искусства. Все права защищены.</p>
     </div>
   </footer>
 
-  <!-- ========== REGISTER MODAL ========== -->
-  <div class="modal-backdrop" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerTitle" hidden>
-    <div class="modal">
+  <!-- Модалка документов -->
+  <div class="modal-backdrop" id="docModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal modal--wide">
       <div class="modal-header">
-        <h2 id="registerTitle">Заявка в лигу ФБИ</h2>
+        <h2 id="modalTitle">Документ</h2>
         <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">&times;</button>
       </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Печать</button>
+        <button type="button" class="btn btn-ruby btn-sm" data-close-modal>Закрыть</button>
+      </div>
+    </div>
+  </div>
 
+  <!-- Модалка обратной связи -->
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="contactTitle">Связь с ФБИ</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">&times;</button>
+      </div>
       <div class="modal-body">
-        <form id="registerForm" novalidate>
+        <form id="contactForm" novalidate>
           <fieldset class="role-switch">
-            <legend class="sr-only">Цель заявки</legend>
+            <legend class="sr-only">Тема обращения</legend>
             <label class="role-option">
               <input type="radio" name="role" value="player" checked />
-              <span>Участвовать в турнире (20-е число, Sivakov Brothers)</span>
+              <span>Участие в турнирах</span>
             </label>
             <label class="role-option">
               <input type="radio" name="role" value="club" />
-              <span>Сотрудничество для бильярдного клуба</span>
+              <span>Партнёрство для клуба</span>
             </label>
-            <label class="role-option role-option--hidden" id="waitlistOption">
-              <input type="radio" name="role" value="waitlist" />
-              <span>Узнать о следующем этапе первым</span>
+            <label class="role-option">
+              <input type="radio" name="role" value="general" />
+              <span>Общий вопрос</span>
             </label>
           </fieldset>
 
@@ -336,82 +360,25 @@
           </div>
 
           <div class="form-field">
-            <label for="regContact">Телефон или ник в Telegram</label>
-            <input type="text" id="regContact" name="contact" autocomplete="tel" required placeholder="+7… или @username" />
+            <label for="regContact">Телефон, Telegram или e-mail</label>
+            <input type="text" id="regContact" name="contact" autocomplete="email" required placeholder="+7… / @username / mail@" />
           </div>
 
           <div class="form-field">
-            <label for="regComment">Комментарий / ориентировочный уровень игры <span class="optional">(необязательно)</span></label>
-            <textarea id="regComment" name="comment" rows="3" placeholder="Например: играю 2 года, свободная пирамида"></textarea>
+            <label for="regComment">Сообщение <span class="optional">(необязательно)</span></label>
+            <textarea id="regComment" name="comment" rows="3" placeholder="Кратко опишите запрос"></textarea>
           </div>
 
           <p class="form-error" id="formError" hidden></p>
-
-          <button type="submit" class="btn btn-ruby btn-block">Отправить заявку</button>
+          <button type="submit" class="btn btn-ruby btn-block">Отправить</button>
         </form>
 
         <div class="form-success" id="formSuccess" hidden>
           <div class="form-success__icon" aria-hidden="true">✓</div>
-          <h3>Заявка принята!</h3>
-          <p>Организатор свяжется с вами в Telegram для подтверждения места в сетке.</p>
+          <h3>Обращение принято</h3>
+          <p>Оргкомитет ФБИ свяжется с вами. Также можно написать на manager.ofd@gmail.com.</p>
           <button type="button" class="btn btn-outline" data-close-modal>Закрыть</button>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========== RULES MODAL ========== -->
-  <div class="modal-backdrop" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle" hidden>
-    <div class="modal modal--wide">
-      <div class="modal-header">
-        <h2 id="rulesTitle">Правила формата</h2>
-        <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">&times;</button>
-      </div>
-      <div class="modal-body rules-body">
-        <!-- TODO: заменить на финальное положение турнира после утверждения оргкомитетом -->
-        <p class="rules-intro">
-          Памятка по дисциплине <strong>«Свободная пирамида на время»</strong>
-          (формат, известный по трансляциям «Лиги Чемпионов»). Полное положение публикуется
-          перед стартом регистрации.
-        </p>
-
-        <h3>1. Суть формата</h3>
-        <ul>
-          <li>Встреча идёт на время: у каждого игрока (или на матч) задан лимит минут.</li>
-          <li>Победа — у того, кто забил больше шаров к финальной сирене, либо раньше набрал целевой результат при равном времени.</li>
-          <li>Каждая секунда и каждый удар влияют на исход — затяжные партии исключены.</li>
-        </ul>
-
-        <h3>2. Свободная пирамида</h3>
-        <ul>
-          <li>Игра ведётся шарами 68&nbsp;мм на 12-футовом столе русского бильярда.</li>
-          <li>Разрешено забивать чужие и свой шар — «по-любому» от любого шара на столе в рамках правил свободной пирамиды.</li>
-          <li>Фоллы, касания и спорные ситуации фиксируются по регламенту ФБИ / ФБСР (если иное не указано в положении).</li>
-        </ul>
-
-        <h3>3. Сетка и честность</h3>
-        <ul>
-          <li>Система проведения (олимпийка / группы + плей-офф) утверждается в положении конкретного турнира.</li>
-          <li>Все участники играют в равных условиях; посев и гандикапы — только если явно прописаны в документе.</li>
-          <li>Оргвзнос и призовой фонд объявляются до старта набора и не меняются «по ходу».</li>
-        </ul>
-
-        <h3>4. Медиа и атмосфера</h3>
-        <ul>
-          <li>Ключевые партии могут сниматься для проекта «1 стол».</li>
-          <li>Участие подразумевает согласие на фото-/видеосъёмку в рамках турнира.</li>
-        </ul>
-
-        <p class="rules-note">
-          Точные тайминги, размер взноса, призовые места и дресс-код — в официальном положении этапа.
-          Вопросы: через форму записи или напрямую организатору в Telegram.
-        </p>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-ruby" data-open-modal="registerModal" data-role="player" data-close-modal>
-          Занять место за столом
-        </button>
-        <button type="button" class="btn btn-outline" data-close-modal>Закрыть</button>
       </div>
     </div>
   </div>
