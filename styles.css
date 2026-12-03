@@ -4,14 +4,17 @@
 
 :root {
   --bg-obsidian: #070709;
-  --bg-glass: rgba(12, 12, 16, 0.78);
+  --bg-graphite: #0C0C10;
+  --bg-card: #121218;
+  --bg-glass: #121218;
   --accent-ruby: #C4122F;
   --accent-ruby-hover: #E01738;
   --accent-brass: #C9A45C;
   --text-primary: #F5F5F7;
   --text-secondary: #D4D4DC;
   --text-muted: #B0B0BC;
-  --border-glass: rgba(255, 255, 255, 0.09);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-divider: rgba(255, 255, 255, 0.06);
   --border-strong: rgba(255, 255, 255, 0.28);
   --ruby-glow: 0 0 28px rgba(196, 18, 47, 0.4);
   --font-display: "Cormorant Garamond", Georgia, serif;
@@ -22,11 +25,8 @@
   --radius: 14px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Полноширинные фоны секций */
-  --bg-block-1: url("assets/img/dlock_2.jpg"); /* Hero: мужчина с кием */
-  --bg-block-2: url("assets/img/dlock_1.jpg"); /* О Федерации */
-  --bg-block-3: url("assets/img/dlock_3.jpg"); /* Турниры / 1 стол */
-  --bg-block-4: url("assets/img/dlock_4.jpg"); /* Клубы / Контакты */
+  /* Единственный фоновый кадр сайта — Hero */
+  --bg-hero: url("assets/img/dlock_4.jpg");
 }
 
 *,
@@ -122,26 +122,8 @@ h1, h2, h3 {
 }
 
 /* =========================================================
-   Section backgrounds (cover only — never framed images)
+   Hero — единственный полноширинный фото-фон
    ========================================================= */
-.section-bg {
-  position: relative;
-  background-color: var(--bg-obsidian);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  isolation: isolate;
-}
-
-.section-bg--1 {
-  background-image: var(--bg-block-1);
-  background-position: right center;
-}
-
-.section-bg--2 { background-image: var(--bg-block-2); }
-.section-bg--3 { background-image: var(--bg-block-3); }
-.section-bg--4 { background-image: var(--bg-block-4); }
-
 .section-veil {
   position: absolute;
   inset: 0;
@@ -150,31 +132,20 @@ h1, h2, h3 {
 }
 
 .section-veil--hero {
-  background: linear-gradient(
-    90deg,
-    rgba(7, 7, 9, 0.96) 0%,
-    rgba(58, 6, 16, 0.84) 45%,
-    rgba(28, 4, 10, 0.35) 75%,
-    rgba(7, 7, 9, 0.25) 100%
-  );
-}
-
-.section-veil--about {
   background:
-    linear-gradient(180deg, rgba(7, 7, 9, 0.72) 0%, rgba(7, 7, 9, 0.84) 50%, rgba(7, 7, 9, 0.9) 100%),
-    linear-gradient(90deg, rgba(58, 6, 16, 0.35) 0%, transparent 55%);
-}
-
-.section-veil--tournaments {
-  background:
-    linear-gradient(180deg, rgba(7, 7, 9, 0.7) 0%, rgba(7, 7, 9, 0.82) 45%, rgba(7, 7, 9, 0.9) 100%),
-    linear-gradient(90deg, rgba(58, 6, 16, 0.28) 0%, transparent 50%);
-}
-
-.section-veil--clubs {
-  background:
-    linear-gradient(180deg, rgba(7, 7, 9, 0.72) 0%, rgba(7, 7, 9, 0.86) 50%, rgba(7, 7, 9, 0.92) 100%),
-    linear-gradient(90deg, rgba(58, 6, 16, 0.3) 0%, transparent 55%);
+    linear-gradient(
+      180deg,
+      rgba(7, 7, 9, 0.55) 0%,
+      transparent 22%,
+      transparent 72%,
+      rgba(7, 7, 9, 0.72) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(7, 7, 9, 0.92) 0%,
+      rgba(48, 6, 14, 0.76) 50%,
+      rgba(7, 7, 9, 0.55) 100%
+    );
 }
 
 .section-content,
@@ -183,12 +154,19 @@ h1, h2, h3 {
   z-index: 1;
 }
 
+/* Нижние секции — чистый тёмный фон без фото */
 .section {
   padding: 96px 0;
   min-height: min(100vh, 820px);
   display: flex;
   flex-direction: column;
   justify-content: center;
+  background-color: var(--bg-obsidian);
+  border-top: 1px solid var(--border-divider);
+}
+
+.section--graphite {
+  background-color: var(--bg-graphite);
 }
 
 .section > .section-content {
@@ -418,12 +396,19 @@ h1, h2, h3 {
    HERO
    ========================================================= */
 .hero {
+  position: relative;
+  isolation: isolate;
   min-height: 100svh;
   min-height: 100vh;
   display: flex;
   align-items: center;
   padding: calc(var(--header-offset) + 28px) 0 80px;
   text-align: left;
+  background-color: var(--bg-obsidian);
+  background-image: var(--bg-hero);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .hero-content {
@@ -516,13 +501,11 @@ h1, h2, h3 {
 }
 
 .glass-card {
-  background: var(--bg-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--bg-card);
   border: 1px solid var(--border-glass);
   border-radius: var(--radius);
   padding: 26px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
 }
 
 .glass-card h3 {
@@ -742,8 +725,8 @@ h1, h2, h3 {
    FOOTER
    ========================================================= */
 .site-footer {
-  background: #050507;
-  border-top: 1px solid var(--border-glass);
+  background: var(--bg-obsidian);
+  border-top: 1px solid var(--border-divider);
   padding: 28px 0;
 }
 
@@ -1069,12 +1052,20 @@ h1, h2, h3 {
   }
 
   .section-veil--hero {
-    background: linear-gradient(
-      180deg,
-      rgba(7, 7, 9, 0.72) 0%,
-      rgba(58, 6, 16, 0.78) 40%,
-      rgba(7, 7, 9, 0.92) 100%
-    );
+    background:
+      linear-gradient(
+        180deg,
+        rgba(7, 7, 9, 0.62) 0%,
+        transparent 28%,
+        transparent 58%,
+        rgba(7, 7, 9, 0.82) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(7, 7, 9, 0.9) 0%,
+        rgba(48, 6, 14, 0.78) 55%,
+        rgba(7, 7, 9, 0.62) 100%
+      );
   }
 }
 
