@@ -13,13 +13,13 @@
   <meta property="og:url" content="https://fbirussia.ru/" />
   <meta property="og:title" content="Федерация Бильярдного Искусства (ФБИ)" />
   <meta property="og:description" content="Любительские турниры по русскому бильярду, единый регламент, медиапроект «1 стол» и консалтинг клубов." />
-  <meta property="og:image" content="https://fbirussia.ru/assets/img/dlock_1.jpg" />
+  <meta property="og:image" content="https://fbirussia.ru/assets/img/dlock_2.jpg" />
   <meta property="og:site_name" content="Федерация Бильярдного Искусства" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Федерация Бильярдного Искусства (ФБИ)" />
   <meta name="twitter:description" content="Официальный портал ФБИ: турниры, регламент, медиапроект «1 стол»." />
-  <meta name="twitter:image" content="https://fbirussia.ru/assets/img/dlock_1.jpg" />
+  <meta name="twitter:image" content="https://fbirussia.ru/assets/img/dlock_2.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,13 +28,9 @@
 </head>
 <body>
   <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
+    <div class="header-pill">
       <a href="#" class="brand" aria-label="ФБИ — на главную">
-        <img src="logo-fbi.png" alt="Эмблема ФБИ" class="brand-logo" width="46" height="46" />
-        <span class="brand-text">
-          <span class="brand-title">Федерация Бильярдного Искусства</span>
-          <span class="brand-sub">Официальный портал ФБИ</span>
-        </span>
+        <img src="logo-fbi.png" alt="Эмблема ФБИ" class="brand-logo" width="42" height="42" />
       </a>
 
       <nav class="nav-desktop" aria-label="Основная навигация">
@@ -46,7 +42,7 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-ruby btn-sm" data-open-modal="contactModal">Связаться</button>
+        <button type="button" class="btn btn-pill-ruby btn-sm" data-open-modal="contactModal">Связаться</button>
         <button type="button" class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
           <span></span><span></span><span></span>
         </button>
@@ -60,33 +56,35 @@
       <a href="#media">Медиапроект «1 стол»</a>
       <a href="#clubs">Партнёрам и клубам</a>
       <a href="#contacts">Контакты</a>
-      <button type="button" class="btn btn-ruby" data-open-modal="contactModal">Связаться с ФБИ</button>
+      <button type="button" class="btn btn-pill-ruby" data-open-modal="contactModal">Связаться с ФБИ</button>
     </nav>
   </header>
 
   <main>
-    <!-- Блок 1: Hero — фон dlock_1 -->
+    <!-- Блок 1: Hero — фон dlock_2 -->
     <section class="hero section-bg section-bg--1" id="hero" aria-labelledby="heroTitle">
-      <div class="section-veil" aria-hidden="true"></div>
+      <div class="section-veil section-veil--hero" aria-hidden="true"></div>
       <div class="container hero-content">
-        <img src="logo-fbi.png" alt="Федерация Бильярдного Искусства" class="hero-logo reveal" width="150" height="150" />
-        <div class="hero-badge reveal">Русский бильярд • Москва</div>
+        <div class="hero-brand reveal">
+          <img src="logo-fbi.png" alt="Федерация Бильярдного Искусства" class="hero-logo" width="120" height="120" />
+          <div class="hero-badge">Русский бильярд • Москва</div>
+        </div>
         <h1 id="heroTitle" class="reveal">Федерация Бильярдного Искусства</h1>
         <p class="hero-lead reveal">
           Любительские турниры по русскому бильярду, единый спортивный регламент,
           освещение матчей в рамках медиапроекта «1 стол» и профессиональный консалтинг бильярдных клубов.
         </p>
         <div class="hero-actions reveal">
-          <a href="#tournaments" class="btn btn-ruby">Турниры и Положения</a>
-          <button type="button" class="btn btn-glass" data-open-doc="reglament">Единый регламент ФБИ</button>
-          <a href="#clubs" class="btn btn-outline">Партнёрам и клубам</a>
+          <a href="#tournaments" class="btn btn-pill-white">Турниры и Положения</a>
+          <button type="button" class="btn btn-pill-glass" data-open-doc="reglament">Единый регламент ФБИ</button>
+          <a href="#clubs" class="btn btn-pill-glass">Партнёрам и клубам</a>
         </div>
       </div>
     </section>
 
-    <!-- Блок 2: О Федерации — фон dlock_2 -->
+    <!-- Блок 2: О Федерации — фон dlock_1 -->
     <section class="section section-bg section-bg--2" id="about" aria-labelledby="aboutTitle">
-      <div class="section-veil" aria-hidden="true"></div>
+      <div class="section-veil section-veil--about" aria-hidden="true"></div>
       <div class="container section-content">
         <div class="section-head reveal">
           <div class="section-kicker">О Федерации</div>
@@ -114,7 +112,7 @@
 
     <!-- Блок 3: Турниры / Регламент / 1 стол — фон dlock_3 -->
     <section class="section section-bg section-bg--3" id="tournaments" aria-labelledby="tournamentsTitle">
-      <div class="section-veil" aria-hidden="true"></div>
+      <div class="section-veil section-veil--tournaments" aria-hidden="true"></div>
       <div class="container section-content">
         <div class="section-head reveal">
           <div class="section-kicker">Календарь и документы</div>
@@ -145,7 +143,7 @@
                 <li><span>Оргвзнос</span><span>4 000 ₽</span></li>
               </ul>
             </div>
-            <button type="button" class="btn btn-ruby btn-sm" data-open-doc="autumn2026">Читать Положение</button>
+            <button type="button" class="btn btn-pill-ruby btn-sm" data-open-doc="autumn2026">Читать Положение</button>
           </article>
 
           <article class="glass-card t-card reveal" data-status="soon">
@@ -163,7 +161,7 @@
                 <li><span>Статус</span><span>Формирование списка игроков</span></li>
               </ul>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" data-open-doc="oneday">Читать Положение</button>
+            <button type="button" class="btn btn-pill-glass btn-sm" data-open-doc="oneday">Читать Положение</button>
           </article>
 
           <article class="glass-card t-card reveal" data-status="soon">
@@ -180,7 +178,7 @@
                 <li><span>Статус</span><span>Предварительная регистрация</span></li>
               </ul>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" data-open-doc="winter2027">Читать Положение</button>
+            <button type="button" class="btn btn-pill-glass btn-sm" data-open-doc="winter2027">Читать Положение</button>
           </article>
 
           <article class="glass-card t-card reveal" data-status="past">
@@ -197,7 +195,7 @@
                 <li><span>Статус</span><span>Итоги подведены</span></li>
               </ul>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" data-open-doc="summer2026">Читать Положение</button>
+            <button type="button" class="btn btn-pill-glass btn-sm" data-open-doc="summer2026">Читать Положение</button>
           </article>
         </div>
 
@@ -206,7 +204,7 @@
             <h3>Единый спортивный регламент ФБИ (Версия 1.4)</h3>
             <p>Базовый документ Федерации: правила допуска, медиаправа, судейство, дисциплина и целевое назначение взносов.</p>
           </div>
-          <button type="button" class="btn btn-ruby" data-open-doc="reglament">Открыть Регламент</button>
+          <button type="button" class="btn btn-pill-ruby" data-open-doc="reglament">Открыть Регламент</button>
         </div>
 
         <div class="media-block" id="media">
@@ -226,10 +224,10 @@
                 Каждый участник соревнований становится героем спортивного эфира.
               </p>
               <div class="social-row">
-                <a href="https://t.me/+ojAK_Wuala1hNGY6" target="_blank" rel="noopener noreferrer" class="btn btn-ruby btn-sm">Telegram-чат</a>
-                <a href="https://www.youtube.com/@1СТОЛ" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">YouTube «1 СТОЛ»</a>
-                <a href="https://www.tiktok.com/@sanusperaquamspa?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">TikTok</a>
-                <a href="https://vk.com" id="vkLinkMedia" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">ВКонтакте</a>
+                <a href="https://t.me/+ojAK_Wuala1hNGY6" target="_blank" rel="noopener noreferrer" class="btn btn-pill-ruby btn-sm">Telegram-чат</a>
+                <a href="https://www.youtube.com/@1СТОЛ" target="_blank" rel="noopener noreferrer" class="btn btn-pill-glass btn-sm">YouTube «1 СТОЛ»</a>
+                <a href="https://www.tiktok.com/@sanusperaquamspa?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="btn btn-pill-glass btn-sm">TikTok</a>
+                <a href="https://vk.com" id="vkLinkMedia" target="_blank" rel="noopener noreferrer" class="btn btn-pill-glass btn-sm">ВКонтакте</a>
               </div>
             </div>
           </div>
@@ -239,7 +237,7 @@
 
     <!-- Блок 4: Партнёрам / Контакты — фон dlock_4 -->
     <section class="section section-bg section-bg--4" id="clubs" aria-labelledby="clubsTitle">
-      <div class="section-veil" aria-hidden="true"></div>
+      <div class="section-veil section-veil--clubs" aria-hidden="true"></div>
       <div class="container section-content">
         <div class="section-head reveal">
           <div class="section-kicker">Сотрудничество B2B</div>
@@ -277,9 +275,9 @@
               <p>Официальные обращения, предложения о сотрудничестве и запросы от владельцев клубов.</p>
               <div class="email-box">
                 <a href="mailto:manager.ofd@gmail.com" class="email-text">manager.ofd@gmail.com</a>
-                <button type="button" class="btn btn-outline btn-sm" id="copyEmailBtn">Скопировать</button>
+                <button type="button" class="btn btn-pill-glass btn-sm" id="copyEmailBtn">Скопировать</button>
               </div>
-              <button type="button" class="btn btn-ruby btn-sm contact-cta" data-open-modal="contactModal" data-role="general">
+              <button type="button" class="btn btn-pill-ruby btn-sm contact-cta" data-open-modal="contactModal" data-role="general">
                 Написать в ФБИ
               </button>
             </article>
@@ -287,10 +285,10 @@
               <h3>Официальные площадки</h3>
               <p>Анонсы ближайших турниров, регистрация участников, таблицы результатов и видеообзоры матчей.</p>
               <div class="social-row">
-                <a href="https://t.me/+ojAK_Wuala1hNGY6" target="_blank" rel="noopener noreferrer" class="btn btn-ruby btn-sm">Telegram</a>
-                <a href="https://vk.com" id="vkLinkContacts" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">ВКонтакте</a>
-                <a href="https://www.youtube.com/@1СТОЛ" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">YouTube</a>
-                <a href="https://www.tiktok.com/@sanusperaquamspa?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">TikTok</a>
+                <a href="https://t.me/+ojAK_Wuala1hNGY6" target="_blank" rel="noopener noreferrer" class="btn btn-pill-ruby btn-sm">Telegram</a>
+                <a href="https://vk.com" id="vkLinkContacts" target="_blank" rel="noopener noreferrer" class="btn btn-pill-glass btn-sm">ВКонтакте</a>
+                <a href="https://www.youtube.com/@1СТОЛ" target="_blank" rel="noopener noreferrer" class="btn btn-pill-glass btn-sm">YouTube</a>
+                <a href="https://www.tiktok.com/@sanusperaquamspa?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="btn btn-pill-glass btn-sm">TikTok</a>
               </div>
             </article>
           </div>
@@ -323,8 +321,8 @@
       </div>
       <div class="modal-body" id="modalBody"></div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Печать</button>
-        <button type="button" class="btn btn-ruby btn-sm" data-close-modal>Закрыть</button>
+        <button type="button" class="btn btn-pill-glass btn-sm" onclick="window.print()">Печать</button>
+        <button type="button" class="btn btn-pill-ruby btn-sm" data-close-modal>Закрыть</button>
       </div>
     </div>
   </div>
@@ -370,14 +368,14 @@
           </div>
 
           <p class="form-error" id="formError" hidden></p>
-          <button type="submit" class="btn btn-ruby btn-block">Отправить</button>
+          <button type="submit" class="btn btn-pill-ruby btn-block">Отправить</button>
         </form>
 
         <div class="form-success" id="formSuccess" hidden>
           <div class="form-success__icon" aria-hidden="true">✓</div>
           <h3>Обращение принято</h3>
           <p>Оргкомитет ФБИ свяжется с вами. Также можно написать на manager.ofd@gmail.com.</p>
-          <button type="button" class="btn btn-outline" data-close-modal>Закрыть</button>
+          <button type="button" class="btn btn-pill-glass" data-close-modal>Закрыть</button>
         </div>
       </div>
     </div>
