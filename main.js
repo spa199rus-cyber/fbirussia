@@ -9,35 +9,27 @@ const SITE_CONFIG = {
 };
 
 /**
- * UFC-рейтинг по итогам «Осенний марафон 2026» (клуб «ВАДА»):
- * Чемпион + претенденты №1…№10 (11 игроков; 12-й в таблице не входит в топ виджета).
- * Источник: ТУРНИРНАЯ ТАБЛИЦА.xlsx → лист «Рейтинг ФБИ».
+ * Рейтинг берётся из data/ranking-data.js (window.FBI_RANKING),
+ * собранного из data/tournament-autumn-2026.xlsx.
+ * Пересборка: python scripts/build-ranking-data.py
  */
-const RANKING_DATA = {
-  champion: {
-    name: "А. Алексеев",
-    fullName: "Алексеев Андрей Олегович",
-    photo: "assets/img/players/alekseev.jpg",
-    title: "Чемпион",
-    city: "Клуб «ВАДА»",
-    points: 125,
-  },
-  contenders: [
-    { name: "Д. Кошелев", fullName: "Кошелев Дмитрий Владимирович", photo: "assets/img/players/koshelev.jpg", title: "2 место", city: "Клуб «ВАДА»", points: 95 },
-    { name: "А. Лозовой", fullName: "Лозовой Алексей Олегович", photo: "assets/img/players/lozovoy.jpg", title: "3 место", city: "Клуб «ВАДА»", points: 80 },
-    { name: "А. Аппель", fullName: "Аппель Александр Александрович", photo: "assets/img/players/appel.jpg", title: "4 место", city: "Клуб «ВАДА»", points: 60 },
-    { name: "Ж. Тошпулатов", fullName: "Тошпулатов Жахонгир Тохирович", photo: "assets/img/players/toshpulatov.jpg", title: "1/4 финала", city: "Клуб «ВАДА»", points: 40 },
-    { name: "Н. Джамдари", fullName: "Джамдари Нур Мохаммад", photo: "assets/img/players/dzhamdari.jpg", title: "1/4 финала", city: "Клуб «ВАДА»", points: 40 },
-    { name: "С. Федоренко", fullName: "Федоренко Сергей Анатольевич", photo: "assets/img/players/fedorenko.jpg", title: "1/4 финала", city: "Клуб «ВАДА»", points: 40 },
-    { name: "С. Колюжный", fullName: "Колюжный Сергей Александрович", photo: "assets/img/players/kolyuzhny.jpg", title: "1/4 финала", city: "Клуб «ВАДА»", points: 35 },
-    { name: "К. Леонов", fullName: "Леонов Кирилл Дмитриевич", photo: "", title: "Группа", city: "Клуб «ВАДА»", points: 20 },
-    { name: "В. Сиваков", fullName: "Сиваков Вадим Анатольевич", photo: "", title: "Группа", city: "Клуб «ВАДА»", points: 20 },
-    { name: "А. Колобов", fullName: "Колобов Антон Николаевич", photo: "", title: "Группа", city: "Клуб «ВАДА»", points: 20 },
-  ],
-};
+function getRankingBundle() {
+  const data = window.FBI_RANKING;
+  if (!data?.players || !data?.ranking) return null;
 
-/** Сколько претендентов видно до раскрытия (Чемпион + эти строки) */
-const RANKING_COMPACT_CONTENDERS = 4;
+  const champion = data.players[data.ranking.championId];
+  const contenders = (data.ranking.contenderIds || [])
+    .map((id) => data.players[id])
+    .filter(Boolean)
+    .slice(0, 10);
+
+  return {
+    champion,
+    contenders,
+    compactContenders: data.ranking.compactContenders ?? 4,
+    tournamentTitle: data.tournament?.title || "Осенний марафон 2026",
+  };
+}
 
 const DOCS = {
   reglament: {
@@ -503,17 +495,21 @@ function bindAvatarFallbacks(root) {
 }
 
 function buildRankRow({ player, placeHtml, isChampion, collapsed }) {
-  const meta = [player.title, player.city].filter(Boolean).join(" · ");
+  const meta = [player.stage || player.title, player.club || player.city]
+    .filter(Boolean)
+    .join(" · ");
   const classes = [
     "rank-row",
+    "mist-glow",
     isChampion ? "is-champion" : "",
     collapsed ? "is-collapsed" : "",
   ]
     .filter(Boolean)
     .join(" ");
+  const href = `player.html?id=${encodeURIComponent(player.id || "")}`;
 
   return `
-    <div class="${classes}" data-rank-extra="${collapsed ? "true" : "false"}">
+    <a class="${classes}" href="${href}" data-rank-extra="${collapsed ? "true" : "false"}" aria-label="Карточка игрока ${escapeHtml(player.fullName || player.name)}">
       <div class="rank-row__place">${placeHtml}</div>
       ${buildAvatarHtml(player)}
       <div class="rank-row__info">
@@ -521,32 +517,38 @@ function buildRankRow({ player, placeHtml, isChampion, collapsed }) {
         <div class="rank-row__meta">${escapeHtml(meta)}</div>
       </div>
       <div class="rank-row__points">${formatPoints(player.points)}</div>
-    </div>
+    </a>
   `;
 }
 
 function renderRanking() {
   const list = document.getElementById("rankingList");
   const toggle = document.getElementById("rankingToggle");
-  if (!list || !RANKING_DATA.champion) return;
+  const note = document.querySelector(".ranking-widget__note");
+  const bundle = getRankingBundle();
+  if (!list || !bundle?.champion) return;
 
-  const contenders = (RANKING_DATA.contenders || []).slice(0, 10);
+  if (note && bundle.tournamentTitle) {
+    note.textContent = bundle.tournamentTitle;
+  }
+
   const expanded = list.dataset.expanded === "true";
+  const compact = bundle.compactContenders;
 
   const championHtml = buildRankRow({
-    player: RANKING_DATA.champion,
+    player: bundle.champion,
     placeHtml: `<span class="champion-badge">C</span><span class="rank-row__place-label">Чемпион</span>`,
     isChampion: true,
     collapsed: false,
   });
 
-  const contenderHtml = contenders
+  const contenderHtml = bundle.contenders
     .map((player, index) =>
       buildRankRow({
         player,
-        placeHtml: `№&nbsp;${index + 1}`,
+        placeHtml: `№&nbsp;${player.contenderRank || index + 1}`,
         isChampion: false,
-        collapsed: !expanded && index >= RANKING_COMPACT_CONTENDERS,
+        collapsed: !expanded && index >= compact,
       })
     )
     .join("");

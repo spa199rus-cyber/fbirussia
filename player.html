@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Карточка игрока — ФБИ</title>
+  <meta name="description" content="Карточка игрока Федерации Бильярдного Искусства: фото, рейтинг и статистика турниров." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/lucide@0.469.0" defer></script>
+</head>
+<body class="page-player">
+  <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
+  <div class="night-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-bar">
+      <a href="index.html" class="brand" aria-label="ФБИ — на главную">
+        <img src="logo-fbi.png" alt="Эмблема ФБИ" class="brand-logo" width="48" height="48" />
+        <span class="brand-text">
+          <span class="brand-text__abbr">ФБИ</span>
+          <span class="brand-text__full">Федерация Бильярдного Искусства</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a href="index.html#ranking" class="btn btn-gold-outline btn-sm mist-glow">
+          <i data-lucide="arrow-left"></i>
+          К рейтингу
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="player-main">
+    <div class="container player-shell" id="playerRoot">
+      <p class="player-loading">Загрузка карточки игрока…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="logo-fbi.png" alt="ФБИ" width="38" height="38" />
+        <div>
+          <strong>Федерация Бильярдного Искусства (ФБИ)</strong>
+          <span>г. Москва • 2026</span>
+        </div>
+      </div>
+      <div class="footer-mail">
+        <a href="index.html#ranking">Вернуться к рейтингу</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/ranking-data.js"></script>
+  <script src="player.js" defer></script>
+</body>
+</html>
