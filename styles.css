@@ -623,6 +623,16 @@ main,
   color: var(--color-white);
 }
 
+.ranking-widget__note {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
 .ranking-list {
   display: flex;
   flex-direction: column;

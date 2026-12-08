@@ -9,32 +9,34 @@ const SITE_CONFIG = {
 };
 
 /**
- * UFC-рейтинг: Чемпион + претенденты №1…№9 (итого топ-10).
- * Подставьте реальные photo: "assets/img/players/name.jpg" — при ошибке загрузки
- * останутся инициалы в круге-заглушке.
+ * UFC-рейтинг по итогам «Осенний марафон 2026» (клуб «ВАДА»):
+ * Чемпион + претенденты №1…№10 (11 игроков; 12-й в таблице не входит в топ виджета).
+ * Источник: ТУРНИРНАЯ ТАБЛИЦА.xlsx → лист «Рейтинг ФБИ».
  */
 const RANKING_DATA = {
   champion: {
-    name: "А. Морозов",
-    photo: "", // например: "assets/img/players/morozov.jpg"
-    title: "МС",
-    city: "Москва",
-    points: 2500,
+    name: "А. Алексеев",
+    fullName: "Алексеев Андрей Олегович",
+    photo: "assets/img/players/alekseev.jpg",
+    title: "Чемпион",
+    city: "Клуб «ВАДА»",
+    points: 125,
   },
   contenders: [
-    { name: "Д. Соколов", photo: "", title: "МС", city: "Санкт-Петербург", points: 2380 },
-    { name: "И. Волков", photo: "", title: "КМС", city: "Казань", points: 2290 },
-    { name: "Н. Орлов", photo: "", title: "МС", city: "Екатеринбург", points: 2210 },
-    { name: "П. Белов", photo: "", title: "КМС", city: "Новосибирск", points: 2140 },
-    { name: "С. Кузнецов", photo: "", title: "МС", city: "Нижний Новгород", points: 2080 },
-    { name: "М. Лебедев", photo: "", title: "КМС", city: "Самара", points: 2015 },
-    { name: "Р. Фёдоров", photo: "", title: "КМС", city: "Ростов-на-Дону", points: 1960 },
-    { name: "Е. Смирнов", photo: "", title: "1 р.", city: "Краснодар", points: 1895 },
-    { name: "В. Павлов", photo: "", title: "КМС", city: "Воронеж", points: 1830 },
+    { name: "Д. Кошелев", fullName: "Кошелев Дмитрий Владимирович", photo: "assets/img/players/koshelev.jpg", title: "2 место", city: "Клуб «ВАДА»", points: 95 },
+    { name: "А. Лозовой", fullName: "Лозовой Алексей Олегович", photo: "assets/img/players/lozovoy.jpg", title: "3 место", city: "Клуб «ВАДА»", points: 80 },
+    { name: "А. Аппель", fullName: "Аппель Александр Александрович", photo: "assets/img/players/appel.jpg", title: "4 место", city: "Клуб «ВАДА»", points: 60 },
+    { name: "Ж. Тошпулатов", fullName: "Тошпулатов Жахонгир Тохирович", photo: "assets/img/players/toshpulatov.jpg", title: "1/4 финала", city: "Клуб «ВАДА»", points: 40 },
+    { name: "Н. Джамдари", fullName: "Джамдари Нур Мохаммад", photo: "assets/img/players/dzhamdari.jpg", title: "1/4 финала", city: "Клуб «ВАДА»", points: 40 },
+    { name: "С. Федоренко", fullName: "Федоренко Сергей Анатольевич", photo: "assets/img/players/fedorenko.jpg", title: "1/4 финала", city: "Клуб «ВАДА»", points: 40 },
+    { name: "С. Колюжный", fullName: "Колюжный Сергей Александрович", photo: "assets/img/players/kolyuzhny.jpg", title: "1/4 финала", city: "Клуб «ВАДА»", points: 35 },
+    { name: "К. Леонов", fullName: "Леонов Кирилл Дмитриевич", photo: "", title: "Группа", city: "Клуб «ВАДА»", points: 20 },
+    { name: "В. Сиваков", fullName: "Сиваков Вадим Анатольевич", photo: "", title: "Группа", city: "Клуб «ВАДА»", points: 20 },
+    { name: "А. Колобов", fullName: "Колобов Антон Николаевич", photo: "", title: "Группа", city: "Клуб «ВАДА»", points: 20 },
   ],
 };
 
-/** Сколько претендентов видно до раскрытия (Чемпион + эти строки ≈ как на скриншоте) */
+/** Сколько претендентов видно до раскрытия (Чемпион + эти строки) */
 const RANKING_COMPACT_CONTENDERS = 4;
 
 const DOCS = {
@@ -528,7 +530,7 @@ function renderRanking() {
   const toggle = document.getElementById("rankingToggle");
   if (!list || !RANKING_DATA.champion) return;
 
-  const contenders = (RANKING_DATA.contenders || []).slice(0, 9);
+  const contenders = (RANKING_DATA.contenders || []).slice(0, 10);
   const expanded = list.dataset.expanded === "true";
 
   const championHtml = buildRankRow({
