@@ -755,55 +755,69 @@ main,
 
 .hero-panel {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 0;
-  align-items: stretch;
-  min-height: 440px;
+  display: block;
+  min-height: 480px;
   padding: 0;
   border-radius: var(--radius);
-  background:
-    radial-gradient(ellipse 80% 70% at 78% 45%, rgba(8, 48, 34, 0.28) 0%, transparent 58%),
-    linear-gradient(
-      145deg,
-      rgba(5, 18, 13, 0.96) 0%,
-      rgba(2, 8, 6, 0.96) 55%,
-      rgba(1, 4, 3, 0.98) 100%
-    );
+  background: #010203;
   border: 1px solid var(--border-gold);
   box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.45),
     inset 0 1px 0 rgba(197, 160, 89, 0.08);
-  overflow: hidden; /* фото не вылезает за скругление панели */
+  overflow: hidden;
 }
 
-.hero-panel::before {
+/* Desktop: фото — фон всего блока, текст поверх слева */
+.hero-panel__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #010203;
+  min-height: 0;
+}
+
+.hero-panel__photo {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 22%;
+}
+
+/* Плотный чёрный уход слева — без зелёной подложки */
+.hero-panel__media::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    ellipse 70% 55% at 28% 25%,
-    rgba(10, 52, 36, 0.22) 0%,
-    transparent 60%
-  );
   pointer-events: none;
   z-index: 1;
-}
-
-.hero-panel__copy,
-.hero-panel__media {
-  position: relative;
-  z-index: 2;
-  min-width: 0;
+  background: linear-gradient(
+    90deg,
+    #010203 0%,
+    #010203 22%,
+    rgba(1, 2, 3, 0.88) 34%,
+    rgba(1, 2, 3, 0.45) 48%,
+    rgba(1, 2, 3, 0.12) 62%,
+    transparent 76%
+  );
 }
 
 .hero-panel__copy {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 18px;
-  padding: 28px 18px 28px 28px;
-  z-index: 3;
+  min-height: 480px;
+  max-width: min(32rem, 46%);
+  padding: 36px 28px 36px 32px;
+  min-width: 0;
 }
 
 .hero-panel h1 {
@@ -856,42 +870,6 @@ main,
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 4px;
-}
-
-.hero-panel__media {
-  position: relative;
-  overflow: hidden;
-  min-height: 100%;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  background: #010203;
-}
-
-/* Градиент влево → текст читается, рамки нет */
-.hero-panel__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  background: linear-gradient(
-    90deg,
-    rgba(2, 8, 6, 0.98) 0%,
-    rgba(2, 8, 6, 0.82) 16%,
-    rgba(2, 8, 6, 0.35) 38%,
-    rgba(2, 8, 6, 0.08) 58%,
-    transparent 72%
-  );
-}
-
-.hero-panel__photo {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 62% 18%;
 }
 
 /* ----- Ranking widget (UFC) ----- */
@@ -1863,7 +1841,6 @@ a.rank-row:focus-visible {
   }
 
   .hero-panel {
-    grid-template-columns: 1fr;
     min-height: 0;
   }
 
@@ -1872,11 +1849,14 @@ a.rank-row:focus-visible {
   }
 
   .hero-panel__copy {
+    min-height: 0;
+    max-width: none;
     padding: 22px 20px 16px;
   }
 
   .hero-panel__media {
-    min-height: 0;
+    position: relative;
+    inset: auto;
     width: 100%;
     max-width: 100%;
     aspect-ratio: 16 / 10;
@@ -1885,10 +1865,10 @@ a.rank-row:focus-visible {
   .hero-panel__media::after {
     background: linear-gradient(
       180deg,
-      rgba(2, 8, 6, 0.55) 0%,
-      transparent 28%,
-      transparent 72%,
-      rgba(1, 2, 3, 0.35) 100%
+      rgba(1, 2, 3, 0.5) 0%,
+      transparent 26%,
+      transparent 74%,
+      rgba(1, 2, 3, 0.3) 100%
     );
   }
 
