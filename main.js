@@ -61,11 +61,13 @@ const DOCS = {
     `,
   },
   championsLeague: {
-    title: "Положение: «Лига чемпионов» (Малаховка)",
+    title: "«Лига чемпионов» — закрытый формат (Малаховка)",
     html: `
-      <p><strong>Организатор:</strong> Федерация Бильярдного Искусства (ФБИ)<br/>
-      <strong>Площадка:</strong> Клуб «Sivakov Brothers», Быковское ш., 48/4, п.г.т. Малаховка, 2 этаж<br/>
-      <strong>Даты:</strong> 19–20 декабря 2026 г. (главный день — 20 декабря)</p>
+      <p><strong>Статус:</strong> закрытое клубное мероприятие только для игроков клуба «Sivakov Brothers».<br/>
+      <strong>Площадка:</strong> Быковское ш., 48/4, п.г.т. Малаховка, 2 этаж<br/>
+      <strong>Дата:</strong> 20 декабря 2026 г.</p>
+      <h4>Как попасть в состав</h4>
+      <p>Открытая внешняя регистрация не проводится. Если вы активный клиент клуба «Sivakov Brothers», обратитесь к управляющему клуба — она поможет с регистрацией и добавит вас в закрытый состав турнира. Состав формируется в отдельной Telegram-группе: проверенных участников добавляет только администратор.</p>
       <h4>Параметры турнира</h4>
       <ul>
         <li><strong>Дисциплина:</strong> Свободная пирамида</li>
@@ -73,7 +75,7 @@ const DOCS = {
         <li><strong>Оргвзнос:</strong> 5 000 ₽</li>
         <li><strong>Призовой фонд (топ-3):</strong> 10 000 / 7 000 / 5 000 ₽</li>
       </ul>
-      <p>Регистрация и актуальная сетка публикуются в официальном Telegram-чате ФБИ. Медиасопровождение — проект «1 стол».</p>
+      <p>Медиасопровождение — проект «1 стол».</p>
     `,
   },
   autumn2026: {
@@ -308,22 +310,28 @@ function renderTournaments() {
         .join("");
       const btnClass = t.cta === "gold" ? "btn btn-gold btn-sm" : "btn btn-gold-outline btn-sm";
       const featured = t.featured ? " t-card--featured" : "";
+      const closed = t.closed ? " t-card--closed" : "";
       const highlight = t.highlight
         ? `<p class="t-highlight">${escapeHtml(t.highlight)}</p>`
         : "";
+      const access = t.accessNote
+        ? `<p class="t-access">${escapeHtml(t.accessNote)}</p>`
+        : "";
+      const ctaLabel = t.ctaLabel || "Читать Положение";
       return `
-        <article class="glass-card t-card mist-glow reveal${featured}" data-status="${escapeHtml(t.status)}" data-series="${escapeHtml(t.series || "")}">
+        <article class="glass-card t-card mist-glow reveal${featured}${closed}" data-status="${escapeHtml(t.status)}" data-series="${escapeHtml(t.series || "")}">
           <div>
             <div class="t-meta-top">
-              <span class="${pillClass(t.status)}">${escapeHtml(t.pill || "")}</span>
+              <span class="${pillClass(t.status)}${t.closed ? " pill-closed" : ""}">${escapeHtml(t.pill || "")}</span>
               <span class="t-dates">${escapeHtml(t.dates || "")}</span>
             </div>
             <h3>${escapeHtml(t.title)}</h3>
             ${highlight}
+            ${access}
             <p>${escapeHtml(t.description || "")}</p>
             <ul class="t-list">${details}</ul>
           </div>
-          <button type="button" class="${btnClass}" data-open-doc="${escapeHtml(t.docId || "reglament")}">Читать Положение</button>
+          <button type="button" class="${btnClass}" data-open-doc="${escapeHtml(t.docId || "reglament")}">${escapeHtml(ctaLabel)}</button>
         </article>`;
     })
     .join("");
