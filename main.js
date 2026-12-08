@@ -60,11 +60,28 @@ const DOCS = {
       <p><strong>5.2. Целевое назначение взносов:</strong> средства направляются на формирование призового фонда соревнований, изготовление наградной атрибутики (кубки, медали, грамоты), судейское и техническое обеспечение матчей, а также на развитие и популяризацию русского бильярда под эгидой ФБИ.</p>
     `,
   },
+  championsLeague: {
+    title: "Положение: «Лига чемпионов» (Малаховка)",
+    html: `
+      <p><strong>Организатор:</strong> Федерация Бильярдного Искусства (ФБИ)<br/>
+      <strong>Площадка:</strong> Клуб «Sivakov Brothers», Быковское ш., 48/4, п.г.т. Малаховка, 2 этаж<br/>
+      <strong>Даты:</strong> 19–20 декабря 2026 г. (главный день — 20 декабря)</p>
+      <h4>Параметры турнира</h4>
+      <ul>
+        <li><strong>Дисциплина:</strong> Свободная пирамида</li>
+        <li><strong>Формат:</strong> 75 / 90 мин, лимит 60 секунд на удар</li>
+        <li><strong>Оргвзнос:</strong> 5 000 ₽</li>
+        <li><strong>Призовой фонд (топ-3):</strong> 10 000 / 7 000 / 5 000 ₽</li>
+      </ul>
+      <p>Регистрация и актуальная сетка публикуются в официальном Telegram-чате ФБИ. Медиасопровождение — проект «1 стол».</p>
+    `,
+  },
   autumn2026: {
     title: "Положение о турнире «Осенний марафон 2026»",
     html: `
       <p><strong>Организаторы:</strong> Единая Лига & Федерация Бильярдного Искусства (ФБИ)<br/>
-      <strong>Место проведения:</strong> Клуб «ВАДА» (г. Москва)</p>
+      <strong>Место проведения:</strong> Клуб «ВАДА», Коммунарка, Москва<br/>
+      <strong>Статус:</strong> Турнир полностью завершён (финал — 28 ноября 2026 г.)</p>
 
       <h4>1. Сроки и этапы проведения</h4>
       <ul>
@@ -112,19 +129,18 @@ const DOCS = {
     `,
   },
   winter2027: {
-    title: "Положение: «Зимний марафон 2027» (Анонс)",
+    title: "Положение: марафоны клуба «ВАДА» (Коммунарка)",
     html: `
       <p><strong>Организатор:</strong> Федерация Бильярдного Искусства (ФБИ)<br/>
-      <strong>Сроки:</strong> Зима 2027 г.</p>
-      <p>Продолжение рейтинговой серии любительских марафонов ФБИ. Формат: групповой этап с гибким графиком встреч и финальный этап плей-офф на равных. Подробное Приложение будет опубликовано за 14 дней до старта регистрации.</p>
-    `,
-  },
-  summer2026: {
-    title: "Архив: «Летний кубок открытия 2026»",
-    html: `
-      <p><strong>Статус:</strong> Турнир завершён<br/>
-      <strong>Место проведения:</strong> Клуб «ВАДА», г. Москва</p>
-      <p>Турнир проведён на 12-футовых столах по дисциплине «Московская пирамида» с солидарным судейством. Победители и призёры награждены кубками и грамотами Федерации Бильярдного Искусства.</p>
+      <strong>Площадка:</strong> Клуб «ВАДА», Коммунарка, Москва</p>
+      <h4>График марафонов</h4>
+      <ul>
+        <li><strong>Зимний марафон 2027</strong> — февраль 2027 (ближайший цикл)</li>
+        <li><strong>Весенний марафон 2027</strong> — апрель 2027</li>
+        <li><strong>Летний марафон 2027</strong> — август 2027</li>
+        <li><strong>Осенний марафон 2027</strong> — ноябрь 2027</li>
+      </ul>
+      <p>Марафоны проходят в первые месяцы сезонов. Формат: групповой этап с гибким графиком встреч и плей-офф на равных. Подробное Положение публикуется за 14 дней до старта регистрации каждого цикла.</p>
     `,
   },
 };
@@ -242,21 +258,100 @@ if ("IntersectionObserver" in window) {
   revealEls.forEach((el) => el.classList.add("is-visible"));
 }
 
-/* ---------- Tournament filters ---------- */
-const filterBtns = document.querySelectorAll(".filter-btn");
-const tCards = document.querySelectorAll(".t-card");
+/* ---------- Tournaments from data/events-data.js ---------- */
+function pillClass(status) {
+  if (status === "live") return "pill pill-live";
+  if (status === "past") return "pill pill-past";
+  return "pill pill-soon";
+}
 
-filterBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filterBtns.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    const filter = btn.dataset.filter;
-    tCards.forEach((card) => {
-      card.style.display =
-        filter === "all" || card.dataset.status === filter ? "flex" : "none";
+function renderMarathonSchedule() {
+  const root = document.getElementById("marathonSchedule");
+  const events = window.FBI_EVENTS;
+  if (!root || !events?.marathonSchedule?.length) return;
+
+  const venue = events.venues?.vada;
+  root.innerHTML = `
+    <div class="marathon-schedule__head">
+      <div>
+        <div class="section-kicker">Домашняя серия</div>
+        <h3>Марафоны клуба «ВАДА»</h3>
+        <p>${escapeHtml(venue?.full || "Коммунарка, Москва")} — сезонный график (кроме ближайшего зимнего цикла: февраль 2027)</p>
+      </div>
+    </div>
+    <ol class="marathon-schedule__list">
+      ${events.marathonSchedule
+        .map(
+          (item) => `
+        <li class="marathon-schedule__item mist-glow">
+          <span class="marathon-schedule__when">${escapeHtml(item.when)}</span>
+          <span class="marathon-schedule__title">${escapeHtml(item.title)}</span>
+        </li>`
+        )
+        .join("")}
+    </ol>
+  `;
+}
+
+function renderTournaments() {
+  const grid = document.getElementById("tournamentsGrid");
+  const events = window.FBI_EVENTS;
+  if (!grid || !events?.tournaments?.length) return;
+
+  grid.innerHTML = events.tournaments
+    .map((t) => {
+      const details = (t.details || [])
+        .map(
+          ([k, v]) =>
+            `<li><span>${escapeHtml(k)}</span><span>${escapeHtml(v)}</span></li>`
+        )
+        .join("");
+      const btnClass = t.cta === "gold" ? "btn btn-gold btn-sm" : "btn btn-gold-outline btn-sm";
+      const featured = t.featured ? " t-card--featured" : "";
+      const highlight = t.highlight
+        ? `<p class="t-highlight">${escapeHtml(t.highlight)}</p>`
+        : "";
+      return `
+        <article class="glass-card t-card mist-glow reveal${featured}" data-status="${escapeHtml(t.status)}" data-series="${escapeHtml(t.series || "")}">
+          <div>
+            <div class="t-meta-top">
+              <span class="${pillClass(t.status)}">${escapeHtml(t.pill || "")}</span>
+              <span class="t-dates">${escapeHtml(t.dates || "")}</span>
+            </div>
+            <h3>${escapeHtml(t.title)}</h3>
+            ${highlight}
+            <p>${escapeHtml(t.description || "")}</p>
+            <ul class="t-list">${details}</ul>
+          </div>
+          <button type="button" class="${btnClass}" data-open-doc="${escapeHtml(t.docId || "reglament")}">Читать Положение</button>
+        </article>`;
+    })
+    .join("");
+
+  grid.querySelectorAll(".reveal").forEach((el) => {
+    el.classList.add("is-visible");
+  });
+  refreshIcons();
+}
+
+function initTournamentFilters() {
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const filter = btn.dataset.filter;
+      document.querySelectorAll("#tournamentsGrid .t-card").forEach((card) => {
+        card.style.display =
+          filter === "all" || card.dataset.status === filter ? "flex" : "none";
+      });
     });
   });
-});
+}
+
+renderMarathonSchedule();
+renderTournaments();
+initTournamentFilters();
 
 /* ---------- Copy email ---------- */
 const copyEmailBtn = document.getElementById("copyEmailBtn");
@@ -322,10 +417,10 @@ function openDocModal(key) {
   openModal("docModal");
 }
 
-document.querySelectorAll("[data-open-doc]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    openDocModal(btn.getAttribute("data-open-doc"));
-  });
+document.addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-open-doc]");
+  if (!btn) return;
+  openDocModal(btn.getAttribute("data-open-doc"));
 });
 
 document.querySelectorAll("[data-open-modal]").forEach((btn) => {
@@ -524,14 +619,10 @@ function buildRankRow({ player, placeHtml, isChampion, collapsed }) {
 function renderRanking() {
   const list = document.getElementById("rankingList");
   const toggle = document.getElementById("rankingToggle");
-  const note = document.querySelector(".ranking-widget__note");
   const bundle = getRankingBundle();
   if (!list || !bundle?.champion) return;
 
-  if (note && bundle.tournamentTitle) {
-    note.textContent = bundle.tournamentTitle;
-  }
-
+  // Название турнира в виджете рейтинга намеренно не выводим
   const expanded = list.dataset.expanded === "true";
   const compact = bundle.compactContenders;
 

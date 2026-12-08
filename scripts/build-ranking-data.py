@@ -171,7 +171,7 @@ def main() -> None:
         "tournament": {
             "id": "autumn-2026",
             "title": "Осенний марафон 2026",
-            "venue": "Клуб «ВАДА», Испанские кварталы, Москва",
+            "venue": "Клуб «ВАДА», Коммунарка, Москва",
             "discipline": "Московская пирамида",
             "sourceFile": "data/tournament-autumn-2026.xlsx",
         },

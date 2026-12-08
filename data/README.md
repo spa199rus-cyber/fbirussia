@@ -1,52 +1,50 @@
-# Данные рейтинга ФБИ
+# Данные рейтинга и календаря ФБИ
 
 ## Файлы
 
 | Файл | Назначение |
 |------|------------|
 | `tournament-autumn-2026.xlsx` | Исходная турнирная таблица (копия Excel) |
-| `ranking-data.js` | JS-модуль для сайта (`window.FBI_RANKING`) |
+| `ranking-data.js` | Рейтинг + матчи (`window.FBI_RANKING`) |
+| `events-data.js` | Календарь турниров и график марафонов (`window.FBI_EVENTS`) |
 
-Пересборка после правки Excel:
+## Пересборка рейтинга из Excel
 
 ```bash
 python scripts/build-ranking-data.py
 ```
 
-## Структура листа «Рейтинг ФБИ»
+Источник: лист «Рейтинг ФБИ» + протоколы «Группы и Плей-офф».
 
-| Колонка | Поле в JS | Описание |
-|---------|-----------|----------|
-| Место | `place` | Итоговое место 1…12 |
+### Поля сводной таблицы
+
+| Колонка Excel | Поле JS | Описание |
+|---------------|---------|----------|
+| Место | `place` | 1…12 |
 | Участник (ФИО) | `fullName` / `name` | Полное и короткое имя |
 | Группа | `group` | А / В / С |
 | Итоговый этап / место | `stage` | 1 место, 1/4, группа… |
-| Побед в матчах | `wins` | (уточняется по протоколам) |
+| Побед в матчах | `wins` | |
 | Выиграно партий | `framesWon` | |
 | Забито шаров | `balls` | |
 | Разница шаров | `ballDiff` | |
 | База за этап | `basePoints` | |
 | Бонус за победы | `bonusPoints` | |
-| Итого рейтинг | `points` | Баллы рейтинга ФБИ |
+| Итого рейтинг | `points` | |
 | Дисциплина | `discipline` | |
 
-## Структура листа «Группы и Плей-офф»
+Дополнительно из протоколов: `losses`, `matchesPlayed`, `matches[]`
+(`stage`, `code`, `opponent`, `result` W/L, `score`, `frames[]`).
 
-Матчи → массив `matches[]` у игрока:
+### Иерархия UFC на сайте
 
-- `stage`, `code`, `opponent`, `opponentFull`
-- `result` (`W` / `L`), `score`, `frames[]`
+- `ranking.championId` — Чемпион («C»)
+- `ranking.contenderIds` — до 10 претендентов № 1…№ 10
+- `ranking.compactContenders` — сколько претендентов видно до раскрытия (4 → Чемпион + топ-5)
 
-## Фото
+Название турнира в виджете рейтинга **не выводится**.
 
-Папка: `assets/img/players/`
+## Календарь (`events-data.js`)
 
-Ожидаемые имена файлов:
-
-```
-alekseev.jpg, koshelev.jpg, lozovoy.jpg, appel.jpg,
-toshpulatov.jpg, dzhamdari.jpg, fedorenko.jpg, kolyuzhny.jpg,
-leonov.jpg, sivakov.jpg, kolobov.jpg, zaytsev.jpg
-```
-
-Если файла нет — на сайте показываются инициалы.
+- Новые турниры в Малаховке: добавьте объект в `tournaments` с `series: "malakhovka"`.
+- График марафонов «ВАДА»: массив `marathonSchedule`.

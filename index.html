@@ -52,7 +52,7 @@
 
       <div class="header-actions">
         <button type="button" class="btn btn-gold-outline btn-sm" data-open-modal="contactModal">
-          Вступить / Личный кабинет
+          Вступить
         </button>
         <button type="button" class="icon-btn" id="searchBtn" aria-label="Поиск">
           <i data-lucide="search"></i>
@@ -71,7 +71,7 @@
       <a href="#about">О Федерации</a>
       <a href="#clubs">Партнёрам и клубам</a>
       <a href="#contacts">Контакты</a>
-      <button type="button" class="btn btn-gold" data-open-modal="contactModal">Вступить / Связаться</button>
+      <button type="button" class="btn btn-gold" data-open-modal="contactModal">Вступить</button>
     </nav>
   </header>
 
@@ -83,7 +83,7 @@
           <article class="hero-panel reveal">
             <div class="hero-panel__copy">
               <h1 id="heroTitle">Федерация Бильярдного Искусства России</h1>
-              <p class="hero-panel__subtitle">Осенний марафон 2026 / Московская пирамида · Клуб «ВАДА»</p>
+              <p class="hero-panel__subtitle">Лига чемпионов · Малаховка · 20 декабря 2026</p>
               <div class="hero-panel__actions">
                 <button type="button" class="btn btn-gold" data-open-modal="contactModal" data-role="player">
                   Регистрация на турнир
@@ -106,11 +106,10 @@
           <aside class="ranking-widget reveal" id="ranking" aria-labelledby="rankingTitle">
             <div class="ranking-widget__head">
               <h2 id="rankingTitle">Текущий рейтинг</h2>
-              <span class="ranking-widget__note">Осенний марафон 2026</span>
             </div>
 
             <div class="ranking-list" id="rankingList" data-expanded="false">
-              <!-- Рендерится из RANKING_DATA в main.js -->
+              <!-- Рендерится из data/ranking-data.js (window.FBI_RANKING) -->
             </div>
 
             <button type="button" class="btn btn-gold-outline btn-block ranking-toggle" id="rankingToggle" aria-expanded="false">
@@ -121,33 +120,18 @@
         </div>
 
         <div class="hero-bottom reveal">
-          <a href="#about" class="stat-card">
-            <div class="stat-card__value">58</div>
-            <div class="stat-card__label">Регионов</div>
-            <i data-lucide="chevron-right" class="stat-card__icon"></i>
+          <a href="#tournaments" class="stat-card stat-card--geo mist-glow">
+            <div class="stat-card__kicker">Домашняя география</div>
+            <div class="stat-card__value stat-card__value--text">Москва и Подмосковье</div>
+            <div class="stat-card__label">ВАДА · Коммунарка · Sivakov Brothers · Малаховка</div>
+            <i data-lucide="map-pin" class="stat-card__icon"></i>
           </a>
 
-          <a href="#tournaments" class="stat-card">
-            <div class="stat-card__value">42+</div>
-            <div class="stat-card__label">Турнира в год</div>
-            <i data-lucide="chevron-right" class="stat-card__icon"></i>
-          </a>
-
-          <a href="#media" class="news-card">
-            <div class="news-card__meta">
-              <span>Свежие новости</span>
-              <i data-lucide="chevron-right"></i>
-            </div>
-            <div class="news-card__body">
-              <img
-                src="assets/img/dlock_1.jpg"
-                alt=""
-                class="news-card__thumb"
-                width="96"
-                height="72"
-              />
-              <p class="news-card__title">Результаты Чемпионата России</p>
-            </div>
+          <a href="#tournaments" class="stat-card mist-glow">
+            <div class="stat-card__kicker">Клуб «ВАДА»</div>
+            <div class="stat-card__value">4</div>
+            <div class="stat-card__label">Марафона в сезон · зима → весна → лето → осень</div>
+            <i data-lucide="calendar-days" class="stat-card__icon"></i>
           </a>
         </div>
       </div>
@@ -160,8 +144,8 @@
           <div class="section-kicker">О Федерации</div>
           <h2 id="aboutTitle">Структура и Оргкомитет ФБИ</h2>
           <p>
-            Федерация Бильярдного Искусства объединяет любителей русского бильярда,
-            организует регулярные турниры различных форматов и выстраивает системную работу с бильярдными клубами.
+            Федерация Бильярдного Искусства развивает любительский русский бильярд в домашней географии
+            «Москва и Подмосковье»: клуб «ВАДА» (Коммунарка) и площадки в Малаховке, регулярные марафоны и рейтинговые турниры.
           </p>
         </div>
 
@@ -196,76 +180,12 @@
           <button type="button" class="filter-btn" data-filter="past">Прошедшие</button>
         </div>
 
+        <div class="marathon-schedule reveal" id="marathonSchedule" aria-label="График марафонов клуба ВАДА">
+          <!-- Рендерится из data/events-data.js -->
+        </div>
+
         <div class="grid-2" id="tournamentsGrid">
-          <article class="glass-card t-card reveal" data-status="live">
-            <div>
-              <div class="t-meta-top">
-                <span class="pill pill-live">Идёт сейчас</span>
-                <span class="t-dates">30 окт — 28 ноя 2026</span>
-              </div>
-              <h3>«Осенний марафон 2026»</h3>
-              <p>Любительский турнир в клубе «ВАДА» (Москва). Групповой этап с системой гандикапов и плей-офф ТОП-8 по сквозному рейтингу.</p>
-              <ul class="t-list">
-                <li><span>Площадка</span><span>Клуб «ВАДА», Москва</span></li>
-                <li><span>Дисциплина</span><span>Московская / Свободная пирамида</span></li>
-                <li><span>Финал</span><span>28 ноября 2026 г.</span></li>
-                <li><span>Оргвзнос</span><span>4 000 ₽</span></li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn-gold btn-sm" data-open-doc="autumn2026">Читать Положение</button>
-          </article>
-
-          <article class="glass-card t-card reveal" data-status="soon">
-            <div>
-              <div class="t-meta-top">
-                <span class="pill pill-soon">Анонс • Блиц</span>
-                <span class="t-dates">16 участников</span>
-              </div>
-              <h3>«Кубок одного дня»</h3>
-              <p>Динамичный турнир выходного дня с освещением матчей каналом «1 стол».</p>
-              <ul class="t-list">
-                <li><span>Формат</span><span>Олимпийка до 2-х поражений</span></li>
-                <li><span>Дисциплина</span><span>Свободная пирамида 75 мин</span></li>
-                <li><span>Медиа</span><span>Прямой эфир «1 стол»</span></li>
-                <li><span>Статус</span><span>Формирование списка игроков</span></li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn-gold-outline btn-sm" data-open-doc="oneday">Читать Положение</button>
-          </article>
-
-          <article class="glass-card t-card reveal" data-status="soon">
-            <div>
-              <div class="t-meta-top">
-                <span class="pill pill-soon">Анонс • Сезон</span>
-                <span class="t-dates">Зима 2027</span>
-              </div>
-              <h3>«Зимний марафон 2027»</h3>
-              <p>Открытая серия длительного формата с гибким расписанием встреч и рейтинговым зачётом ФБИ.</p>
-              <ul class="t-list">
-                <li><span>Формат</span><span>Групповой этап + Плей-офф</span></li>
-                <li><span>Столы</span><span>12 футов (русский бильярд)</span></li>
-                <li><span>Статус</span><span>Предварительная регистрация</span></li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn-gold-outline btn-sm" data-open-doc="winter2027">Читать Положение</button>
-          </article>
-
-          <article class="glass-card t-card reveal" data-status="past">
-            <div>
-              <div class="t-meta-top">
-                <span class="pill pill-past">Завершён</span>
-                <span class="t-dates">Лето 2026</span>
-              </div>
-              <h3>«Летний кубок открытия 2026»</h3>
-              <p>Стартовый любительский турнир серии с солидарным судейством и памятными наградами каждому участнику.</p>
-              <ul class="t-list">
-                <li><span>Площадка</span><span>Клуб «ВАДА», Москва</span></li>
-                <li><span>Дисциплина</span><span>Московская пирамида</span></li>
-                <li><span>Статус</span><span>Итоги подведены</span></li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn-gold-outline btn-sm" data-open-doc="summer2026">Читать Положение</button>
-          </article>
+          <!-- Карточки турниров из window.FBI_EVENTS.tournaments -->
         </div>
 
         <div class="glass-card reglament-bar reveal" id="reglament">
@@ -450,6 +370,7 @@
   </div>
 
   <script src="data/ranking-data.js"></script>
+  <script src="data/events-data.js"></script>
   <script src="main.js" defer></script>
 </body>
 </html>
