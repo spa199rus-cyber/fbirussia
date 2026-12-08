@@ -8,6 +8,35 @@ const SITE_CONFIG = {
   vkGroupUrl: "https://vk.com",
 };
 
+/**
+ * UFC-рейтинг: Чемпион + претенденты №1…№9 (итого топ-10).
+ * Подставьте реальные photo: "assets/img/players/name.jpg" — при ошибке загрузки
+ * останутся инициалы в круге-заглушке.
+ */
+const RANKING_DATA = {
+  champion: {
+    name: "А. Морозов",
+    photo: "", // например: "assets/img/players/morozov.jpg"
+    title: "МС",
+    city: "Москва",
+    points: 2500,
+  },
+  contenders: [
+    { name: "Д. Соколов", photo: "", title: "МС", city: "Санкт-Петербург", points: 2380 },
+    { name: "И. Волков", photo: "", title: "КМС", city: "Казань", points: 2290 },
+    { name: "Н. Орлов", photo: "", title: "МС", city: "Екатеринбург", points: 2210 },
+    { name: "П. Белов", photo: "", title: "КМС", city: "Новосибирск", points: 2140 },
+    { name: "С. Кузнецов", photo: "", title: "МС", city: "Нижний Новгород", points: 2080 },
+    { name: "М. Лебедев", photo: "", title: "КМС", city: "Самара", points: 2015 },
+    { name: "Р. Фёдоров", photo: "", title: "КМС", city: "Ростов-на-Дону", points: 1960 },
+    { name: "Е. Смирнов", photo: "", title: "1 р.", city: "Краснодар", points: 1895 },
+    { name: "В. Павлов", photo: "", title: "КМС", city: "Воронеж", points: 1830 },
+  ],
+};
+
+/** Сколько претендентов видно до раскрытия (Чемпион + эти строки ≈ как на скриншоте) */
+const RANKING_COMPACT_CONTENDERS = 4;
+
 const DOCS = {
   reglament: {
     title: "Единый спортивный регламент ФБИ (Версия 1.4)",
@@ -110,6 +139,39 @@ function normalizeTelegram(handle) {
   if (!handle) return "";
   return handle.startsWith("@") ? handle : `@${handle}`;
 }
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function getInitials(name) {
+  return String(name || "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part.replace(/[^A-Za-zА-Яа-яЁё]/g, "").charAt(0))
+    .join("")
+    .toUpperCase() || "?";
+}
+
+function formatPoints(points) {
+  return new Intl.NumberFormat("ru-RU").format(points);
+}
+
+/* ---------- Lucide icons ---------- */
+function refreshIcons() {
+  if (window.lucide && typeof window.lucide.createIcons === "function") {
+    window.lucide.createIcons();
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  refreshIcons();
+});
 
 /* ---------- VK links ---------- */
 const vkMedia = document.getElementById("vkLinkMedia");
@@ -414,3 +476,290 @@ if (contactForm) {
     }
   });
 }
+
+/* =========================================================
+   UFC Ranking widget
+   ========================================================= */
+function buildAvatarHtml(player) {
+  const initials = escapeHtml(getInitials(player.name));
+  if (player.photo) {
+    return `<img class="rank-row__avatar" src="${escapeHtml(player.photo)}" alt="" width="40" height="40" loading="lazy" data-initials="${initials}" />`;
+  }
+  return `<div class="rank-row__avatar rank-row__avatar--placeholder" aria-hidden="true">${initials}</div>`;
+}
+
+function bindAvatarFallbacks(root) {
+  root.querySelectorAll("img.rank-row__avatar[data-initials]").forEach((img) => {
+    img.addEventListener("error", () => {
+      const placeholder = document.createElement("div");
+      placeholder.className = "rank-row__avatar rank-row__avatar--placeholder";
+      placeholder.setAttribute("aria-hidden", "true");
+      placeholder.textContent = img.getAttribute("data-initials") || "?";
+      img.replaceWith(placeholder);
+    });
+  });
+}
+
+function buildRankRow({ player, placeHtml, isChampion, collapsed }) {
+  const meta = [player.title, player.city].filter(Boolean).join(" · ");
+  const classes = [
+    "rank-row",
+    isChampion ? "is-champion" : "",
+    collapsed ? "is-collapsed" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  return `
+    <div class="${classes}" data-rank-extra="${collapsed ? "true" : "false"}">
+      <div class="rank-row__place">${placeHtml}</div>
+      ${buildAvatarHtml(player)}
+      <div class="rank-row__info">
+        <div class="rank-row__name">${escapeHtml(player.name)}</div>
+        <div class="rank-row__meta">${escapeHtml(meta)}</div>
+      </div>
+      <div class="rank-row__points">${formatPoints(player.points)}</div>
+    </div>
+  `;
+}
+
+function renderRanking() {
+  const list = document.getElementById("rankingList");
+  const toggle = document.getElementById("rankingToggle");
+  if (!list || !RANKING_DATA.champion) return;
+
+  const contenders = (RANKING_DATA.contenders || []).slice(0, 9);
+  const expanded = list.dataset.expanded === "true";
+
+  const championHtml = buildRankRow({
+    player: RANKING_DATA.champion,
+    placeHtml: `<span class="champion-badge">C</span><span class="rank-row__place-label">Чемпион</span>`,
+    isChampion: true,
+    collapsed: false,
+  });
+
+  const contenderHtml = contenders
+    .map((player, index) =>
+      buildRankRow({
+        player,
+        placeHtml: `№&nbsp;${index + 1}`,
+        isChampion: false,
+        collapsed: !expanded && index >= RANKING_COMPACT_CONTENDERS,
+      })
+    )
+    .join("");
+
+  list.innerHTML = championHtml + contenderHtml;
+  bindAvatarFallbacks(list);
+
+  if (toggle) {
+    const label = toggle.querySelector(".ranking-toggle__label");
+    toggle.setAttribute("aria-expanded", String(expanded));
+    if (label) {
+      label.textContent = expanded ? "Свернуть" : "Весь рейтинг";
+    }
+    refreshIcons();
+  }
+}
+
+function initRankingWidget() {
+  const list = document.getElementById("rankingList");
+  const toggle = document.getElementById("rankingToggle");
+  if (!list || !toggle) return;
+
+  list.dataset.expanded = "false";
+  renderRanking();
+
+  toggle.addEventListener("click", () => {
+    const next = list.dataset.expanded !== "true";
+    list.dataset.expanded = String(next);
+
+    list.querySelectorAll('[data-rank-extra="true"]').forEach((row) => {
+      row.classList.toggle("is-collapsed", !next);
+    });
+
+    toggle.setAttribute("aria-expanded", String(next));
+    const label = toggle.querySelector(".ranking-toggle__label");
+    if (label) label.textContent = next ? "Свернуть" : "Весь рейтинг";
+    refreshIcons();
+  });
+}
+
+initRankingWidget();
+
+/* =========================================================
+   Starfield — мерцание + редкие падающие звёзды
+   ========================================================= */
+function initStarfield() {
+  const canvas = document.getElementById("starfield");
+  if (!canvas) return;
+
+  const prefersReduced =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const ctx = canvas.getContext("2d", { alpha: true });
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let stars = [];
+  let shooting = [];
+  let rafId = 0;
+  let running = false;
+  let lastTs = 0;
+  let nextShootAt = 0;
+
+  function rand(min, max) {
+    return min + Math.random() * (max - min);
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seedStars();
+  }
+
+  function seedStars() {
+    const density = Math.floor((width * height) / 7000);
+    const count = Math.max(110, Math.min(280, density));
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: rand(0.45, 1.85),
+      base: rand(0.35, 0.95),
+      amp: rand(0.2, 0.6),
+      speed: rand(0.7, 2.4),
+      phase: Math.random() * Math.PI * 2,
+    }));
+  }
+
+  function spawnShooting(now) {
+    const fromLeft = Math.random() > 0.35;
+    const startX = fromLeft ? rand(-40, width * 0.55) : rand(width * 0.35, width + 40);
+    const startY = rand(-20, height * 0.35);
+    const angle = fromLeft ? rand(0.25, 0.55) : rand(Math.PI - 0.55, Math.PI - 0.25);
+    const speed = rand(420, 680);
+    shooting.push({
+      x: startX,
+      y: startY,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 0,
+      maxLife: rand(0.55, 1.05),
+      len: rand(55, 110),
+    });
+    nextShootAt = now + rand(3200, 7000);
+  }
+
+  function draw(ts) {
+    if (!running) return;
+    const now = ts || performance.now();
+    const dt = Math.min(0.05, (now - (lastTs || now)) / 1000);
+    lastTs = now;
+
+    ctx.clearRect(0, 0, width, height);
+
+    for (const star of stars) {
+      const twinkle =
+        star.base +
+        Math.sin(now * 0.001 * star.speed + star.phase) * star.amp;
+      const alpha = Math.max(0.12, Math.min(1, twinkle));
+      ctx.beginPath();
+      /* Приглушённое золото, как «пыль/звёзды» на референсе */
+      ctx.fillStyle = `rgba(232, 208, 150, ${alpha * 0.92})`;
+      ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (alpha > 0.7 && star.r > 1) {
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(197, 160, 89, ${alpha * 0.42})`;
+        ctx.arc(star.x, star.y, star.r * 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    if (!nextShootAt) nextShootAt = now + rand(2500, 4500);
+    if (now >= nextShootAt) spawnShooting(now);
+
+    shooting = shooting.filter((s) => s.life < s.maxLife);
+    for (const s of shooting) {
+      s.life += dt;
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      const t = s.life / s.maxLife;
+      const fade = t < 0.2 ? t / 0.2 : 1 - (t - 0.2) / 0.8;
+      const alpha = Math.max(0, fade);
+
+      const nx = s.vx / Math.hypot(s.vx, s.vy);
+      const ny = s.vy / Math.hypot(s.vx, s.vy);
+      const tailX = s.x - nx * s.len;
+      const tailY = s.y - ny * s.len;
+
+      const grad = ctx.createLinearGradient(tailX, tailY, s.x, s.y);
+      grad.addColorStop(0, "rgba(255, 248, 230, 0)");
+      grad.addColorStop(0.55, `rgba(197, 160, 89, ${alpha * 0.35})`);
+      grad.addColorStop(1, `rgba(255, 255, 255, ${alpha})`);
+
+      ctx.beginPath();
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.25;
+      ctx.lineCap = "round";
+      ctx.moveTo(tailX, tailY);
+      ctx.lineTo(s.x, s.y);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+      ctx.arc(s.x, s.y, 1.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    rafId = requestAnimationFrame(draw);
+  }
+
+  function start() {
+    if (running || prefersReduced) return;
+    running = true;
+    lastTs = 0;
+    rafId = requestAnimationFrame(draw);
+  }
+
+  function stop() {
+    running = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+
+  resize();
+
+  if (prefersReduced) {
+    // Статичный кадр без анимации
+    ctx.clearRect(0, 0, width, height);
+    for (const star of stars) {
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(255, 248, 230, ${star.base})`;
+      ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    return;
+  }
+
+  start();
+
+  window.addEventListener("resize", resize, { passive: true });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else start();
+  });
+}
+
+initStarfield();
