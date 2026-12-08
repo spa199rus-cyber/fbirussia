@@ -673,15 +673,15 @@ function initStarfield() {
         Math.sin(now * 0.001 * star.speed + star.phase) * star.amp;
       const alpha = Math.max(0.12, Math.min(1, twinkle));
       ctx.beginPath();
-      /* Приглушённое золото, как «пыль/звёзды» на референсе */
-      ctx.fillStyle = `rgba(232, 208, 150, ${alpha * 0.92})`;
+      /* Холодновато-белые звёзды ночного неба (не «золото на сукне») */
+      ctx.fillStyle = `rgba(245, 244, 238, ${alpha})`;
       ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
       ctx.fill();
 
-      if (alpha > 0.7 && star.r > 1) {
+      if (alpha > 0.75 && star.r > 1.1) {
         ctx.beginPath();
-        ctx.fillStyle = `rgba(197, 160, 89, ${alpha * 0.42})`;
-        ctx.arc(star.x, star.y, star.r * 2.4, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(220, 230, 255, ${alpha * 0.28})`;
+        ctx.arc(star.x, star.y, star.r * 2.1, 0, Math.PI * 2);
         ctx.fill();
       }
     }
