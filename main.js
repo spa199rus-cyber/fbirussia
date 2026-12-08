@@ -484,7 +484,7 @@ if (contactForm) {
 function buildAvatarHtml(player) {
   const initials = escapeHtml(getInitials(player.name));
   if (player.photo) {
-    return `<img class="rank-row__avatar" src="${escapeHtml(player.photo)}" alt="" width="56" height="56" loading="lazy" data-initials="${initials}" />`;
+    return `<img class="rank-row__avatar" src="${escapeHtml(player.photo)}" alt="" width="80" height="80" loading="lazy" data-initials="${initials}" />`;
   }
   return `<div class="rank-row__avatar rank-row__avatar--placeholder" aria-hidden="true">${initials}</div>`;
 }

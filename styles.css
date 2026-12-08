@@ -919,28 +919,36 @@ main,
   display: flex;
   flex-direction: column;
   flex: 1;
-  justify-content: space-evenly;
-  gap: 8px;
+  gap: 10px;
   /* visible: зелье из-под строк рейтинга не обрезается */
   overflow: visible;
-  padding-bottom: 8px;
+  padding-bottom: 4px;
+  min-height: 0;
 }
 
 .rank-row {
   display: grid;
-  grid-template-columns: 42px 56px minmax(0, 1fr) auto;
+  grid-template-columns: 48px 80px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  padding: 10px 10px;
-  border-radius: 12px;
+  gap: 14px;
+  padding: 14px 12px;
+  border-radius: 14px;
   color: inherit;
   text-decoration: none;
   cursor: pointer;
   background: #020806;
   transition: background 0.2s var(--ease), opacity 0.35s var(--ease),
-    max-height 0.45s var(--ease), padding 0.35s var(--ease), margin 0.35s var(--ease);
-  max-height: 88px;
+    max-height 0.45s var(--ease), padding 0.35s var(--ease), margin 0.35s var(--ease),
+    flex-basis 0.35s var(--ease);
+  max-height: 120px;
   opacity: 1;
+}
+
+/* Компакт: 4 видимых строки растягиваются на всю высоту колонки */
+.ranking-list[data-expanded="false"] > .rank-row:not(.is-collapsed) {
+  flex: 1 1 0;
+  max-height: none;
+  min-height: 84px;
 }
 
 .rank-row:hover {
@@ -957,7 +965,6 @@ a.rank-row:focus-visible {
     linear-gradient(90deg, rgba(197, 160, 89, 0.18), transparent 70%),
     #020806;
   border: 1px solid var(--border-soft);
-  margin-bottom: 4px;
 }
 
 .rank-row.is-champion:hover {
@@ -986,7 +993,7 @@ a.rank-row:focus-visible {
   gap: 2px;
   color: var(--color-gold);
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   line-height: 1;
 }
 
@@ -1020,12 +1027,12 @@ a.rank-row:focus-visible {
 }
 
 .rank-row__avatar {
-  width: 56px;
-  height: 56px;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   object-fit: cover;
   object-position: center 18%;
-  border: 1.5px solid var(--border-gold);
+  border: 2px solid var(--border-gold);
   background: var(--color-green);
   flex-shrink: 0;
 }
@@ -1034,7 +1041,7 @@ a.rank-row:focus-visible {
   display: grid;
   place-items: center;
   color: var(--color-gold);
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 800;
   letter-spacing: 0.02em;
 }
@@ -1044,7 +1051,7 @@ a.rank-row:focus-visible {
 }
 
 .rank-row__name {
-  font-size: 0.86rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: var(--color-white);
   white-space: nowrap;
@@ -1053,13 +1060,13 @@ a.rank-row:focus-visible {
 }
 
 .rank-row__meta {
-  font-size: 0.7rem;
+  font-size: 0.76rem;
   color: var(--text-muted);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .rank-row__points {
-  font-size: 0.86rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--color-gold);
   letter-spacing: 0.02em;
@@ -1825,7 +1832,13 @@ a.rank-row:focus-visible {
   }
 
   .ranking-widget {
-    max-width: 480px;
+    max-width: 520px;
+    width: 100%;
+    min-height: 440px;
+  }
+
+  .ranking-list[data-expanded="false"] > .rank-row:not(.is-collapsed) {
+    min-height: 92px;
   }
 
   .hero-bottom {
@@ -1935,6 +1948,27 @@ a.rank-row:focus-visible {
 
   .hero-bottom {
     grid-template-columns: 1fr;
+  }
+
+  .ranking-widget {
+    max-width: none;
+    min-height: 460px;
+    padding: 16px 12px 14px;
+  }
+
+  .rank-row {
+    grid-template-columns: 40px 72px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 12px 10px;
+  }
+
+  .rank-row__avatar {
+    width: 72px;
+    height: 72px;
+  }
+
+  .ranking-list[data-expanded="false"] > .rank-row:not(.is-collapsed) {
+    min-height: 96px;
   }
 
   .marathon-schedule__list {
