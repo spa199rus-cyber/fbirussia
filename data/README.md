@@ -40,7 +40,7 @@ python scripts/build-ranking-data.py
 
 - `ranking.championId` — Чемпион («C»)
 - `ranking.contenderIds` — до 10 претендентов № 1…№ 10
-- `ranking.compactContenders` — сколько претендентов видно до раскрытия (3 → Чемпион + №1–3)
+- `ranking.compactContenders` — сколько претендентов видно до раскрытия (4 → Чемпион + №1–4)
 
 Название турнира в виджете рейтинга **не выводится**.
 

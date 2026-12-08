@@ -959,7 +959,7 @@ window.FBI_RANKING = {
       "sivakov",
       "kolobov"
     ],
-    "compactContenders": 3
+    "compactContenders": 4
   },
   "photoGuide": {
     "folder": "assets/img/players/",

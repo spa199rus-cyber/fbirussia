@@ -26,7 +26,7 @@ function getRankingBundle() {
   return {
     champion,
     contenders,
-    compactContenders: data.ranking.compactContenders ?? 3,
+    compactContenders: data.ranking.compactContenders ?? 4,
     tournamentTitle: data.tournament?.title || "Осенний марафон 2026",
   };
 }
