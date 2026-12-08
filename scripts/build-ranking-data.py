@@ -40,10 +40,10 @@ PHOTO = {
     "Джамдари Нур Мохаммад": "assets/img/players/dzhamdari.jpg",
     "Федоренко Сергей Анатольевич": "assets/img/players/fedorenko.jpg",
     "Колюжный Сергей Александрович": "assets/img/players/kolyuzhny.jpg",
-    "Леонов Кирилл Дмитриевич": "",
-    "Сиваков Вадим Анатольевич": "",
-    "Колобов Антон Николаевич": "",
-    "Зайцев Олег Владимирович": "",
+    "Леонов Кирилл Дмитриевич": "assets/img/players/leonov.jpg",
+    "Сиваков Вадим Анатольевич": "assets/img/players/sivakov.jpg",
+    "Колобов Антон Николаевич": "assets/img/players/kolobov.jpg",
+    "Зайцев Олег Владимирович": "",  # положите zaytsev.jpg при появлении фото
 }
 
 SLUG = {

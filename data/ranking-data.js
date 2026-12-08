@@ -706,7 +706,7 @@ window.FBI_RANKING = {
       "place": 9,
       "name": "К. Леонов",
       "fullName": "Леонов Кирилл Дмитриевич",
-      "photo": "",
+      "photo": "assets/img/players/leonov.jpg",
       "group": "С",
       "stage": "Групповой этап",
       "wins": 1,
@@ -769,7 +769,7 @@ window.FBI_RANKING = {
       "place": 10,
       "name": "В. Сиваков",
       "fullName": "Сиваков Вадим Анатольевич",
-      "photo": "",
+      "photo": "assets/img/players/sivakov.jpg",
       "group": "В",
       "stage": "Групповой этап",
       "wins": 1,
@@ -829,7 +829,7 @@ window.FBI_RANKING = {
       "place": 11,
       "name": "А. Колобов",
       "fullName": "Колобов Антон Николаевич",
-      "photo": "",
+      "photo": "assets/img/players/kolobov.jpg",
       "group": "В",
       "stage": "Групповой этап",
       "wins": 1,
@@ -978,9 +978,6 @@ window.FBI_RANKING = {
       "zaytsev": "assets/img/players/zaytsev.jpg"
     },
     "missing": [
-      "leonov",
-      "sivakov",
-      "kolobov",
       "zaytsev"
     ]
   }
