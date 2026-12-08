@@ -767,10 +767,13 @@ main,
   overflow: hidden;
 }
 
-/* Desktop: фото — фон всего блока, текст поверх слева */
+/* Desktop: фото справа на всю высоту; ликующий — в открытой зоне, не под текстом */
 .hero-panel__media {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 34%;
   z-index: 0;
   overflow: hidden;
   border: 0;
@@ -786,10 +789,11 @@ main,
   max-width: none;
   height: 100%;
   object-fit: cover;
-  object-position: 68% 22%;
+  /* центральная фигура с поднятыми руками — в кадре слева у фотозоны */
+  object-position: 32% 16%;
 }
 
-/* Плотный чёрный уход слева — без зелёной подложки */
+/* Мягкий стык фото с текстовой колонкой */
 .hero-panel__media::after {
   content: "";
   position: absolute;
@@ -799,11 +803,9 @@ main,
   background: linear-gradient(
     90deg,
     #010203 0%,
-    #010203 22%,
-    rgba(1, 2, 3, 0.88) 34%,
-    rgba(1, 2, 3, 0.45) 48%,
-    rgba(1, 2, 3, 0.12) 62%,
-    transparent 76%
+    rgba(1, 2, 3, 0.72) 10%,
+    rgba(1, 2, 3, 0.28) 22%,
+    transparent 40%
   );
 }
 
@@ -815,8 +817,8 @@ main,
   justify-content: center;
   gap: 18px;
   min-height: 480px;
-  max-width: min(32rem, 46%);
-  padding: 36px 28px 36px 32px;
+  max-width: min(30rem, 40%);
+  padding: 36px 24px 36px 32px;
   min-width: 0;
 }
 
@@ -1856,7 +1858,10 @@ a.rank-row:focus-visible {
 
   .hero-panel__media {
     position: relative;
-    inset: auto;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
     width: 100%;
     max-width: 100%;
     aspect-ratio: 16 / 10;
