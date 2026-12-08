@@ -26,7 +26,7 @@ function getRankingBundle() {
   return {
     champion,
     contenders,
-    compactContenders: data.ranking.compactContenders ?? 6,
+    compactContenders: data.ranking.compactContenders ?? 3,
     tournamentTitle: data.tournament?.title || "Осенний марафон 2026",
   };
 }
@@ -484,7 +484,7 @@ if (contactForm) {
 function buildAvatarHtml(player) {
   const initials = escapeHtml(getInitials(player.name));
   if (player.photo) {
-    return `<img class="rank-row__avatar" src="${escapeHtml(player.photo)}" alt="" width="40" height="40" loading="lazy" data-initials="${initials}" />`;
+    return `<img class="rank-row__avatar" src="${escapeHtml(player.photo)}" alt="" width="56" height="56" loading="lazy" data-initials="${initials}" />`;
   }
   return `<div class="rank-row__avatar rank-row__avatar--placeholder" aria-hidden="true">${initials}</div>`;
 }

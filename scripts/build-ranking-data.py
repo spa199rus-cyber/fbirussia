@@ -179,7 +179,7 @@ def main() -> None:
         "ranking": {
             "championId": order[0],
             "contenderIds": order[1:11],
-            "compactContenders": 6,
+            "compactContenders": 3,
         },
         "photoGuide": {
             "folder": "assets/img/players/",
