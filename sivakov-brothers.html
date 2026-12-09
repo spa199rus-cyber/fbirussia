@@ -13,17 +13,18 @@
   <meta property="og:url" content="https://fbirussia.ru/sivakov-brothers.html" />
   <meta property="og:title" content="Бильярдный клуб Sivakov Brothers в Малаховке — партнёр ФБИ" />
   <meta property="og:description" content="Русский бильярд 1 000 ₽/ч, американский пул 800 ₽/ч и рейтинговые турниры ФБИ на Быковском шоссе, 48/4." />
-  <meta property="og:image" content="https://fbirussia.ru/assets/img/dlock_2.jpg" />
+  <meta property="og:image" content="https://fbirussia.ru/assets/clubs/sivakov-brothers/hero-hall.jpg" />
   <meta property="og:site_name" content="Федерация Бильярдного Искусства" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Бильярдный клуб Sivakov Brothers в Малаховке — партнёр ФБИ" />
   <meta name="twitter:description" content="Русский бильярд, пул и турниры ФБИ в Малаховке." />
-  <meta name="twitter:image" content="https://fbirussia.ru/assets/img/dlock_2.jpg" />
+  <meta name="twitter:image" content="https://fbirussia.ru/assets/clubs/sivakov-brothers/hero-hall.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/clubs/sivakov-brothers/hero-hall.webp" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
   <script src="https://unpkg.com/lucide@0.469.0" defer></script>
 
@@ -35,7 +36,7 @@
     "description": "Бильярдный клуб Sivakov Brothers в Малаховке — русский бильярд 1 000 ₽/ч, пул 800 ₽/ч и турниры ФБИ",
     "url": "https://fbirussia.ru/sivakov-brothers.html",
     "telephone": "+7 (985) 625-87-77",
-    "image": "https://fbirussia.ru/assets/img/dlock_2.jpg",
+    "image": "https://fbirussia.ru/assets/clubs/sivakov-brothers/hero-hall.jpg",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Быковское шоссе, д. 48/4, 2 этаж",
@@ -66,17 +67,20 @@
   }
   </script>
 </head>
-<body class="page-club">
+<body class="page-club page-sivakov">
   <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
   <div class="night-glow" aria-hidden="true"></div>
 
   <header class="site-header" id="siteHeader">
     <div class="header-bar">
-      <a href="index.html" class="brand" aria-label="ФБИ — на главную">
-        <img src="assets/img/logos/logo-fbi-contour.png" alt="Эмблема ФБИ" class="brand-logo" width="48" height="48" />
-        <span class="brand-text">
-          <span class="brand-text__abbr">ФБИ</span>
-          <span class="brand-text__full">Федерация Бильярдного Искусства</span>
+      <a href="sivakov-brothers.html" class="brand">
+        <picture>
+          <source srcset="assets/clubs/sivakov-brothers/sivakov-brothers-logo.webp" type="image/webp" />
+          <img src="assets/clubs/sivakov-brothers/sivakov-brothers-logo.png" alt="" class="brand-logo" width="68" height="48" />
+        </picture>
+        <span class="brand-text brand-text--club">
+          <span class="brand-text__abbr">Бильярдный клуб</span>
+          <span class="brand-text__full brand-text__full--club">Sivakov Brothers</span>
         </span>
       </a>
 
@@ -90,9 +94,7 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-gold-outline btn-sm" data-open-modal="contactModal">
-          Вступить
-        </button>
+        <a href="tel:+79856258777" class="btn btn-gold-outline btn-sm">Позвонить</a>
         <button type="button" class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
           <span></span><span></span><span></span>
         </button>
@@ -109,7 +111,7 @@
       <a href="index.html#about">О Федерации</a>
       <a href="index.html#clubs">Партнёрам и клубам</a>
       <a href="#info">Тарифы и контакты</a>
-      <button type="button" class="btn btn-gold" data-open-modal="contactModal">Вступить</button>
+      <a href="tel:+79856258777" class="btn btn-gold">Позвонить в клуб</a>
     </nav>
   </header>
 
@@ -118,39 +120,35 @@
       <div class="container hero-screen__inner">
         <article class="hero-panel reveal">
           <div class="hero-panel__copy">
-            <span class="hero-closed__badge">КЛУБ-ПАРТНЁР ФБИ • МАЛАХОВКА</span>
-            <h1 id="heroTitle">Бильярдный клуб Sivakov Brothers в Малаховке</h1>
+            <span class="hero-closed__badge">Малаховка · Быковское шоссе, 48/4</span>
+            <h1 id="heroTitle">Бильярдный клуб Sivakov Brothers</h1>
+            <p class="hero-panel__subtitle">Русский бильярд 1&nbsp;000&nbsp;₽/час<br>Пул 800&nbsp;₽/час</p>
             <p class="hero-panel__lead">
-              Русский бильярд (1 000 ₽/час), американский пул (800 ₽/час), атмосфера «Семьи Sivakov Brothers»,
-              турниры и рейтинги Федерации бильярдного искусства (ФБИ) на Быковском шоссе, 48/4.
+              Зал «для своих» на втором этаже: русский бильярд, американский пул и вечер в атмосфере семьи Sivakov Brothers.
             </p>
-
+            <ul class="hero-facts">
+              <li>Русский бильярд · 1 000 ₽/час</li>
+              <li>Американский пул · 800 ₽/час</li>
+              <li>2 этаж</li>
+            </ul>
             <div class="hero-panel__actions">
               <a href="tel:+79856258777" class="btn btn-gold mist-glow">Позвонить в клуб</a>
               <a href="#info" class="btn btn-gold-outline mist-glow">Тарифы и контакты</a>
             </div>
           </div>
 
-          <div class="hero-panel__media hero-panel__media--club" aria-label="Карточка клуба Sivakov Brothers">
-            <div class="club-hero-card">
-              <div class="section-kicker">Площадка ФБИ</div>
+          <div class="hero-panel__media">
+            <picture>
+              <source srcset="assets/clubs/sivakov-brothers/hero-hall.webp" type="image/webp" />
               <img
-                src="assets/img/logos/logo-sivakov-contour.png"
-                alt="Контурный логотип Sivakov Brothers"
-                class="club-hero-card__logo club-hero-card__logo--sivakov"
-                width="200"
-                height="200"
+                src="assets/clubs/sivakov-brothers/hero-hall.jpg"
+                alt="Вход в бильярдный клуб Sivakov Brothers: вывеска и арка у стеклянного фасада"
+                class="hero-panel__photo hero-panel__photo--hall"
+                width="600"
+                height="800"
+                fetchpriority="high"
               />
-              <h2 class="club-hero-card__title club-hero-card__title--sr">Sivakov Brothers</h2>
-              <p class="club-hero-card__place">Малаховка · Быковское шоссе</p>
-              <ul class="t-list club-hero-card__list">
-                <li><span>Русский бильярд</span><span>1 000 ₽/час</span></li>
-                <li><span>Американский пул</span><span>800 ₽/час</span></li>
-                <li><span>Адрес</span><span>Быковское ш., 48/4</span></li>
-                <li><span>Этаж</span><span>2</span></li>
-              </ul>
-              <p class="club-hero-card__note">Фото зала появится на следующем этапе</p>
-            </div>
+            </picture>
           </div>
         </article>
       </div>
@@ -160,13 +158,18 @@
       <div class="container section-content">
         <div class="section-head reveal">
           <div class="section-kicker">О клубе Sivakov Brothers</div>
-          <img
-            src="assets/img/logos/logo-sivakov-contour.png"
-            alt="Эмблема клуба Sivakov Brothers"
-            class="brand-block-logo"
-            width="160"
-            height="160"
-          />
+          <picture class="brand-block">
+            <source srcset="assets/clubs/sivakov-brothers/sivakov-brothers-logo.webp" type="image/webp" />
+            <img
+              src="assets/clubs/sivakov-brothers/sivakov-brothers-logo.png"
+              alt="Логотип бильярдного клуба Sivakov Brothers"
+              class="brand-block-logo"
+              width="560"
+              height="394"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <h2 id="aboutTitle">Клуб русского бильярда со своим характером и атмосферой</h2>
           <p>
             Sivakov Brothers — клуб русского бильярда в Малаховке (Быковское шоссе, 48/4, 2 этаж), созданный как живое
@@ -181,34 +184,77 @@
           </p>
         </div>
 
-        <!-- Слот: фото зала / галерея (следующий этап) -->
-        <div class="glass-card reveal" aria-hidden="true" data-slot="hall-photos">
-          <div class="org-role">Медиа</div>
-          <h3 class="org-name">Фото зала</h3>
-          <p class="club-hero-card__note">Контейнер под фотографии игрового зала — этап 2</p>
-        </div>
       </div>
     </section>
 
-    <section class="section section--deep" id="tournaments" aria-labelledby="tournamentsTitle">
+    <section class="section section--deep" id="hall" aria-labelledby="hallTitle">
       <div class="container section-content">
         <div class="section-head reveal">
-          <div class="section-kicker">Турниры ФБИ</div>
-          <h2 id="tournamentsTitle">Турниры и рейтинг Федерации бильярдного искусства</h2>
-          <p>
-            На площадке Sivakov Brothers проходят любительские турниры и рейтинговые встречи под эгидой Федерации
-            бильярдного искусства (ФБИ) и Единой Лиги. Результаты игроков учитываются в общем рейтинге клуба
-            Sivakov Brothers, зачётах по дисциплинам и общефедеральном рейтинге ФБИ — каждая встреча приносит
-            реальный спортивный вес и мотивацию.
-          </p>
+          <div class="section-kicker">Зал</div>
+          <h2 id="hallTitle">Столы, атмосфера и турнирный вечер</h2>
+          <p>Тёмное сукно, красные портьеры и лампы над столами — зал, в который заходят «к своим».</p>
         </div>
-
-        <div class="glass-card reglament-bar reveal">
-          <div>
-            <h3>Рейтинг игроков ФБИ</h3>
-            <p>Актуальная таблица чемпиона и претендентов после турниров на площадке Sivakov Brothers.</p>
-          </div>
-          <a href="index.html#ranking" class="btn btn-gold mist-glow">Смотреть рейтинг ФБИ</a>
+        <div class="club-gallery">
+          <figure class="club-shot mist-glow reveal">
+            <div class="club-shot__frame">
+              <picture>
+                <source srcset="assets/clubs/sivakov-brothers/tables-pyramid.webp" type="image/webp" />
+                <img
+                  src="assets/clubs/sivakov-brothers/tables-pyramid.jpg"
+                  alt="Игровой зал Sivakov Brothers со столами русского бильярда"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <figcaption>
+              <div class="section-kicker">Русский бильярд</div>
+              <div class="club-shot__title">Зал со столами</div>
+              <p class="club-shot__text">Ряд столов пирамиды под чёрным потолком — 1 000 ₽ за час игры.</p>
+            </figcaption>
+          </figure>
+          <figure class="club-shot mist-glow reveal">
+            <div class="club-shot__frame">
+              <picture>
+                <source srcset="assets/clubs/sivakov-brothers/club-atmosphere.webp" type="image/webp" />
+                <img
+                  src="assets/clubs/sivakov-brothers/club-atmosphere.jpg"
+                  alt="Вечерняя партия в русском бильярде в клубе Sivakov Brothers"
+                  width="600"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <figcaption>
+              <div class="section-kicker">Атмосфера</div>
+              <div class="club-shot__title">Партия у ламп</div>
+              <p class="club-shot__text">Живой удар, разговор за бортом и свет над зелёным сукном.</p>
+            </figcaption>
+          </figure>
+          <figure class="club-shot mist-glow reveal" id="tournaments">
+            <div class="club-shot__frame">
+              <picture>
+                <source srcset="assets/clubs/sivakov-brothers/tournaments-fbi.webp" type="image/webp" />
+                <img
+                  src="assets/clubs/sivakov-brothers/tournaments-fbi.jpg"
+                  alt="Кубки турнира клуба Sivakov Brothers, на ближнем — первое место"
+                  width="600"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <figcaption>
+              <div class="section-kicker">Турниры клуба</div>
+              <div class="club-shot__title">Кубки на сукне</div>
+              <p class="club-shot__text">Призы клубных стартов: от дружеской сетки до первого места.</p>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -219,8 +265,7 @@
           <div class="section-kicker">Тарифы и контакты</div>
           <h2 id="infoTitle">Тарифы, локация и контакты</h2>
           <p>
-            Актуальные цены на игру, адрес клуба и способы связи — всё, что нужно, чтобы спланировать вечер
-            или уточнить бронь стола перед турниром ФБИ.
+            Актуальные цены на игру, адрес клуба и телефон — всё, что нужно, чтобы занять стол на вечер.
           </p>
         </div>
 
@@ -232,21 +277,17 @@
               <li><span>Русский бильярд</span><span>1 000 ₽ / час</span></li>
               <li><span>Американский пул</span><span>800 ₽ / час</span></li>
             </ul>
-            <p>
-              Актуальное наличие столов и условия для участников турниров ФБИ уточняйте при бронировании по телефону.
-            </p>
-            <!-- Слот: график работы (следующий этап) -->
-            <p class="club-hero-card__note" data-slot="schedule">График работы — этап 2</p>
+            <p>Свободный стол и бронь на вечер уточняйте по телефону клуба.</p>
+            <a href="tel:+79856258777" class="btn btn-gold mist-glow contact-cta">Позвонить и забронировать</a>
           </article>
 
           <article class="glass-card reveal">
             <div class="org-role">Адрес и расположение</div>
             <h3 class="org-name">Как нас найти</h3>
             <p>
-              Московская область, г.о. Люберцы, р.п. Малаховка, Быковское шоссе, д. 48/4, 2 этаж
+              Московская область, г.о. Люберцы, р.п. Малаховка, Быковское шоссе, д. 48/4, 2 этаж.
+              Вход — через стеклянный фасад с вывеской клуба.
             </p>
-            <!-- Слот: виджеты маршрута Яндекс.Карты / 2ГИС (следующий этап) -->
-            <p class="club-hero-card__note" data-slot="map-widgets">Виджеты маршрута (Яндекс.Карты / 2ГИС) — этап 2</p>
           </article>
         </div>
 
@@ -254,7 +295,7 @@
           <div class="section-head reveal">
             <div class="section-kicker">Связь</div>
             <h2>Контакты клуба Sivakov Brothers</h2>
-            <p>Малаховка, Быковское шоссе — домашняя площадка турниров ФБИ на юго-востоке Подмосковья.</p>
+            <p>Малаховка, Быковское шоссе — зал на юго-востоке Подмосковья.</p>
           </div>
 
           <div class="grid-2">
@@ -267,46 +308,64 @@
               <div class="social-row">
                 <a href="https://vk.ru/sivakovbro" target="_blank" rel="noopener noreferrer" class="btn btn-gold mist-glow btn-sm">Сообщество ВК</a>
               </div>
-              <!-- Слот: дополнительные соцсети / логотипы партнёров (следующий этап) -->
-              <img
-                src="assets/img/logos/logo-sivakov-contour.png"
-                alt=""
-                class="club-card-logo"
-                width="72"
-                height="72"
-                aria-hidden="true"
-              />
             </article>
             <article class="glass-card reveal">
-              <h3>Федерация ФБИ</h3>
-              <p>Вопросы по рейтингу, положениям турниров и вступлению в сообщество — через оргкомитет Федерации.</p>
-              <div class="social-row">
-                <a href="index.html#ranking" class="btn btn-gold btn-sm mist-glow">Рейтинг</a>
-                <a href="index.html#tournaments" class="btn btn-gold-outline btn-sm mist-glow">Турниры</a>
-                <button type="button" class="btn btn-gold-outline btn-sm" data-open-modal="contactModal" data-role="player">
-                  Написать в ФБИ
-                </button>
-              </div>
+              <h3>Адрес</h3>
+              <p>р.п. Малаховка, Быковское шоссе, д. 48/4, 2 этаж. Городской округ Люберцы, Московская область.</p>
+              <ul class="t-list">
+                <li><span>Этаж</span><span>2</span></li>
+                <li><span>Русский бильярд</span><span>1 000 ₽/час</span></li>
+                <li><span>Пул</span><span>800 ₽/час</span></li>
+              </ul>
             </article>
           </div>
         </div>
       </div>
     </section>
+    <div class="container fbi-plaque-wrap">
+      <aside class="fbi-plaque reveal" aria-label="Федерация бильярдного искусства">
+        <picture>
+          <source srcset="assets/img/logo-fbi.webp" type="image/webp" />
+          <img
+            src="assets/img/logo-fbi.png"
+            alt="Эмблема Федерации бильярдного искусства"
+            class="fbi-plaque__logo"
+            width="64"
+            height="64"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <div class="fbi-plaque__copy">
+          <div class="section-kicker">Площадка партнёра</div>
+          <h2>Федерация бильярдного искусства</h2>
+          <p>В Sivakov Brothers проходят рейтинговые турниры ФБИ. Положения, общий рейтинг игроков и единый регламент — на сайте федерации.</p>
+        </div>
+        <div class="fbi-plaque__actions">
+          <a href="index.html#ranking" class="btn btn-gold-outline btn-sm">Рейтинг</a>
+          <a href="index.html#tournaments" class="btn btn-gold-outline btn-sm">Турниры</a>
+          <button type="button" class="btn btn-gold btn-sm" data-open-modal="contactModal" data-role="player">Написать в ФБИ</button>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/img/logos/logo-fbi-contour.png" alt="ФБИ" width="38" height="38" />
+        <picture>
+          <source srcset="assets/clubs/sivakov-brothers/sivakov-brothers-logo.webp" type="image/webp" />
+          <img src="assets/clubs/sivakov-brothers/sivakov-brothers-logo.png" alt="" width="62" height="44" loading="lazy" decoding="async" />
+        </picture>
         <div>
-          <strong>Федерация Бильярдного Искусства (ФБИ)</strong>
-          <span>Клуб-партнёр Sivakov Brothers • Малаховка • 2026</span>
+          <strong>Бильярдный клуб Sivakov Brothers</strong>
+          <span>Малаховка · Быковское шоссе, 48/4 · 2026</span>
         </div>
       </div>
       <div class="footer-mail">
-        <a href="index.html">Главная ФБИ</a>
+        <a href="vada.html">VADA</a>
         ·
-        <a href="vada.html">VADA (Коммунарка)</a>
+        <a href="index.html">ФБИ</a>
         ·
         <a href="tel:+79856258777">+7 (985) 625-87-77</a>
       </div>

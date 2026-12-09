@@ -2143,6 +2143,366 @@ a.rank-row:focus-visible {
   }
 }
 
+/* Логотипы клубов в шапке: широкие эмблемы, имя клуба остаётся на узком экране */
+.brand picture {
+  display: block;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+}
+
+.page-vada .brand picture,
+.page-vada .brand-logo {
+  width: 72px;
+  height: 48px;
+}
+
+.page-sivakov .brand picture,
+.page-sivakov .brand-logo {
+  width: 68px;
+  height: 48px;
+}
+
+.brand-text--club .brand-text__abbr {
+  font-size: 0.58rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.brand-text--club .brand-text__full {
+  max-width: 11rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  line-height: 1.15;
+  opacity: 1;
+}
+
+.hero-panel__media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.page-club .hero-panel__photo--hall {
+  object-position: center 42%;
+}
+
+.page-sivakov .hero-panel__photo--hall {
+  object-position: center 30%;
+}
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-facts li {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: rgba(4, 14, 10, 0.72);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+picture.brand-block {
+  display: block;
+  width: min(160px, 42vw);
+  height: min(160px, 42vw);
+  margin: 0 auto 18px;
+}
+
+.page-vada picture.brand-block {
+  width: min(248px, 72vw);
+  height: min(168px, 48vw);
+}
+
+.page-sivakov picture.brand-block {
+  width: min(228px, 72vw);
+  height: min(160px, 50vw);
+}
+
+picture.brand-block .brand-block-logo {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+
+.club-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.club-shot {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background: var(--mist-plate);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.club-shot:hover {
+  border-color: var(--color-gold);
+  transform: translateY(-2px);
+}
+
+.club-shot__frame {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: calc(var(--radius-sm) - 1px) calc(var(--radius-sm) - 1px) 0 0;
+  background: var(--color-night-deep);
+}
+
+.club-shot__frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.club-shot__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.club-shot figcaption {
+  padding: 14px 16px 16px;
+}
+
+.club-shot__title {
+  color: var(--color-white);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.club-shot__text {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.club-partner {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 132px 88px minmax(0, 1fr) auto;
+  gap: 16px 18px;
+  align-items: center;
+}
+
+.club-partner > picture,
+.club-partner__mark picture,
+.club-partner__mark img {
+  display: block;
+}
+
+.club-partner > picture {
+  width: 132px;
+  height: 96px;
+}
+
+.club-partner__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+}
+
+.club-partner__photo--facade {
+  object-position: center 28%;
+}
+
+.club-partner__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 64px;
+}
+
+.club-partner__mark picture {
+  width: 88px;
+  height: 64px;
+}
+
+.club-partner .club-card-logo {
+  width: 88px;
+  height: 64px;
+  margin: 0;
+  object-fit: contain;
+}
+
+.club-partner > .btn {
+  justify-self: end;
+}
+
+.footer-brand picture {
+  display: block;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.page-vada .footer-brand picture {
+  width: 64px;
+  height: 44px;
+}
+
+.page-sivakov .footer-brand picture {
+  width: 62px;
+  height: 44px;
+}
+
+.footer-brand picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.fbi-plaque-wrap {
+  padding: 8px 24px 36px;
+}
+
+.fbi-plaque {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background:
+    linear-gradient(100deg, rgba(197, 160, 89, 0.1), transparent 48%),
+    var(--mist-plate);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+}
+
+.fbi-plaque picture {
+  display: block;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+.fbi-plaque__logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.fbi-plaque__copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.fbi-plaque h2 {
+  margin: 0 0 6px;
+  color: var(--color-white);
+  font-size: 1.05rem;
+}
+
+.fbi-plaque p {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.fbi-plaque__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+
+@media (max-width: 900px) {
+  .club-gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .club-gallery .club-shot:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .club-gallery .club-shot:last-child .club-shot__frame {
+    aspect-ratio: 16 / 9;
+  }
+
+  .club-partner {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+
+  .club-partner > picture {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 180px;
+  }
+
+  .club-partner > .btn,
+  .fbi-plaque__actions {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+  }
+
+  .fbi-plaque {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .fbi-plaque__actions {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-text__full--club {
+    display: block;
+    max-width: 8.6rem;
+    font-size: 0.7rem;
+  }
+
+  .brand-text--club .brand-text__abbr {
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+  }
+
+  .page-vada .brand picture,
+  .page-vada .brand-logo {
+    width: 58px;
+    height: 40px;
+  }
+
+  .page-sivakov .brand picture,
+  .page-sivakov .brand-logo {
+    width: 56px;
+    height: 40px;
+  }
+
+  .club-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .club-shot__frame,
+  .club-gallery .club-shot:last-child .club-shot__frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-facts li {
+    font-size: 0.7rem;
+  }
+}
+
 /* =========================================================
    PLAYER CARD PAGE
    ========================================================= */

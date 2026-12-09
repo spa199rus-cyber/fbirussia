@@ -13,31 +13,35 @@
   <meta property="og:url" content="https://fbirussia.ru/vada.html" />
   <meta property="og:title" content="Бильярдный клуб VADA (Коммунарка) — партнёр ФБИ" />
   <meta property="og:description" content="Камерный клуб русского бильярда и пула в Коммунарке. Турниры и рейтинг Федерации бильярдного искусства." />
-  <meta property="og:image" content="https://fbirussia.ru/assets/img/dlock_2.jpg" />
+  <meta property="og:image" content="https://fbirussia.ru/assets/clubs/vada/hero-hall.jpg" />
   <meta property="og:site_name" content="Федерация Бильярдного Искусства" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Бильярдный клуб VADA (Коммунарка) — партнёр ФБИ" />
   <meta name="twitter:description" content="Русский бильярд, пул и рейтинговые турниры ФБИ в ЖК «Испанские кварталы»." />
-  <meta name="twitter:image" content="https://fbirussia.ru/assets/img/dlock_2.jpg" />
+  <meta name="twitter:image" content="https://fbirussia.ru/assets/clubs/vada/hero-hall.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/clubs/vada/hero-hall.webp" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
   <script src="https://unpkg.com/lucide@0.469.0" defer></script>
 </head>
-<body class="page-club">
+<body class="page-club page-vada">
   <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
   <div class="night-glow" aria-hidden="true"></div>
 
   <header class="site-header" id="siteHeader">
     <div class="header-bar">
-      <a href="index.html" class="brand" aria-label="ФБИ — на главную">
-        <img src="assets/img/logos/logo-fbi-contour.png" alt="Эмблема ФБИ" class="brand-logo" width="48" height="48" />
-        <span class="brand-text">
-          <span class="brand-text__abbr">ФБИ</span>
-          <span class="brand-text__full">Федерация Бильярдного Искусства</span>
+      <a href="vada.html" class="brand">
+        <picture>
+          <source srcset="assets/clubs/vada/Logog-VADA.webp" type="image/webp" />
+          <img src="assets/clubs/vada/Logog-VADA.png" alt="" class="brand-logo" width="72" height="48" />
+        </picture>
+        <span class="brand-text brand-text--club">
+          <span class="brand-text__abbr">Бильярдный клуб</span>
+          <span class="brand-text__full brand-text__full--club">VADA</span>
         </span>
       </a>
 
@@ -51,9 +55,7 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-gold-outline btn-sm" data-open-modal="contactModal">
-          Вступить
-        </button>
+        <a href="tel:+79169977273" class="btn btn-gold-outline btn-sm">Позвонить</a>
         <button type="button" class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
           <span></span><span></span><span></span>
         </button>
@@ -70,7 +72,7 @@
       <a href="index.html#about">О Федерации</a>
       <a href="index.html#clubs">Партнёрам и клубам</a>
       <a href="#contacts">Контакты клуба</a>
-      <button type="button" class="btn btn-gold" data-open-modal="contactModal">Вступить</button>
+      <a href="tel:+79169977273" class="btn btn-gold">Позвонить в клуб</a>
     </nav>
   </header>
 
@@ -79,41 +81,110 @@
       <div class="container hero-screen__inner">
         <article class="hero-panel reveal">
           <div class="hero-panel__copy">
-            <span class="hero-closed__badge">Клуб-партнёр ФБИ • Коммунарка</span>
-            <h1 id="heroTitle">Бильярдный клуб VADA в Коммунарке</h1>
+            <span class="hero-closed__badge">Коммунарка · ЖК «Испанские кварталы»</span>
+            <h1 id="heroTitle">Бильярдный клуб VADA</h1>
+            <p class="hero-panel__subtitle">Бульвар Веласкеса, 3, корп. 1 · 2 этаж</p>
             <p class="hero-panel__lead">
-              Русский бильярд, американский пул, клубная атмосфера без лишнего шума и рейтинговые турниры
-              Федерации бильярдного искусства (ФБИ) в ЖК «Испанские кварталы».
+              Камерный зал рядом с домом: четыре стола русского бильярда, стол американского пула,
+              бар и спокойный вечер без лишнего шума.
             </p>
-
+            <ul class="hero-facts">
+              <li>4 стола русского бильярда</li>
+              <li>1 стол пула</li>
+              <li>Бар и трансляции</li>
+            </ul>
             <div class="hero-panel__actions">
               <a href="tel:+79169977273" class="btn btn-gold mist-glow">Позвонить в клуб</a>
               <a href="#info" class="btn btn-gold-outline mist-glow">Условия и цены</a>
             </div>
           </div>
 
-          <div class="hero-panel__media hero-panel__media--club" aria-label="Карточка клуба VADA">
-            <div class="club-hero-card">
-              <div class="section-kicker">Площадка ФБИ</div>
+          <div class="hero-panel__media">
+            <picture>
+              <source srcset="assets/clubs/vada/hero-hall.webp" type="image/webp" />
               <img
-                src="assets/img/logos/logo-vada-contour.png"
-                alt="Контурный логотип VADA Billiard Club"
-                class="club-hero-card__logo club-hero-card__logo--vada"
-                width="236"
-                height="236"
+                src="assets/clubs/vada/hero-hall.jpg"
+                alt="Игровой зал бильярдного клуба VADA: столы русского бильярда под лампами"
+                class="hero-panel__photo hero-panel__photo--hall"
+                width="600"
+                height="800"
+                fetchpriority="high"
               />
-              <h2 class="club-hero-card__title club-hero-card__title--sr">VADA</h2>
-              <p class="club-hero-card__place">ЖК «Испанские кварталы»</p>
-              <ul class="t-list club-hero-card__list">
-                <li><span>Столы</span><span>4 русского · 1 пул</span></li>
-                <li><span>Адрес</span><span>б-р Веласкеса, 3, к. 1</span></li>
-                <li><span>Этаж</span><span>2</span></li>
-                <li><span>Формат</span><span>Клуб + бар</span></li>
-              </ul>
-              <p class="club-hero-card__note">Фотогалерея клуба появится на следующем этапе</p>
-            </div>
+            </picture>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="section" id="hall" aria-labelledby="hallTitle">
+      <div class="container section-content">
+        <div class="section-head reveal">
+          <div class="section-kicker">Зал</div>
+          <h2 id="hallTitle">Столы, лаунж и вечер в клубе</h2>
+          <p>Зелёное сукно, лампы над столами и камерный зал на втором этаже испанских кварталов.</p>
+        </div>
+        <div class="club-gallery">
+          <figure class="club-shot mist-glow reveal">
+            <div class="club-shot__frame">
+              <picture>
+                <source srcset="assets/clubs/vada/tables-pyramid.webp" type="image/webp" />
+                <img
+                  src="assets/clubs/vada/tables-pyramid.jpg"
+                  alt="Партия в русский бильярд в зале клуба VADA"
+                  width="600"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <figcaption>
+              <div class="section-kicker">Русский бильярд</div>
+              <div class="club-shot__title">Игра за столом</div>
+              <p class="club-shot__text">Четыре стола пирамиды — для вечерней партии и плотной игры на счёт.</p>
+            </figcaption>
+          </figure>
+          <figure class="club-shot mist-glow reveal">
+            <div class="club-shot__frame">
+              <picture>
+                <source srcset="assets/clubs/vada/pool-lounge.webp" type="image/webp" />
+                <img
+                  src="assets/clubs/vada/pool-lounge.jpg"
+                  alt="Стол американского пула и лаунж-зона клуба VADA"
+                  width="600"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <figcaption>
+              <div class="section-kicker">Пул</div>
+              <div class="club-shot__title">Лаунж и стол пула</div>
+              <p class="club-shot__text">Отдельный стол американского пула, мягкий свет и место для компании.</p>
+            </figcaption>
+          </figure>
+          <figure class="club-shot mist-glow reveal">
+            <div class="club-shot__frame">
+              <picture>
+                <source srcset="assets/clubs/vada/tournaments-fbi.webp" type="image/webp" />
+                <img
+                  src="assets/clubs/vada/tournaments-fbi.jpg"
+                  alt="Дипломы и награды турнира на столе клуба VADA"
+                  width="960"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <figcaption>
+              <div class="section-kicker">Турниры клуба</div>
+              <div class="club-shot__title">Награды на сукне</div>
+              <p class="club-shot__text">Дипломы и призы сезонных марафонов раскладывают прямо на игровом столе.</p>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -121,13 +192,18 @@
       <div class="container section-content">
         <div class="section-head reveal">
           <div class="section-kicker">О клубе VADA</div>
-          <img
-            src="assets/img/logos/logo-vada-contour.png"
-            alt="Эмблема бильярдного клуба VADA"
-            class="brand-block-logo"
-            width="160"
-            height="160"
-          />
+          <picture class="brand-block">
+            <source srcset="assets/clubs/vada/Logog-VADA.webp" type="image/webp" />
+            <img
+              src="assets/clubs/vada/Logog-VADA.png"
+              alt="Логотип бильярдного клуба VADA"
+              class="brand-block-logo"
+              width="640"
+              height="431"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <h2 id="aboutTitle">Камерный клуб русского бильярда рядом с домом</h2>
           <p>
             VADA — камерный бильярдный клуб в Коммунарке (ЖК «Испанские кварталы», бульвар Веласкеса, 3, корп. 1, 2 этаж),
@@ -147,22 +223,12 @@
     <section class="section section--deep" id="tournaments" aria-labelledby="tournamentsTitle">
       <div class="container section-content">
         <div class="section-head reveal">
-          <div class="section-kicker">Турниры ФБИ</div>
-          <h2 id="tournamentsTitle">Турниры и рейтинг Федерации бильярдного искусства</h2>
+          <div class="section-kicker">Календарь клуба</div>
+          <h2 id="tournamentsTitle">Марафоны клуба VADA</h2>
           <p>
-            На базе клуба VADA проходят любительские турниры и рейтинговые встречи под эгидой Федерации бильярдного
-            искусства (ФБИ) и Единой Лиги. Результаты игроков учитываются в общем рейтинге клуба VADA, клубном зачёте
-            по дисциплинам («Московская пирамида», «Свободная пирамида») и общефедеральном рейтинге ФБИ — это даёт
-            постоянную мотивацию расти от дружеских партий до призовых мест в сетке.
+            Сезон делится на четыре волны — зима, весна, лето и осень. Играют московскую и свободную пирамиду,
+            а итоги партий остаются в зачёте клуба.
           </p>
-        </div>
-
-        <div class="glass-card reglament-bar reveal">
-          <div>
-            <h3>Рейтинг игроков ФБИ</h3>
-            <p>Актуальная таблица чемпиона и претендентов после турниров на площадке клуба VADA.</p>
-          </div>
-          <a href="index.html#ranking" class="btn btn-gold mist-glow">Смотреть рейтинг ФБИ</a>
         </div>
 
         <div class="marathon-schedule reveal" id="marathonSchedule" aria-label="График марафонов клуба VADA">
@@ -209,7 +275,7 @@
           <div class="section-head reveal">
             <div class="section-kicker">Как добраться</div>
             <h2>Контакты клуба VADA</h2>
-            <p>Коммунарка, ЖК «Испанские кварталы» — удобная домашняя площадка для игры и турниров ФБИ.</p>
+            <p>Коммунарка, ЖК «Испанские кварталы», бульвар Веласкеса — стол бронируют по телефону клуба.</p>
           </div>
 
           <div class="grid-2">
@@ -222,35 +288,62 @@
               </div>
             </article>
             <article class="glass-card reveal">
-              <h3>Федерация ФБИ</h3>
-              <p>Вопросы по рейтингу, положениям турниров и вступлению в сообщество — через оргкомитет Федерации.</p>
-              <div class="social-row">
-                <a href="index.html#ranking" class="btn btn-gold btn-sm mist-glow">Рейтинг</a>
-                <a href="index.html#tournaments" class="btn btn-gold-outline btn-sm mist-glow">Турниры</a>
-                <button type="button" class="btn btn-gold-outline btn-sm" data-open-modal="contactModal" data-role="player">
-                  Написать в ФБИ
-                </button>
-              </div>
+              <h3>Как нас найти</h3>
+              <p>Второй этаж дома на бульваре Веласкеса. Администратор подскажет свободный стол и формат вечера.</p>
+              <ul class="t-list">
+                <li><span>ЖК</span><span>«Испанские кварталы»</span></li>
+                <li><span>Этаж</span><span>2</span></li>
+                <li><span>Формат</span><span>Клуб и бар</span></li>
+              </ul>
             </article>
           </div>
         </div>
       </div>
     </section>
+    <div class="container fbi-plaque-wrap">
+      <aside class="fbi-plaque reveal" aria-label="Федерация бильярдного искусства">
+        <picture>
+          <source srcset="assets/img/logo-fbi.webp" type="image/webp" />
+          <img
+            src="assets/img/logo-fbi.png"
+            alt="Эмблема Федерации бильярдного искусства"
+            class="fbi-plaque__logo"
+            width="64"
+            height="64"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <div class="fbi-plaque__copy">
+          <div class="section-kicker">Площадка партнёра</div>
+          <h2>Федерация бильярдного искусства</h2>
+          <p>На столах VADA идут рейтинговые турниры ФБИ. Положения, общий рейтинг игроков и единый регламент — на сайте федерации.</p>
+        </div>
+        <div class="fbi-plaque__actions">
+          <a href="index.html#ranking" class="btn btn-gold-outline btn-sm">Рейтинг</a>
+          <a href="index.html#tournaments" class="btn btn-gold-outline btn-sm">Турниры</a>
+          <button type="button" class="btn btn-gold btn-sm" data-open-modal="contactModal" data-role="player">Написать в ФБИ</button>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/img/logos/logo-fbi-contour.png" alt="ФБИ" width="38" height="38" />
+        <picture>
+          <source srcset="assets/clubs/vada/Logog-VADA.webp" type="image/webp" />
+          <img src="assets/clubs/vada/Logog-VADA.png" alt="" width="64" height="44" loading="lazy" decoding="async" />
+        </picture>
         <div>
-          <strong>Федерация Бильярдного Искусства (ФБИ)</strong>
-          <span>Клуб-партнёр VADA • Коммунарка • 2026</span>
+          <strong>Бильярдный клуб VADA</strong>
+          <span>Коммунарка · ЖК «Испанские кварталы» · 2026</span>
         </div>
       </div>
       <div class="footer-mail">
-        <a href="index.html">Главная ФБИ</a>
+        <a href="sivakov-brothers.html">Sivakov Brothers</a>
         ·
-        <a href="sivakov-brothers.html">Sivakov Brothers (Малаховка)</a>
+        <a href="index.html">ФБИ</a>
         ·
         <a href="tel:+79169977273">+7 (916) 997-72-73</a>
       </div>
