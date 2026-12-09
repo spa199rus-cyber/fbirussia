@@ -595,7 +595,15 @@ main,
   width: 48px;
   height: 48px;
   object-fit: contain;
+  object-position: center;
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.55));
+}
+
+.brand picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
 }
 
 .brand-text {
@@ -2400,6 +2408,66 @@ picture.brand-block .brand-block-logo {
   width: 64px;
   height: 64px;
   object-fit: contain;
+  object-position: center;
+}
+
+/* Эмблема ФБИ: фиксированный кадр на широком экране и на 390px */
+@media (min-width: 1440px) {
+  body:not(.page-club) .brand picture,
+  body:not(.page-club) .brand-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  body:not(.page-club) picture.brand-block {
+    width: 160px;
+    height: 160px;
+  }
+
+  body:not(.page-club) picture.brand-block .brand-block-logo {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+  }
+
+  body:not(.page-club) .footer-brand picture,
+  body:not(.page-club) .footer-brand picture img {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 390px) {
+  body:not(.page-club) .brand picture,
+  body:not(.page-club) .brand-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  body:not(.page-club) picture.brand-block {
+    width: 148px;
+    height: 148px;
+  }
+
+  body:not(.page-club) picture.brand-block .brand-block-logo {
+    width: 148px;
+    height: 148px;
+    object-fit: contain;
+  }
+
+  body:not(.page-club) .footer-brand picture,
+  body:not(.page-club) .footer-brand picture img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+  }
+
+  .fbi-plaque picture,
+  .fbi-plaque__logo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+  }
 }
 
 .fbi-plaque__copy {
