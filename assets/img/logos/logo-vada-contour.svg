@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 560" role="img" aria-label="VADA Billiard Club">
+  <defs>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0D78C"/>
+      <stop offset="28%" stop-color="#D4AF6A"/>
+      <stop offset="55%" stop-color="#C5A059"/>
+      <stop offset="78%" stop-color="#8B6914"/>
+      <stop offset="100%" stop-color="#E2C57A"/>
+    </linearGradient>
+    <linearGradient id="brassSoft" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#9A7420"/>
+      <stop offset="45%" stop-color="#D8B56A"/>
+      <stop offset="100%" stop-color="#F3E0A8"/>
+    </linearGradient>
+    <style>
+      .s {
+        fill: none;
+        stroke: url(#brass);
+        stroke-width: 2.1;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .s-thin {
+        fill: none;
+        stroke: url(#brassSoft);
+        stroke-width: 1.45;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .fill-none { fill: none; }
+      .txt {
+        fill: none;
+        stroke: url(#brass);
+        stroke-width: 1.7;
+        font-family: "Times New Roman", "Liberation Serif", Georgia, serif;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+      .txt-sm {
+        fill: none;
+        stroke: url(#brassSoft);
+        stroke-width: 1.25;
+        font-family: "Times New Roman", "Liberation Serif", Georgia, serif;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+      }
+    </style>
+  </defs>
+
+  <!-- Crossed cues behind crest -->
+  <g class="s-thin">
+    <line x1="188" y1="52" x2="332" y2="196"/>
+    <line x1="332" y1="52" x2="188" y2="196"/>
+    <circle cx="188" cy="52" r="4.5"/>
+    <circle cx="332" cy="52" r="4.5"/>
+    <circle cx="188" cy="196" r="3.2"/>
+    <circle cx="332" cy="196" r="3.2"/>
+  </g>
+
+  <!-- Wings -->
+  <path class="s-thin" d="M210 118 C168 96 128 92 96 108 C122 104 148 118 168 142 C182 128 196 120 210 118Z"/>
+  <path class="s-thin" d="M310 118 C352 96 392 92 424 108 C398 104 372 118 352 142 C338 128 324 120 310 118Z"/>
+  <path class="s-thin" d="M108 112 C96 126 92 146 98 164"/>
+  <path class="s-thin" d="M412 112 C424 126 428 146 422 164"/>
+  <path class="s-thin" d="M130 108 C124 128 128 148 140 164"/>
+  <path class="s-thin" d="M390 108 C396 128 392 148 380 164"/>
+
+  <!-- Crown -->
+  <g>
+    <path class="s" d="M218 78 L236 118 L260 78 L284 118 L302 78 L312 128 L208 128 Z"/>
+    <path class="s-thin" d="M216 128 H304"/>
+    <path class="s-thin" d="M224 136 H296"/>
+    <circle class="s-thin" cx="260" cy="70" r="5"/>
+    <path class="s-thin" d="M260 56 V66"/>
+    <path class="s-thin" d="M254 60 H266"/>
+  </g>
+
+  <!-- Balls: 8-ball + cue ball -->
+  <g>
+    <circle class="s" cx="236" cy="154" r="18"/>
+    <circle class="s-thin" cx="236" cy="154" r="8"/>
+    <text class="txt-sm" x="236" y="158" text-anchor="middle" font-size="11">8</text>
+    <circle class="s" cx="284" cy="154" r="18"/>
+    <circle class="s-thin" cx="276" cy="146" r="3.5"/>
+  </g>
+
+  <!-- Shield (double outline) -->
+  <path class="s" d="M176 168
+    H344
+    C352 168 358 176 358 186
+    V268
+    C358 318 320 360 260 392
+    C200 360 162 318 162 268
+    V186
+    C162 176 168 168 176 168 Z"/>
+  <path class="s-thin" d="M186 178
+    H334
+    C340 178 344 183 344 190
+    V266
+    C344 308 312 344 260 372
+    C208 344 176 308 176 266
+    V190
+    C176 183 180 178 186 178 Z"/>
+
+  <!-- VADA -->
+  <text class="txt" x="260" y="248" text-anchor="middle" font-size="42">VADA</text>
+
+  <!-- Inner ribbon BILLIARD CLUB -->
+  <path class="s" d="M178 286
+    C198 274 222 268 260 268
+    C298 268 322 274 342 286
+    L356 298
+    C334 292 300 288 260 288
+    C220 288 186 292 164 298 Z"/>
+  <path class="s-thin" d="M184 290 C206 280 230 276 260 276 C290 276 314 280 336 290"/>
+  <text class="txt-sm" x="260" y="300" text-anchor="middle" font-size="11">BILLIARD CLUB</text>
+
+  <!-- Left griffin + cue -->
+  <g>
+    <line class="s" x1="98" y1="120" x2="98" y2="390"/>
+    <circle class="s-thin" cx="98" cy="116" r="5"/>
+    <circle class="s-thin" cx="98" cy="394" r="3.5"/>
+    <!-- body -->
+    <path class="s" d="M126 220
+      C108 210 92 220 88 246
+      C84 276 96 310 118 336
+      C132 350 146 352 154 340
+      C148 318 146 292 150 268
+      C156 246 148 228 126 220 Z"/>
+    <!-- chest/neck -->
+    <path class="s-thin" d="M126 224 C138 236 142 256 138 276"/>
+    <!-- head -->
+    <path class="s" d="M118 206 C112 190 122 176 138 178 C150 180 156 192 150 204 C146 214 134 216 118 206 Z"/>
+    <path class="s-thin" d="M138 178 L152 168"/>
+    <!-- small crown -->
+    <path class="s-thin" d="M124 170 L130 160 L138 170 L146 160 L152 170 H124"/>
+    <!-- wing -->
+    <path class="s-thin" d="M132 230 C116 214 102 206 86 208 C102 218 112 236 118 254"/>
+    <path class="s-thin" d="M120 242 C104 236 90 238 78 248"/>
+    <!-- foreleg holding cue -->
+    <path class="s" d="M118 250 C108 262 102 278 100 296"/>
+    <path class="s-thin" d="M122 268 C112 274 106 286 104 300"/>
+    <!-- hind legs -->
+    <path class="s" d="M128 330 C122 350 118 368 126 386"/>
+    <path class="s" d="M146 336 C148 356 154 372 166 384"/>
+    <path class="s-thin" d="M118 386 H134"/>
+    <path class="s-thin" d="M160 384 H174"/>
+    <!-- tail -->
+    <path class="s-thin" d="M154 320 C172 312 186 298 190 278"/>
+  </g>
+
+  <!-- Right griffin + cue (mirrored) -->
+  <g>
+    <line class="s" x1="422" y1="120" x2="422" y2="390"/>
+    <circle class="s-thin" cx="422" cy="116" r="5"/>
+    <circle class="s-thin" cx="422" cy="394" r="3.5"/>
+    <path class="s" d="M394 220
+      C412 210 428 220 432 246
+      C436 276 424 310 402 336
+      C388 350 374 352 366 340
+      C372 318 374 292 370 268
+      C364 246 372 228 394 220 Z"/>
+    <path class="s-thin" d="M394 224 C382 236 378 256 382 276"/>
+    <path class="s" d="M402 206 C408 190 398 176 382 178 C370 180 364 192 370 204 C374 214 386 216 402 206 Z"/>
+    <path class="s-thin" d="M382 178 L368 168"/>
+    <path class="s-thin" d="M396 170 L390 160 L382 170 L374 160 L368 170 H396"/>
+    <path class="s-thin" d="M388 230 C404 214 418 206 434 208 C418 218 408 236 402 254"/>
+    <path class="s-thin" d="M400 242 C416 236 430 238 442 248"/>
+    <path class="s" d="M402 250 C412 262 418 278 420 296"/>
+    <path class="s-thin" d="M398 268 C408 274 414 286 416 300"/>
+    <path class="s" d="M392 330 C398 350 402 368 394 386"/>
+    <path class="s" d="M374 336 C372 356 366 372 354 384"/>
+    <path class="s-thin" d="M402 386 H386"/>
+    <path class="s-thin" d="M360 384 H346"/>
+    <path class="s-thin" d="M366 320 C348 312 334 298 330 278"/>
+  </g>
+
+  <!-- Bottom banner EST. 2023 -->
+  <path class="s" d="M196 430
+    C220 416 240 412 260 412
+    C280 412 300 416 324 430
+    L346 446
+    L328 440
+    C304 450 280 454 260 454
+    C240 454 216 450 192 440
+    L174 446 Z"/>
+  <path class="s-thin" d="M204 432 C224 422 242 418 260 418 C278 418 296 422 316 432"/>
+  <text class="txt-sm" x="260" y="442" text-anchor="middle" font-size="13">EST. 2023</text>
+
+  <!-- Filigree -->
+  <path class="s-thin" d="M248 54 C240 46 232 48 228 56 C236 52 244 54 248 54"/>
+  <path class="s-thin" d="M272 54 C280 46 288 48 292 56 C284 52 276 54 272 54"/>
+  <path class="s-thin" d="M220 470 C236 486 248 490 260 490 C272 490 284 486 300 470"/>
+  <path class="s-thin" d="M236 478 C244 492 254 498 260 498 C266 498 276 492 284 478"/>
+  <path class="s-thin" d="M200 456 C186 468 176 470 168 464 C180 466 190 462 200 456"/>
+  <path class="s-thin" d="M320 456 C334 468 344 470 352 464 C340 466 330 462 320 456"/>
+</svg>
