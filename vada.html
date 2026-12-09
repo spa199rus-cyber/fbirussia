@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Бильярдный клуб VADA (Коммунарка) — партнёр ФБИ</title>
+  <meta name="description" content="Бильярдный клуб VADA в Коммунарке — клуб-партнёр Федерации бильярдного искусства: русский бильярд, американский пул, бар и рейтинговые турниры ФБИ в ЖК «Испанские кварталы»." />
+  <link rel="canonical" href="https://fbirussia.ru/vada.html" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:url" content="https://fbirussia.ru/vada.html" />
+  <meta property="og:title" content="Бильярдный клуб VADA (Коммунарка) — партнёр ФБИ" />
+  <meta property="og:description" content="Камерный клуб русского бильярда и пула в Коммунарке. Турниры и рейтинг Федерации бильярдного искусства." />
+  <meta property="og:image" content="https://fbirussia.ru/assets/img/dlock_2.jpg" />
+  <meta property="og:site_name" content="Федерация Бильярдного Искусства" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Бильярдный клуб VADA (Коммунарка) — партнёр ФБИ" />
+  <meta name="twitter:description" content="Русский бильярд, пул и рейтинговые турниры ФБИ в ЖК «Испанские кварталы»." />
+  <meta name="twitter:image" content="https://fbirussia.ru/assets/img/dlock_2.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/lucide@0.469.0" defer></script>
+</head>
+<body class="page-club">
+  <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
+  <div class="night-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-bar">
+      <a href="index.html" class="brand" aria-label="ФБИ — на главную">
+        <img src="logo-fbi.png" alt="Эмблема ФБИ" class="brand-logo" width="48" height="48" />
+        <span class="brand-text">
+          <span class="brand-text__abbr">ФБИ</span>
+          <span class="brand-text__full">Федерация Бильярдного Искусства</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Основная навигация">
+        <a href="index.html#tournaments">Турниры <i data-lucide="chevron-down" class="nav-chevron"></i></a>
+        <a href="index.html#ranking">Рейтинг <i data-lucide="chevron-down" class="nav-chevron"></i></a>
+        <a href="vada.html" aria-current="page">VADA (Коммунарка)</a>
+        <a href="index.html#reglament">Правила и обучение <i data-lucide="chevron-down" class="nav-chevron"></i></a>
+        <a href="index.html#about">О федерации <i data-lucide="chevron-down" class="nav-chevron"></i></a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-gold-outline btn-sm" data-open-modal="contactModal">
+          Вступить
+        </button>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-mobile" id="mobileNav" aria-label="Мобильная навигация" hidden>
+      <a href="index.html#tournaments">Турниры и Положения</a>
+      <a href="index.html#ranking">Текущий рейтинг</a>
+      <a href="vada.html" aria-current="page">VADA (Коммунарка)</a>
+      <a href="index.html#reglament">Единый регламент ФБИ</a>
+      <a href="index.html#media">Медиапроект «1 стол»</a>
+      <a href="index.html#about">О Федерации</a>
+      <a href="index.html#clubs">Партнёрам и клубам</a>
+      <a href="#contacts">Контакты клуба</a>
+      <button type="button" class="btn btn-gold" data-open-modal="contactModal">Вступить</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-screen" id="hero" aria-labelledby="heroTitle">
+      <div class="container hero-screen__inner">
+        <article class="hero-panel reveal">
+          <div class="hero-panel__copy">
+            <span class="hero-closed__badge">Клуб-партнёр ФБИ • Коммунарка</span>
+            <h1 id="heroTitle">Бильярдный клуб VADA в Коммунарке</h1>
+            <p class="hero-panel__lead">
+              Русский бильярд, американский пул, клубная атмосфера без лишнего шума и рейтинговые турниры
+              Федерации бильярдного искусства (ФБИ) в ЖК «Испанские кварталы».
+            </p>
+
+            <div class="hero-panel__actions">
+              <a href="tel:+79169977273" class="btn btn-gold mist-glow">Позвонить в клуб</a>
+              <a href="#info" class="btn btn-gold-outline mist-glow">Условия и цены</a>
+            </div>
+          </div>
+
+          <div class="hero-panel__media hero-panel__media--club" aria-label="Карточка клуба VADA">
+            <div class="club-hero-card">
+              <div class="section-kicker">Площадка ФБИ</div>
+              <h2 class="club-hero-card__title">VADA</h2>
+              <p class="club-hero-card__place">ЖК «Испанские кварталы»</p>
+              <ul class="t-list club-hero-card__list">
+                <li><span>Столы</span><span>4 русского · 1 пул</span></li>
+                <li><span>Адрес</span><span>б-р Веласкеса, 3, к. 1</span></li>
+                <li><span>Этаж</span><span>2</span></li>
+                <li><span>Формат</span><span>Клуб + бар</span></li>
+              </ul>
+              <p class="club-hero-card__note">Фотогалерея клуба появится на следующем этапе</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="aboutTitle">
+      <div class="container section-content">
+        <div class="section-head reveal">
+          <div class="section-kicker">О клубе VADA</div>
+          <h2 id="aboutTitle">Камерный клуб русского бильярда рядом с домом</h2>
+          <p>
+            VADA — камерный бильярдный клуб в Коммунарке (ЖК «Испанские кварталы», бульвар Веласкеса, 3, корп. 1, 2 этаж),
+            куда приходят за спокойным вечером с друзьями, вдумчивой партией в русский бильярд и живым клубным азартом
+            без лишнего пафоса и суеты. Здесь комфортно и тем, кто берёт кий после работы рядом с домом, и тем, кто любит
+            плотную игру на счёт и турнирную борьбу.
+          </p>
+          <p>
+            В зале собраны 4 стола русского бильярда и 1 стол американского пула — можно выбрать классическую позиционную
+            игру или более лёгкий формат для компании. Вечерняя обстановка располагает к общению: в клубе есть бар
+            с напитками и закусками, а на экранах идут спортивные трансляции.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--deep" id="tournaments" aria-labelledby="tournamentsTitle">
+      <div class="container section-content">
+        <div class="section-head reveal">
+          <div class="section-kicker">Турниры ФБИ</div>
+          <h2 id="tournamentsTitle">Турниры и рейтинг Федерации бильярдного искусства</h2>
+          <p>
+            На базе клуба VADA проходят любительские турниры и рейтинговые встречи под эгидой Федерации бильярдного
+            искусства (ФБИ) и Единой Лиги. Результаты игроков учитываются в общем рейтинге клуба VADA, клубном зачёте
+            по дисциплинам («Московская пирамида», «Свободная пирамида») и общефедеральном рейтинге ФБИ — это даёт
+            постоянную мотивацию расти от дружеских партий до призовых мест в сетке.
+          </p>
+        </div>
+
+        <div class="glass-card reglament-bar reveal">
+          <div>
+            <h3>Рейтинг игроков ФБИ</h3>
+            <p>Актуальная таблица чемпиона и претендентов после турниров на площадке клуба VADA.</p>
+          </div>
+          <a href="index.html#ranking" class="btn btn-gold mist-glow">Смотреть рейтинг ФБИ</a>
+        </div>
+
+        <div class="marathon-schedule reveal" id="marathonSchedule" aria-label="График марафонов клуба VADA">
+          <!-- Рендерится из data/events-data.js -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="info" aria-labelledby="infoTitle">
+      <div class="container section-content">
+        <div class="section-head reveal">
+          <div class="section-kicker">Условия и цены</div>
+          <h2 id="infoTitle">Игра, атмосфера и актуальные тарифы</h2>
+          <p>
+            В клубе VADA можно выбрать русский бильярд или американский пул, остаться после партии у бара и следить
+            за спортивными трансляциями. Актуальные цены на аренду стола и бар уточняйте по телефону — администратор
+            подскажет свободные слоты и формат вечера.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="glass-card reveal">
+            <div class="org-role">Зал</div>
+            <h3 class="org-name">Столы и формат</h3>
+            <ul class="t-list">
+              <li><span>Русский бильярд</span><span>4 стола</span></li>
+              <li><span>Американский пул</span><span>1 стол</span></li>
+              <li><span>Бар</span><span>Напитки и закуски</span></li>
+              <li><span>Экраны</span><span>Спортивные трансляции</span></li>
+            </ul>
+          </article>
+          <article class="glass-card reveal">
+            <div class="org-role">Тарифы</div>
+            <h3 class="org-name">Актуальные цены</h3>
+            <p>
+              Стоимость часа игры зависит от времени суток и формата. Чтобы не публиковать устаревшие цифры,
+              актуальный прайс сообщаем при звонке.
+            </p>
+            <a href="tel:+79169977273" class="btn btn-gold mist-glow contact-cta">Узнать цены по телефону</a>
+          </article>
+        </div>
+
+        <div class="contacts-block" id="contacts">
+          <div class="section-head reveal">
+            <div class="section-kicker">Как добраться</div>
+            <h2>Контакты клуба VADA</h2>
+            <p>Коммунарка, ЖК «Испанские кварталы» — удобная домашняя площадка для игры и турниров ФБИ.</p>
+          </div>
+
+          <div class="grid-2">
+            <article class="glass-card reveal">
+              <h3>Адрес и телефон</h3>
+              <p>бульвар Веласкеса, 3, корп. 1, 2 этаж, ЖК «Испанские кварталы», Коммунарка</p>
+              <div class="email-box">
+                <a href="tel:+79169977273" class="email-text">+7 (916) 997-72-73</a>
+                <a href="tel:+79169977273" class="btn btn-gold-outline btn-sm mist-glow">Позвонить</a>
+              </div>
+            </article>
+            <article class="glass-card reveal">
+              <h3>Федерация ФБИ</h3>
+              <p>Вопросы по рейтингу, положениям турниров и вступлению в сообщество — через оргкомитет Федерации.</p>
+              <div class="social-row">
+                <a href="index.html#ranking" class="btn btn-gold btn-sm mist-glow">Рейтинг</a>
+                <a href="index.html#tournaments" class="btn btn-gold-outline btn-sm mist-glow">Турниры</a>
+                <button type="button" class="btn btn-gold-outline btn-sm" data-open-modal="contactModal" data-role="player">
+                  Написать в ФБИ
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="logo-fbi.png" alt="ФБИ" width="38" height="38" />
+        <div>
+          <strong>Федерация Бильярдного Искусства (ФБИ)</strong>
+          <span>Клуб-партнёр VADA • Коммунарка • 2026</span>
+        </div>
+      </div>
+      <div class="footer-mail">
+        <a href="index.html">Главная ФБИ</a>
+        ·
+        <a href="tel:+79169977273">+7 (916) 997-72-73</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="contactTitle">Связь с ФБИ</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="contactForm" novalidate>
+          <fieldset class="role-switch">
+            <legend class="sr-only">Тема обращения</legend>
+            <label class="role-option">
+              <input type="radio" name="role" value="player" checked />
+              <span>Участие в турнирах</span>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="role" value="club" />
+              <span>Партнёрство для клуба</span>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="role" value="general" />
+              <span>Общий вопрос</span>
+            </label>
+          </fieldset>
+
+          <div class="form-field">
+            <label for="regName">Имя и фамилия</label>
+            <input type="text" id="regName" name="name" autocomplete="name" required placeholder="Иван Петров" />
+          </div>
+
+          <div class="form-field">
+            <label for="regContact">Телефон, Telegram или e-mail</label>
+            <input type="text" id="regContact" name="contact" autocomplete="email" required placeholder="+7… / @username / mail@" />
+          </div>
+
+          <div class="form-field">
+            <label for="regComment">Сообщение <span class="optional">(необязательно)</span></label>
+            <textarea id="regComment" name="comment" rows="3" placeholder="Кратко опишите запрос"></textarea>
+          </div>
+
+          <p class="form-error" id="formError" hidden></p>
+          <button type="submit" class="btn btn-gold btn-block">Отправить</button>
+        </form>
+
+        <div class="form-success" id="formSuccess" hidden>
+          <div class="form-success__icon" aria-hidden="true">✓</div>
+          <h3>Обращение принято</h3>
+          <p>Оргкомитет ФБИ свяжется с вами. Также можно написать на manager.ofd@gmail.com.</p>
+          <button type="button" class="btn btn-gold-outline" data-close-modal>Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/events-data.js"></script>
+  <script src="main.js" defer></script>
+</body>
+</html>

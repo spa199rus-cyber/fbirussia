@@ -323,9 +323,11 @@ function closeModal(modalOrId) {
 
 function openDocModal(key) {
   const doc = DOCS[key];
-  if (!doc) return;
-  document.getElementById("modalTitle").textContent = doc.title;
-  document.getElementById("modalBody").innerHTML = doc.html;
+  const titleEl = document.getElementById("modalTitle");
+  const bodyEl = document.getElementById("modalBody");
+  if (!doc || !titleEl || !bodyEl) return;
+  titleEl.textContent = doc.title;
+  bodyEl.innerHTML = doc.html;
   openModal("docModal");
 }
 
