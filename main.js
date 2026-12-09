@@ -131,6 +131,35 @@ if (mobileNav) {
   });
 }
 
+/* ---------- Clubs dropdown ---------- */
+const clubsDrop = document.querySelector(".nav-drop");
+if (clubsDrop) {
+  const clubsToggle = clubsDrop.querySelector(".nav-drop__toggle");
+  const setClubsOpen = (open) => {
+    clubsDrop.classList.toggle("is-open", open);
+    if (clubsToggle) clubsToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+
+  if (clubsToggle) {
+    clubsToggle.addEventListener("click", (event) => {
+      event.preventDefault();
+      setClubsOpen(!clubsDrop.classList.contains("is-open"));
+    });
+  }
+
+  document.addEventListener("click", (event) => {
+    if (!clubsDrop.contains(event.target)) setClubsOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setClubsOpen(false);
+  });
+
+  clubsDrop.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setClubsOpen(false));
+  });
+}
+
 /* ---------- Smooth anchors ---------- */
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener("click", (e) => {

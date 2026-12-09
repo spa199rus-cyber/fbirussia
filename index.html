@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261209h" />
+  <link rel="stylesheet" href="styles.css?v=20261209i" />
   <script src="https://unpkg.com/lucide@0.469.0" defer></script>
 </head>
 <body class="page-home">
@@ -36,8 +36,8 @@
     <div class="header-bar">
       <a href="index.html" class="brand" aria-label="Федерация бильярдного спорта — на главную">
         <picture>
-          <source srcset="assets/img/logo-fbi.webp?v=20261209h" type="image/webp" />
-          <img src="assets/img/logo-fbi.png?v=20261209h" alt="" class="brand-logo" width="48" height="48" />
+          <source srcset="assets/img/logo-fbi.webp?v=20261209i" type="image/webp" />
+          <img src="assets/img/logo-fbi.png?v=20261209i" alt="" class="brand-logo" width="48" height="48" />
         </picture>
         <span class="brand-text">
           <span class="brand-text__full">Федерация бильярдного спорта</span>
@@ -46,22 +46,24 @@
       </a>
 
       <nav class="nav-desktop" aria-label="Основная навигация">
-        <a href="#tournaments">Турниры <i data-lucide="chevron-down" class="nav-chevron"></i></a>
-        <a href="#ranking">Рейтинг <i data-lucide="chevron-down" class="nav-chevron"></i></a>
-        <a href="vada.html">VADA (Коммунарка)</a>
-        <a href="sivakov-brothers.html">Sivakov Brothers (Малаховка)</a>
-        <a href="#reglament">Правила и обучение <i data-lucide="chevron-down" class="nav-chevron"></i></a>
-        <a href="#media">Медиа <i data-lucide="chevron-down" class="nav-chevron"></i></a>
-        <a href="#about">О федерации <i data-lucide="chevron-down" class="nav-chevron"></i></a>
+        <a href="#tournaments">Турниры</a>
+        <a href="#ranking">Рейтинг</a>
+        <div class="nav-drop">
+          <button type="button" class="nav-drop__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="clubsMenu">
+            Клубы
+            <i data-lucide="chevron-down" class="nav-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="nav-drop__menu" id="clubsMenu" role="menu">
+            <a href="vada.html" role="menuitem">ВАДА — Коммунарка</a>
+            <a href="sivakov-brothers.html" role="menuitem">Sivakov Brothers — Малаховка</a>
+            <span class="nav-drop__pending" role="menuitem" aria-disabled="true">Вавилон</span>
+          </div>
+        </div>
+        <a href="#reglament">Правила</a>
+        <a href="#reglament">Обучение</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-gold-outline btn-sm" data-open-modal="contactModal">
-          Вступить
-        </button>
-        <button type="button" class="icon-btn" id="searchBtn" aria-label="Поиск">
-          <i data-lucide="search"></i>
-        </button>
         <button type="button" class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
           <span></span><span></span><span></span>
         </button>
@@ -69,16 +71,14 @@
     </div>
 
     <nav class="nav-mobile" id="mobileNav" aria-label="Мобильная навигация" hidden>
-      <a href="#tournaments">Турниры и Положения</a>
-      <a href="#ranking">Текущий рейтинг</a>
-      <a href="vada.html">VADA (Коммунарка)</a>
-      <a href="sivakov-brothers.html">Sivakov Brothers (Малаховка)</a>
-      <a href="#reglament">Единый регламент ФБИ</a>
-      <a href="#media">Медиапроект «1 стол»</a>
-      <a href="#about">О Федерации</a>
-      <a href="#clubs">Партнёрам и клубам</a>
-      <a href="#contacts">Контакты</a>
-      <button type="button" class="btn btn-gold" data-open-modal="contactModal">Вступить</button>
+      <a href="#tournaments">Турниры</a>
+      <a href="#ranking">Рейтинг</a>
+      <span class="nav-mobile__label">Клубы</span>
+      <a class="nav-mobile__sub" href="vada.html">ВАДА — Коммунарка</a>
+      <a class="nav-mobile__sub" href="sivakov-brothers.html">Sivakov Brothers — Малаховка</a>
+      <span class="nav-mobile__sub nav-mobile__pending">Вавилон</span>
+      <a href="#reglament">Правила</a>
+      <a href="#reglament">Обучение</a>
     </nav>
   </header>
 
@@ -477,6 +477,6 @@
   <script src="data/ranking-data.js?v=20261209h"></script>
   <script src="data/events-data.js?v=20261209h"></script>
   <script src="data/docs-content.js?v=20261209h"></script>
-  <script src="main.js?v=20261209h" defer></script>
+  <script src="main.js?v=20261209i" defer></script>
 </body>
 </html>

@@ -341,6 +341,47 @@ function updateHeaderState() {
 updateHeaderState();
 window.addEventListener("scroll", updateHeaderState, { passive: true });
 
+const burgerBtn = document.getElementById("burgerBtn");
+const mobileNav = document.getElementById("mobileNav");
+
+function closeMobileNav() {
+  if (!mobileNav || !burgerBtn) return;
+  mobileNav.hidden = true;
+  burgerBtn.setAttribute("aria-expanded", "false");
+}
+
+if (burgerBtn && mobileNav) {
+  burgerBtn.addEventListener("click", () => {
+    const willOpen = mobileNav.hidden;
+    mobileNav.hidden = !willOpen;
+    burgerBtn.setAttribute("aria-expanded", String(willOpen));
+  });
+  mobileNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMobileNav);
+  });
+}
+
+const clubsDrop = document.querySelector(".nav-drop");
+if (clubsDrop) {
+  const clubsToggle = clubsDrop.querySelector(".nav-drop__toggle");
+  const setClubsOpen = (open) => {
+    clubsDrop.classList.toggle("is-open", open);
+    if (clubsToggle) clubsToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+  if (clubsToggle) {
+    clubsToggle.addEventListener("click", (event) => {
+      event.preventDefault();
+      setClubsOpen(!clubsDrop.classList.contains("is-open"));
+    });
+  }
+  document.addEventListener("click", (event) => {
+    if (!clubsDrop.contains(event.target)) setClubsOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setClubsOpen(false);
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   refreshIcons();
   initPlayerPage();
