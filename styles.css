@@ -2232,8 +2232,9 @@ picture.brand-block {
 }
 
 .page-sivakov picture.brand-block {
-  width: min(228px, 72vw);
-  height: min(160px, 50vw);
+  width: min(240px, 70vw);
+  height: auto;
+  aspect-ratio: 960 / 582;
 }
 
 picture.brand-block .brand-block-logo {
@@ -2370,8 +2371,70 @@ picture.brand-block .brand-block-logo {
 }
 
 .page-sivakov .footer-brand picture {
-  width: 62px;
+  width: 72px;
   height: 44px;
+}
+
+.page-sivakov .brand picture img,
+.page-sivakov picture.brand-block .brand-block-logo,
+.page-sivakov .footer-brand picture img {
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (min-width: 1440px) {
+  .page-sivakov .brand picture,
+  .page-sivakov .brand-logo {
+    width: 72px;
+    height: 44px;
+  }
+
+  .page-sivakov picture.brand-block {
+    width: 240px;
+    height: 146px;
+    aspect-ratio: auto;
+  }
+
+  .page-sivakov picture.brand-block .brand-block-logo {
+    width: 240px;
+    height: 146px;
+    object-fit: contain;
+  }
+
+  .page-sivakov .footer-brand picture,
+  .page-sivakov .footer-brand picture img {
+    width: 72px;
+    height: 44px;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 390px) {
+  .page-sivakov .brand picture,
+  .page-sivakov .brand-logo {
+    width: 64px;
+    height: 40px;
+    object-fit: contain;
+  }
+
+  .page-sivakov picture.brand-block {
+    width: min(240px, 78vw);
+    height: auto;
+    aspect-ratio: 960 / 582;
+  }
+
+  .page-sivakov picture.brand-block .brand-block-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .page-sivakov .footer-brand picture,
+  .page-sivakov .footer-brand picture img {
+    width: 68px;
+    height: 42px;
+    object-fit: contain;
+  }
 }
 
 .footer-brand picture img {
@@ -2553,8 +2616,9 @@ picture.brand-block .brand-block-logo {
 
   .page-sivakov .brand picture,
   .page-sivakov .brand-logo {
-    width: 56px;
+    width: 64px;
     height: 40px;
+    object-fit: contain;
   }
 
   .club-gallery {
