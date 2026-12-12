@@ -3349,6 +3349,18 @@ body:has(#mobileNav:not([hidden])) .thumb-bar {
   color: var(--color-lime);
 }
 
+.page-vada .leaflet-control-attribution svg,
+.page-vada .leaflet-control-attribution .leaflet-attribution-flag,
+.page-vada .leaflet-control-attribution img,
+.page-sivakov .leaflet-control-attribution svg,
+.page-sivakov .leaflet-control-attribution .leaflet-attribution-flag,
+.page-sivakov .leaflet-control-attribution img {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
 @media (min-width: 900px) {
   .way-map {
     grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.22fr);
