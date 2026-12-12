@@ -803,3 +803,24 @@ function initStarfield() {
 }
 
 initStarfield();
+
+function initReviewCards() {
+  var cards = document.querySelectorAll(".review-card");
+  if (!cards.length) return;
+
+  Array.prototype.forEach.call(cards, function (card) {
+    var toggle = card.querySelector(".review-card__toggle");
+    var cue = card.querySelector(".review-card__cue");
+    var extra = card.querySelector(".review-card__extra");
+    if (!toggle) return;
+
+    toggle.addEventListener("click", function () {
+      var open = card.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (cue) cue.textContent = open ? "Свернуть" : "Читать полностью";
+      if (extra) extra.hidden = !open;
+    });
+  });
+}
+
+initReviewCards();

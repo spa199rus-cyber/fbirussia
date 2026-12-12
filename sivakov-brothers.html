@@ -25,7 +25,519 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/clubs/sivakov-brothers/hero-hall.webp" type="image/webp" fetchpriority="high" />
-  <link rel="stylesheet" href="styles.css?v=20261212f" />
+  <link rel="stylesheet" href="styles.css?v=20261212h" />
+  <style>
+    .page-sivakov #gallery,
+    .page-sivakov #videos,
+    .page-sivakov #photos,
+    .page-sivakov #reviews,
+    .page-sivakov #way {
+      scroll-margin-top: calc(var(--header-offset) + 16px);
+    }
+
+    .page-sivakov .way-map {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      min-width: 0;
+      max-width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .page-sivakov .way-map__meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      padding: 18px 18px 16px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--color-graphite);
+    }
+
+    .page-sivakov .way-map__address {
+      margin: 0;
+      color: var(--color-white);
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .page-sivakov .way-map__meta .btn {
+      max-width: 100%;
+      white-space: normal;
+      text-align: center;
+    }
+
+    .page-sivakov .way-routes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .page-sivakov .way-routes__btn {
+      flex: 1 1 9.2rem;
+      min-width: 0;
+      margin: 0;
+      padding: 10px 12px;
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      background: var(--color-ink);
+      color: var(--color-white);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+      white-space: normal;
+      cursor: pointer;
+    }
+
+    .page-sivakov .way-routes__btn.is-active {
+      background: var(--color-lime);
+      border-color: var(--color-lime);
+      color: var(--color-ink);
+    }
+
+    .page-sivakov .way-routes__btn:focus-visible {
+      outline: 2px solid var(--color-lime);
+      outline-offset: 2px;
+    }
+
+    .page-sivakov .way-map__frame {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+      min-height: 280px;
+      aspect-ratio: 16 / 11;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-sm);
+      background: var(--color-ink);
+    }
+
+    .page-sivakov .way-map__frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .page-sivakov .sb-showcase {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .page-sivakov .sb-spot {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+      max-width: 100%;
+      height: 100%;
+    }
+
+    .page-sivakov .sb-media {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--mist-plate);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .page-sivakov .sb-frame {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--color-ink);
+    }
+
+    .page-sivakov .sb-frame iframe,
+    .page-sivakov .sb-frame img,
+    .page-sivakov .sb-cover img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+    }
+
+    .page-sivakov .sb-cover {
+      position: absolute;
+      inset: 0;
+      display: block;
+      color: inherit;
+    }
+
+    .page-sivakov .sb-cover:focus-visible {
+      outline: 2px solid var(--color-lime);
+      outline-offset: -2px;
+    }
+
+    .page-sivakov .sb-media:has(.sb-cover:hover),
+    .page-sivakov .sb-media:has(.sb-cover:focus-visible) {
+      border-color: var(--color-lime);
+    }
+
+    .page-sivakov .sb-title {
+      margin: 0;
+      padding: 14px 16px 16px;
+      color: var(--color-white);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .page-sivakov .sb-spot__cta {
+      width: 100%;
+      margin-top: auto;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .page-sivakov .sb-panel {
+      min-width: 0;
+      max-width: 100%;
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .page-sivakov .sb-panel[hidden] {
+      display: none !important;
+    }
+
+    .page-sivakov .sb-panel.is-open {
+      animation: sb-panel-in 0.42s var(--ease);
+    }
+
+    @keyframes sb-panel-in {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .page-sivakov .sb-panel__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+
+    .page-sivakov .sb-panel__head h3 {
+      margin: 0;
+      color: var(--color-white);
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+    }
+
+    .page-sivakov .sb-panel__back {
+      flex-shrink: 0;
+      color: var(--color-lime);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .page-sivakov .sb-panel__back:hover,
+    .page-sivakov .sb-panel__back:focus-visible {
+      color: var(--color-white);
+      outline: none;
+    }
+
+    .page-sivakov .sb-videos,
+    .page-sivakov .sb-photos {
+      display: grid;
+      gap: 16px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .page-sivakov .sb-videos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-sivakov .sb-photos {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .page-sivakov .sb-video,
+    .page-sivakov .sb-linkcard {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--mist-plate);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .page-sivakov .sb-linkcard__hit {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--color-ink);
+      color: var(--color-white);
+    }
+
+    .page-sivakov .sb-linkcard__hit img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .page-sivakov .sb-linkcard__play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--color-lime);
+      color: var(--color-ink);
+      font-size: 1.4rem;
+      transform: translate(-50%, -50%);
+    }
+
+    .page-sivakov .sb-linkcard__note {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 1;
+      margin: 0;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(16, 17, 20, 0.82);
+      color: var(--color-white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .page-sivakov .sb-linkcard__hit:hover,
+    .page-sivakov .sb-linkcard__hit:focus-visible {
+      outline: none;
+    }
+
+    .page-sivakov .sb-linkcard:has(.sb-linkcard__hit:hover),
+    .page-sivakov .sb-linkcard:has(.sb-linkcard__hit:focus-visible) {
+      border-color: var(--color-lime);
+    }
+
+    .page-sivakov .sb-photos__item {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 3;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--color-ink);
+      cursor: zoom-in;
+    }
+
+    .page-sivakov .sb-photos__item img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .page-sivakov .sb-photos__item:hover,
+    .page-sivakov .sb-photos__item:focus-visible {
+      border-color: var(--color-lime);
+      outline: none;
+    }
+
+    .page-sivakov .sb-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 260;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 84px calc(var(--thumb-bar-space) + 18px);
+      overflow: hidden;
+      background: rgba(16, 17, 20, 0.94);
+    }
+
+    .page-sivakov .sb-lightbox[hidden] {
+      display: none !important;
+    }
+
+    .page-sivakov .sb-lightbox__figure {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: min(1100px, 100%);
+      min-width: 0;
+      margin: 0;
+    }
+
+    .page-sivakov .sb-lightbox__img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: calc(100dvh - var(--thumb-bar-space) - 150px);
+      object-fit: contain;
+      border-radius: 12px;
+      background: var(--color-ink);
+      box-shadow: 0 0 0 1px var(--border-gold);
+    }
+
+    .page-sivakov .sb-lightbox__caption,
+    .page-sivakov .sb-lightbox__count {
+      margin: 0;
+      max-width: 42rem;
+      text-align: center;
+    }
+
+    .page-sivakov .sb-lightbox__caption {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+
+    .page-sivakov .sb-lightbox__count {
+      color: var(--color-lime);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .page-sivakov .sb-lightbox__close,
+    .page-sivakov .sb-lightbox__nav {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--border-gold);
+      border-radius: 50%;
+      background: var(--color-ink);
+      color: var(--color-lime);
+      line-height: 1;
+    }
+
+    .page-sivakov .sb-lightbox__close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      font-size: 1.7rem;
+    }
+
+    .page-sivakov .sb-lightbox__nav {
+      position: absolute;
+      top: 50%;
+      z-index: 3;
+      font-size: 2rem;
+      transform: translateY(-50%);
+    }
+
+    .page-sivakov .sb-lightbox__nav--prev { left: 16px; }
+    .page-sivakov .sb-lightbox__nav--next { right: 16px; }
+
+    .page-sivakov .sb-lightbox__close:hover,
+    .page-sivakov .sb-lightbox__nav:hover,
+    .page-sivakov .sb-lightbox__close:focus-visible,
+    .page-sivakov .sb-lightbox__nav:focus-visible {
+      border-color: var(--color-lime);
+      outline: none;
+    }
+
+    body.sb-lightbox-open { overflow: hidden; }
+
+    @media (min-width: 700px) {
+      .page-sivakov .sb-photos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 900px) {
+      .page-sivakov .way-map {
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+        align-items: stretch;
+      }
+
+      .page-sivakov .way-map__frame {
+        height: 100%;
+        min-height: 340px;
+        aspect-ratio: auto;
+      }
+
+      .page-sivakov .sb-showcase {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .page-sivakov .sb-videos,
+      .page-sivakov .sb-photos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .page-sivakov .way-map__meta .btn,
+      .page-sivakov .way-routes__btn {
+        width: 100%;
+        flex-basis: 100%;
+      }
+
+      .page-sivakov .sb-lightbox {
+        padding: 56px 12px calc(var(--thumb-bar-space) + 62px);
+      }
+
+      .page-sivakov .sb-lightbox__img {
+        max-height: calc(100dvh - var(--thumb-bar-space) - 180px);
+      }
+
+      .page-sivakov .sb-lightbox__nav {
+        top: auto;
+        bottom: calc(var(--thumb-bar-space) + 8px);
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-sivakov .sb-panel.is-open {
+        animation: none;
+      }
+    }
+  </style>
   <script src="https://unpkg.com/lucide@0.469.0" defer></script>
 
   <script type="application/ld+json">
@@ -39,15 +551,15 @@
     "image": "https://fbirussia.ru/assets/clubs/sivakov-brothers/hero-hall.webp",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Быковское шоссе, д. 48/4, 2 этаж",
+      "streetAddress": "Быковское ш., 48/4, этаж 2",
       "addressLocality": "Малаховка",
       "addressRegion": "Московская область",
       "addressCountry": "RU"
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": "55.6436",
-      "longitude": "38.0125"
+      "latitude": "55.625704",
+      "longitude": "38.010630"
     },
     "sameAs": [
       "https://vk.ru/sivakovbro"
@@ -277,6 +789,245 @@
       </div>
     </section>
 
+    <section class="section section--deep" id="gallery" aria-labelledby="galleryTitle">
+      <div class="container section-content">
+        <div class="section-head reveal">
+          <div class="section-kicker">Видео и фото</div>
+          <h2 id="galleryTitle">Галерея клуба</h2>
+          <p>Турнир, открытие клуба и кадры зала Sivakov Brothers.</p>
+        </div>
+
+        <div class="sb-showcase reveal" id="galleryShowcase">
+          <article class="sb-spot">
+            <div class="sb-media">
+              <div class="sb-frame">
+                <iframe
+                  src="https://vkvideo.ru/video_ext.php?oid=-157925508&amp;id=456239163&amp;hd=2&amp;autoplay=0"
+                  title="Джентельменский турнир для мотосообщества"
+                  loading="lazy"
+                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <h3 class="sb-title">Джентельменский турнир для мотосообщества</h3>
+            </div>
+            <a class="btn btn-gold sb-spot__cta" href="#videos" data-sb-open="videos">Все видео</a>
+          </article>
+
+          <article class="sb-spot">
+            <div class="sb-media">
+              <div class="sb-frame">
+                <a class="sb-cover" href="#photos" data-sb-open="photos" aria-label="Все фото клуба">
+                  <img
+                    src="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315448_x.jpg"
+                    alt="Игрок за столом русского бильярда в зале Sivakov Brothers"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              </div>
+              <p class="sb-title">Кадры клубных вечеров</p>
+            </div>
+            <a class="btn btn-gold sb-spot__cta" href="#photos" data-sb-open="photos">Все фото</a>
+          </article>
+        </div>
+
+        <div class="sb-panel" id="videos" aria-labelledby="videosTitle" hidden>
+          <div class="sb-panel__head">
+            <h3 id="videosTitle" tabindex="-1">Все видео клуба</h3>
+            <a class="sb-panel__back" href="#gallery" data-sb-shut="videos">К витрине</a>
+          </div>
+          <div class="sb-videos">
+            <article class="sb-linkcard">
+              <a class="sb-linkcard__hit" href="https://yandex.com/maps/-/CXTJQUNO" target="_blank" rel="noopener noreferrer">
+                <img src="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315447_x.jpg" alt="Вечерний фасад клуба Sivakov Brothers" />
+                <span class="sb-linkcard__play" aria-hidden="true">&#9654;</span>
+                <span class="sb-linkcard__note">Смотреть на Яндекс Картах</span>
+              </a>
+              <h3 class="sb-title">Открытие клуба</h3>
+            </article>
+            <article class="sb-video">
+              <div class="sb-frame">
+                <iframe
+                  data-src="https://vkvideo.ru/video_ext.php?oid=-157925508&amp;id=456239163&amp;hd=2&amp;autoplay=0"
+                  title="Джентельменский турнир для мотосообщества"
+                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <h3 class="sb-title">Джентельменский турнир для мотосообщества</h3>
+            </article>
+            <article class="sb-linkcard">
+              <a class="sb-linkcard__hit" href="https://vk.ru/wall-223347366_2" target="_blank" rel="noopener noreferrer">
+                <span class="sb-linkcard__play" aria-hidden="true">&#9654;</span>
+                <span class="sb-linkcard__note">Открыть запись во ВКонтакте</span>
+              </a>
+              <h3 class="sb-title">Разное</h3>
+            </article>
+          </div>
+        </div>
+
+        <div class="sb-panel" id="photos" aria-labelledby="photosTitle" hidden>
+          <div class="sb-panel__head">
+            <h3 id="photosTitle" tabindex="-1">Все фото клуба</h3>
+            <a class="sb-panel__back" href="#gallery" data-sb-shut="photos">К витрине</a>
+          </div>
+          <div class="sb-photos">
+            <a class="sb-photos__item" href="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315439_x.jpg" aria-label="Фото клуба Sivakov Brothers">
+              <img src="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315439_x.jpg" alt="Фото клуба Sivakov Brothers" loading="lazy" decoding="async" />
+            </a>
+            <a class="sb-photos__item" href="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315440_x.jpg" aria-label="Фасад клуба днём, вывеска «Бильярдный клуб»">
+              <img src="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315440_x.jpg" alt="Фасад клуба днём, вывеска «Бильярдный клуб»" loading="lazy" decoding="async" />
+            </a>
+            <a class="sb-photos__item" href="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315441_x.jpg" aria-label="Фото клуба Sivakov Brothers">
+              <img src="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315441_x.jpg" alt="Фото клуба Sivakov Brothers" loading="lazy" decoding="async" />
+            </a>
+            <a class="sb-photos__item" href="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315442_x.jpg" aria-label="Фото клуба Sivakov Brothers">
+              <img src="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315442_x.jpg" alt="Фото клуба Sivakov Brothers" loading="lazy" decoding="async" />
+            </a>
+            <a class="sb-photos__item" href="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315444_x.jpg" aria-label="Фото клуба Sivakov Brothers">
+              <img src="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315444_x.jpg" alt="Фото клуба Sivakov Brothers" loading="lazy" decoding="async" />
+            </a>
+            <a class="sb-photos__item" href="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315445_x.jpg" aria-label="Фото клуба Sivakov Brothers">
+              <img src="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315445_x.jpg" alt="Фото клуба Sivakov Brothers" loading="lazy" decoding="async" />
+            </a>
+            <a class="sb-photos__item" href="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315447_x.jpg" aria-label="Вечерний фасад с вывеской «Бильярдный клуб»">
+              <img src="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315447_x.jpg" alt="Вечерний фасад с вывеской «Бильярдный клуб»" loading="lazy" decoding="async" />
+            </a>
+            <a class="sb-photos__item" href="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315448_x.jpg" aria-label="Игрок за столом русского бильярда в зале клуба">
+              <img src="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315448_x.jpg" alt="Игрок за столом русского бильярда в зале клуба" loading="lazy" decoding="async" />
+            </a>
+            <a class="sb-photos__item" href="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315449_x.jpg" aria-label="Фото клуба Sivakov Brothers">
+              <img src="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315449_x.jpg" alt="Фото клуба Sivakov Brothers" loading="lazy" decoding="async" />
+            </a>
+            <a class="sb-photos__item" href="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315450_x.jpg" aria-label="Кубки и грамоты турнира Sivakov Brothers">
+              <img src="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315450_x.jpg" alt="Кубки и грамоты турнира Sivakov Brothers" loading="lazy" decoding="async" />
+            </a>
+            <a class="sb-photos__item" href="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315452_x.jpg" aria-label="Шары для пула и кии на зелёном сукне">
+              <img src="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315452_x.jpg" alt="Шары для пула и кии на зелёном сукне" loading="lazy" decoding="async" />
+            </a>
+            <a class="sb-photos__item" href="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315458_x.jpg" aria-label="Фото клуба Sivakov Brothers">
+              <img src="./assets/clubs/sivakov-brothers/galery/photo_5244587361629315458_x.jpg" alt="Фото клуба Sivakov Brothers" loading="lazy" decoding="async" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews" aria-labelledby="reviewsTitle">
+      <div class="container section-content review-block">
+        <div class="section-head reveal">
+          <div class="section-kicker">Яндекс</div>
+          <h2 id="reviewsTitle">Отзывы</h2>
+          <p>Короткие отзывы гостей с карточки клуба на Яндексе. Нажмите на карточку, чтобы прочитать текст целиком.</p>
+          <a class="btn btn-gold-outline btn-sm review-block__all" href="https://yandex.ru/maps/org/sivakov_brothers/180922862983/reviews/" target="_blank" rel="noopener noreferrer">Посмотреть другие отзывы на Яндексе</a>
+        </div>
+        <div class="review-grid">
+          <article class="review-card">
+            <button type="button" class="review-card__toggle" aria-expanded="false">
+              <span class="review-card__head">
+                <span class="review-avatar" role="img" aria-label="Белый гусь">
+                  <svg class="review-avatar__svg" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="32" fill="#FFFFFF"/>
+                    <ellipse cx="26" cy="40" rx="14" ry="9" fill="#FFFFFF" stroke="#20272A" stroke-width="2"/>
+                    <path d="M36 36c6-1 12-6 16-12" fill="none" stroke="#20272A" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="51" cy="22" r="4" fill="#FFFFFF" stroke="#20272A" stroke-width="2"/>
+                    <path d="M54 22h7l-3.2 3.2z" fill="#C6F000" stroke="#20272A" stroke-width="1"/>
+                  </svg>
+                </span>
+                <span class="review-card__who">
+                  <span class="review-card__name">Артём Кирин</span>
+                  <span class="review-stars" aria-label="5 звёзд">★★★★★</span>
+                  <span class="review-card__meta">8 февраля · 7 отзывов · Знаток города 5 уровня</span>
+                </span>
+              </span>
+              <span class="review-card__text">Пришли уже ночью, замечательно поиграли в пустом помещении. 800р час. Пиво, сухарики, снеки и заморозка в виде "горячей штучки" в наличии</span>
+              <span class="review-card__cue">Читать полностью</span>
+            </button>
+            <div class="review-card__extra" hidden>
+              <a class="btn btn-gold review-card__yandex" href="https://yandex.ru/maps/org/sivakov_brothers/180922862983/reviews/" target="_blank" rel="noopener noreferrer">Посмотреть другие отзывы на Яндексе</a>
+            </div>
+          </article>
+          <article class="review-card">
+            <button type="button" class="review-card__toggle" aria-expanded="false">
+              <span class="review-card__head">
+                <span class="review-avatar" role="img" aria-label="Зелёный инопланетянин">
+                  <svg class="review-avatar__svg" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="32" fill="#FFFFFF"/>
+                    <ellipse cx="32" cy="34" rx="14" ry="16" fill="#C6F000"/>
+                    <ellipse cx="26" cy="32" rx="4.2" ry="5.2" fill="#FFFFFF"/>
+                    <ellipse cx="38" cy="32" rx="4.2" ry="5.2" fill="#FFFFFF"/>
+                    <circle cx="26.4" cy="33" r="2" fill="#101114"/>
+                    <circle cx="38.4" cy="33" r="2" fill="#101114"/>
+                    <path d="M28 42c2.4 2 5.6 2 8 0" fill="none" stroke="#101114" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="review-card__who">
+                  <span class="review-card__name">Виталий Б.</span>
+                  <span class="review-stars" aria-label="5 звёзд">★★★★★</span>
+                  <span class="review-card__meta">10 мая · 4 отзыва · Знаток города 4 уровня</span>
+                </span>
+              </span>
+              <span class="review-card__text">Отличное место для игры! Отдельно хочу отметить прекрасную сотрудницу Дарью — это настоящая душа бильярдной. Она не просто приветливая, а с первого слова создаёт невероятно уютную и дружескую атмосферу. Всегда подойдёт с улыбкой, подскажет, если что-то нужно, но при этом совершенно ненавязчива. Сразу видно, что человек любит своё дело и заботится о гостях. Из-за такой атмосферы хочется задерживаться здесь дольше и возвращаться снова. Спасибо Дарье и всему коллективу!</span>
+              <span class="review-card__cue">Читать полностью</span>
+            </button>
+            <div class="review-card__extra" hidden>
+              <a class="btn btn-gold review-card__yandex" href="https://yandex.ru/maps/org/sivakov_brothers/180922862983/reviews/" target="_blank" rel="noopener noreferrer">Посмотреть другие отзывы на Яндексе</a>
+            </div>
+          </article>
+          <article class="review-card">
+            <button type="button" class="review-card__toggle" aria-expanded="false">
+              <span class="review-card__head">
+                <span class="review-avatar" role="img" aria-label="Золотые искры">
+                  <svg class="review-avatar__svg" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="32" fill="#FFFFFF"/>
+                    <path d="M32 14l2.2 8.2L42 24l-7.8 1.8L32 34l-2.2-8.2L22 24l7.8-1.8z" fill="#C6F000"/>
+                    <path d="M46 34l1.3 4.6L52 40l-4.7 1.1L46 46l-1.3-4.9L40 40l4.7-1.4z" fill="#C6F000"/>
+                    <path d="M18 36l1.1 3.8L23 41l-3.9.9L18 46l-1.1-4.1L13 41l3.9-1.2z" fill="#C6F000"/>
+                  </svg>
+                </span>
+                <span class="review-card__who">
+                  <span class="review-card__name">Татьяна Л</span>
+                  <span class="review-stars" aria-label="5 звёзд">★★★★★</span>
+                  <span class="review-card__meta">17 января · 4 отзыва · Знаток города 4 уровня</span>
+                </span>
+              </span>
+              <span class="review-card__text">17.01 были здесь. Очень классно поиграли ,выпили вкусного пива 👍 Отдельно хочу отметить милейшую девушку администратора ,которая была на баре . Вежливая ,милая и клиентоориентированная ,посоветовала вкусное пиво🔥 Для полной картины не хватает только кальяна ,рассмотрите вариант добавить его в меню)😂</span>
+              <span class="review-card__cue">Читать полностью</span>
+            </button>
+            <div class="review-card__extra" hidden>
+              <a class="btn btn-gold review-card__yandex" href="https://yandex.ru/maps/org/sivakov_brothers/180922862983/reviews/" target="_blank" rel="noopener noreferrer">Посмотреть другие отзывы на Яндексе</a>
+            </div>
+          </article>
+          <article class="review-card">
+            <button type="button" class="review-card__toggle" aria-expanded="false">
+              <span class="review-card__head">
+                <span class="review-avatar" role="img" aria-label="Академическая шапочка">
+                  <svg class="review-avatar__svg" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="32" fill="#FFFFFF"/>
+                    <path d="M32 16L12 26l20 10 20-10z" fill="#20272A"/>
+                    <path d="M20 30v8c4 6 20 6 24 0v-8" fill="none" stroke="#20272A" stroke-width="2.4"/>
+                    <path d="M48 26v12" stroke="#20272A" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="48" cy="40" r="2.4" fill="#C6F000"/>
+                  </svg>
+                </span>
+                <span class="review-card__who">
+                  <span class="review-card__name">Кирилл П.</span>
+                  <span class="review-stars" aria-label="5 звёзд">★★★★★</span>
+                  <span class="review-card__meta">11 декабря 2025 · 13 отзывов · Знаток города 6 уровня</span>
+                </span>
+              </span>
+              <span class="review-card__text">Были во многих бильярдных в районе, Жуковский, Раменское, Октябрьский. Здесь хорошие каменные столы, новое полотно и лузы, которые время от времени меняют. Дорогие качественные шары, что немаловажно. Купили свои кии и оставляем на хранении бесплатно. Так же есть чай, кофе, разливное пиво, горячие закуски, чтобы максимально комфортно можно было проводить время. Руководство следит, чтобы в заведение приходил адекватный контингент. Можно посещать с детьми и семьями. Так же администраторы на баре вежливые и приветливые, внимательные к посетителям. Регулярно проводятся турниры среди посетителей. Приходите, поиграем вместе 👍</span>
+              <span class="review-card__cue">Читать полностью</span>
+            </button>
+            <div class="review-card__extra" hidden>
+              <a class="btn btn-gold review-card__yandex" href="https://yandex.ru/maps/org/sivakov_brothers/180922862983/reviews/" target="_blank" rel="noopener noreferrer">Посмотреть другие отзывы на Яндексе</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="info" aria-labelledby="infoTitle">
       <div class="container section-content">
         <div class="section-head reveal">
@@ -300,16 +1051,37 @@
 
         <div class="way-block" id="way">
           <div class="section-head reveal">
-            <div class="section-kicker">Маршрут</div>
-            <h2>Как найти и как пройти в клуб</h2>
-            <p>Малаховка, Быковское шоссе: адрес, вывеска на фасаде, путь в зал и часы работы.</p>
+            <div class="section-kicker">Как добраться</div>
+            <h2>Как добраться до клуба</h2>
+            <p>Адрес, маршрут на Яндекс Картах, вывеска на фасаде и часы работы.</p>
+          </div>
+
+          <div class="way-map reveal">
+            <div class="way-map__meta">
+              <p class="way-map__address">Быковское ш., 48/4, п. г. т. Малаховка, этаж 2</p>
+              <a class="btn btn-gold mist-glow" id="wayMapOpen" href="https://yandex.ru/maps/org/sivakov_brothers/180922862983/?ll=38.010630%2C55.625704&amp;z=17" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a>
+              <div class="way-routes" role="group" aria-label="Способ пути">
+                <button type="button" class="way-routes__btn is-active" data-rtt="auto" aria-pressed="true">На машине</button>
+                <button type="button" class="way-routes__btn" data-rtt="pd" aria-pressed="false">Пешком</button>
+                <button type="button" class="way-routes__btn" data-rtt="mt" aria-pressed="false">На общественном транспорте</button>
+              </div>
+            </div>
+            <div class="way-map__frame">
+              <iframe
+                id="wayMapFrame"
+                title="Маршрут до бильярдного клуба Sivakov Brothers на Яндекс Картах"
+                src="https://yandex.ru/map-widget/v1/?ll=38.010630%2C55.625704&amp;z=16&amp;mode=routes&amp;rtext=~55.625704%2C38.010630&amp;rtt=auto"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
           </div>
 
           <div class="way-grid">
             <article class="glass-card reveal">
               <div class="org-role">Адрес</div>
               <h3>Где находится зал</h3>
-              <p>Быковское шоссе, д. 48/4, 2 этаж. р.п. Малаховка, городской округ Люберцы, Московская область.</p>
+              <p>Быковское ш., 48/4, п. г. т. Малаховка, этаж 2. Городской округ Люберцы, Московская область.</p>
             </article>
             <article class="glass-card reveal">
               <div class="org-role">Ориентиры</div>
@@ -454,6 +1226,219 @@
     </div>
   </nav>
 
-  <script src="main.js?v=20261212e" defer></script>
+  <div class="sb-lightbox" id="sbLightbox" role="dialog" aria-modal="true" aria-labelledby="sbLightboxCaption" hidden>
+    <button type="button" class="sb-lightbox__close" data-sb-close aria-label="Закрыть">&times;</button>
+    <button type="button" class="sb-lightbox__nav sb-lightbox__nav--prev" data-sb-prev aria-label="Предыдущее фото"><span aria-hidden="true">&#8249;</span></button>
+    <figure class="sb-lightbox__figure">
+      <img class="sb-lightbox__img" alt="" />
+      <figcaption id="sbLightboxCaption" class="sb-lightbox__caption"></figcaption>
+      <p class="sb-lightbox__count" id="sbLightboxCount"></p>
+    </figure>
+    <button type="button" class="sb-lightbox__nav sb-lightbox__nav--next" data-sb-next aria-label="Следующее фото"><span aria-hidden="true">&#8250;</span></button>
+  </div>
+
+  <script src="main.js?v=20261212g" defer></script>
+  <script>
+    (function () {
+      var frame = document.getElementById("wayMapFrame");
+      var openLink = document.getElementById("wayMapOpen");
+      var buttons = document.querySelectorAll(".way-routes__btn");
+      if (!frame || !buttons.length) return;
+      var lat = "55.625704";
+      var lon = "38.010630";
+      var place = "https://yandex.ru/maps/org/sivakov_brothers/180922862983/";
+
+      function widgetSrc(rtt) {
+        return "https://yandex.ru/map-widget/v1/?ll=" + lon + "%2C" + lat + "&z=16&mode=routes&rtext=~" + lat + "%2C" + lon + "&rtt=" + rtt;
+      }
+
+      Array.prototype.forEach.call(buttons, function (btn) {
+        btn.addEventListener("click", function () {
+          var rtt = btn.getAttribute("data-rtt");
+          frame.src = widgetSrc(rtt);
+          Array.prototype.forEach.call(buttons, function (item) {
+            var on = item === btn;
+            item.classList.toggle("is-active", on);
+            item.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          if (openLink) {
+            openLink.href = place + "?ll=" + lon + "%2C" + lat + "&z=17&mode=routes&rtext=~" + lat + "%2C" + lon + "&rtt=" + rtt;
+          }
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var showcase = document.getElementById("galleryShowcase");
+      var openers = document.querySelectorAll("[data-sb-open]");
+      var closers = document.querySelectorAll("[data-sb-shut]");
+      if (!showcase || !openers.length) return;
+
+      var motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function panelById(id) {
+        return document.getElementById(id);
+      }
+
+      function mountFrames(panel) {
+        var frames = panel.querySelectorAll("iframe[data-src]");
+        Array.prototype.forEach.call(frames, function (node) {
+          if (!node.getAttribute("src")) node.setAttribute("src", node.getAttribute("data-src"));
+        });
+      }
+
+      function unmountFrames(panel) {
+        var frames = panel.querySelectorAll("iframe[data-src]");
+        Array.prototype.forEach.call(frames, function (node) {
+          node.removeAttribute("src");
+        });
+      }
+
+      function closePanel(id) {
+        var panel = panelById(id);
+        if (!panel || panel.hidden) return;
+        unmountFrames(panel);
+        panel.classList.remove("is-open");
+        panel.hidden = true;
+      }
+
+      function openPanel(id, updateHash) {
+        var panel = panelById(id);
+        if (!panel) return;
+        ["videos", "photos"].forEach(function (other) {
+          if (other !== id) closePanel(other);
+        });
+        panel.hidden = false;
+        panel.classList.add("is-open");
+        mountFrames(panel);
+        if (updateHash && window.history && history.replaceState) {
+          history.replaceState(null, "", "#" + id);
+        }
+        var heading = panel.querySelector("h3");
+        if (heading && heading.focus) heading.focus({ preventScroll: true });
+        window.requestAnimationFrame(function () {
+          panel.scrollIntoView({ behavior: motionOk ? "smooth" : "auto", block: "start" });
+        });
+      }
+
+      function shutToShowcase(event) {
+        if (event) event.preventDefault();
+        closePanel("videos");
+        closePanel("photos");
+        if (window.history && history.replaceState) {
+          history.replaceState(null, "", "#gallery");
+        }
+        showcase.scrollIntoView({ behavior: motionOk ? "smooth" : "auto", block: "start" });
+      }
+
+      Array.prototype.forEach.call(openers, function (link) {
+        link.addEventListener("click", function (event) {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          openPanel(link.getAttribute("data-sb-open"), true);
+        });
+      });
+
+      Array.prototype.forEach.call(closers, function (link) {
+        link.addEventListener("click", shutToShowcase);
+      });
+
+      window.addEventListener("hashchange", function () {
+        var hash = (location.hash || "").replace("#", "");
+        if (hash === "videos" || hash === "photos") openPanel(hash, false);
+      });
+
+      var initial = (location.hash || "").replace("#", "");
+      if (initial === "videos" || initial === "photos") openPanel(initial, false);
+    })();
+  </script>
+  <script>
+    (function () {
+      var lightbox = document.getElementById("sbLightbox");
+      if (!lightbox) return;
+
+      var links = Array.prototype.slice.call(document.querySelectorAll(".sb-photos__item"));
+      var imgEl = lightbox.querySelector(".sb-lightbox__img");
+      var caption = document.getElementById("sbLightboxCaption");
+      var count = document.getElementById("sbLightboxCount");
+      var closeBtn = lightbox.querySelector("[data-sb-close]");
+      var index = 0;
+      var lastFocus = null;
+      var touchX = null;
+
+      function show(next) {
+        if (!links.length) return;
+        index = (next + links.length) % links.length;
+        var link = links[index];
+        var alt = link.getAttribute("aria-label") || "Фото клуба Sivakov Brothers";
+        imgEl.src = link.getAttribute("href");
+        imgEl.alt = alt;
+        caption.textContent = alt;
+        count.textContent = (index + 1) + " / " + links.length;
+      }
+
+      function open(next) {
+        lastFocus = document.activeElement;
+        show(next);
+        lightbox.hidden = false;
+        document.body.classList.add("sb-lightbox-open");
+        closeBtn.focus();
+      }
+
+      function close() {
+        lightbox.hidden = true;
+        imgEl.removeAttribute("src");
+        document.body.classList.remove("sb-lightbox-open");
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+
+      links.forEach(function (link, itemIndex) {
+        link.addEventListener("click", function (event) {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          open(itemIndex);
+        });
+      });
+
+      lightbox.addEventListener("click", function (event) {
+        if (event.target.closest("button") || event.target.closest("img")) return;
+        close();
+      });
+      closeBtn.addEventListener("click", close);
+      lightbox.querySelector("[data-sb-prev]").addEventListener("click", function () { show(index - 1); });
+      lightbox.querySelector("[data-sb-next]").addEventListener("click", function () { show(index + 1); });
+
+      document.addEventListener("keydown", function (event) {
+        if (lightbox.hidden) return;
+        if (event.key === "Escape") {
+          event.preventDefault();
+          close();
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          show(index - 1);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          show(index + 1);
+        }
+      });
+
+      lightbox.addEventListener("touchstart", function (event) {
+        if (event.target.closest("button")) {
+          touchX = null;
+          return;
+        }
+        touchX = event.changedTouches[0].clientX;
+      }, { passive: true });
+
+      lightbox.addEventListener("touchend", function (event) {
+        if (touchX == null || lightbox.hidden) return;
+        var dx = event.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) < 48) return;
+        show(index + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    })();
+  </script>
 </body>
 </html>
