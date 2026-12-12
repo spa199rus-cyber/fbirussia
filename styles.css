@@ -3566,10 +3566,6 @@ body:has(#mobileNav:not([hidden])) .thumb-bar {
   object-position: center top;
 }
 
-.page-sivakov .club-shot__frame img.club-shot__photo--players {
-  object-position: 30% 36%;
-}
-
 .club-shot__frame img.club-shot__photo--awards {
   object-position: center 58%;
 }
