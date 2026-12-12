@@ -29,7 +29,7 @@
   --surface: rgba(16, 17, 20, 0.82);
   --surface-strong: rgba(16, 17, 20, 0.94);
   --font: "Montserrat", "Segoe UI", sans-serif;
-  --header-offset: 82px;
+  --header-offset: 112px;
   --brand-mark: 58px;
   --container: 1280px;
   --radius: 22px;
@@ -565,6 +565,7 @@ main,
   z-index: 100;
   padding: 0;
   pointer-events: none;
+  background: transparent;
 }
 
 .header-bar {
@@ -572,31 +573,62 @@ main,
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "brand actions"
+    "nav nav";
   align-items: center;
-  justify-content: flex-start;
-  gap: 18px;
-  min-height: 64px;
-  padding: 8px 24px;
+  column-gap: 16px;
+  row-gap: 2px;
+  min-height: 0;
+  padding: 10px 24px 6px;
   border-radius: 0;
-  background: rgba(16, 17, 20, 0.94);
+  background: transparent;
   border: 0;
   box-shadow: none;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   overflow: visible;
-  transition: background 0.3s var(--ease);
 }
 
 .site-header.is-scrolled .header-bar {
-  background: #101114;
+  min-height: 0;
+  padding: 8px 24px;
+  row-gap: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  pointer-events: none;
+}
+
+.site-header.is-scrolled .nav-desktop,
+.site-header.is-scrolled .brand-text {
+  display: none;
+}
+
+.site-header.is-scrolled .brand,
+.site-header.is-scrolled .header-actions .btn,
+.site-header.is-scrolled .burger {
+  pointer-events: auto;
+}
+
+.site-header.is-scrolled .brand picture,
+.site-header.is-scrolled .brand-logo {
+  width: 44px;
+  height: 44px;
+  padding: 7px;
 }
 
 .brand {
+  grid-area: brand;
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 8px;
+  justify-self: start;
+  gap: 10px;
   flex-shrink: 0;
   min-width: 0;
   text-align: left;
@@ -652,15 +684,25 @@ main,
 }
 
 .brand-text__full {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
   color: var(--color-white);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   text-transform: none;
-  line-height: 1.25;
+  line-height: 1.08;
   max-width: none;
-  white-space: nowrap;
+  white-space: normal;
   opacity: 1;
+  text-shadow: 0 1px 10px rgba(1, 2, 3, 0.9);
+}
+
+.brand-text__line {
+  display: block;
+  white-space: nowrap;
 }
 
 .brand-text__note {
@@ -674,11 +716,13 @@ main,
 }
 
 .nav-desktop {
+  grid-area: nav;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 4px 22px;
-  flex: 1;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  flex: none;
   flex-wrap: nowrap;
   min-width: 0;
 }
@@ -701,6 +745,7 @@ main,
   transition: color 0.2s, opacity 0.2s;
   white-space: nowrap;
   opacity: 0.92;
+  text-shadow: 0 1px 8px rgba(1, 2, 3, 0.9);
 }
 
 .nav-desktop > a:hover,
@@ -772,11 +817,13 @@ main,
 }
 
 .header-actions {
+  grid-area: actions;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 10px;
   flex-shrink: 0;
-  margin-left: auto;
+  margin-left: 0;
 }
 
 .burger {
@@ -1075,9 +1122,10 @@ main,
   text-decoration: none;
   cursor: pointer;
   background: #101114;
+  border: 1px solid transparent;
   transition: background 0.2s var(--ease), opacity 0.35s var(--ease),
     max-height 0.45s var(--ease), padding 0.35s var(--ease), margin 0.35s var(--ease),
-    flex-basis 0.35s var(--ease);
+    flex-basis 0.35s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
   max-height: 120px;
   opacity: 1;
 }
@@ -1100,14 +1148,15 @@ a.rank-row:focus-visible {
 
 .rank-row.is-champion {
   background: #101114;
-  border: 1px solid transparent;
+  border-color: transparent;
   box-shadow: none;
 }
 
 .rank-row.is-champion:hover,
-.rank-row.is-champion:active {
+.rank-row.is-champion:focus-visible {
   background: #20272A;
-  border-color: var(--color-gold);
+  border-color: var(--color-lime);
+  box-shadow: 0 0 0 1px rgba(198, 240, 0, 0.28);
 }
 
 .rank-row.is-collapsed {
@@ -1164,6 +1213,7 @@ a.rank-row:focus-visible {
 }
 
 .rank-row__avatar-frame {
+  position: relative;
   display: block;
   width: 80px;
   height: 80px;
@@ -1171,31 +1221,28 @@ a.rank-row:focus-visible {
   max-width: 80px;
   min-height: 80px;
   max-height: 80px;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   overflow: hidden;
   flex-shrink: 0;
   border: 2px solid var(--border-gold);
   background: var(--color-graphite);
+  box-sizing: border-box;
 }
 
-.rank-row__avatar {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center 18%;
-  border: 2px solid var(--border-gold);
-  background: var(--color-graphite);
-  flex-shrink: 0;
-}
-
-.rank-row__avatar-frame > .rank-row__avatar {
+.rank-row__avatar-frame > .rank-row__avatar,
+.rank-row__avatar-frame > img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   max-width: none;
+  max-height: none;
   min-width: 0;
   min-height: 0;
+  margin: 0;
+  padding: 0;
   border: 0;
   border-radius: 0;
   object-fit: cover;
@@ -1209,6 +1256,16 @@ a.rank-row:focus-visible {
   font-size: 1rem;
   font-weight: 800;
   letter-spacing: 0.02em;
+  background: var(--color-graphite);
+}
+
+.rank-row__avatar-frame > .rank-row__avatar--placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
 }
 
 .rank-row__info {
@@ -2012,6 +2069,17 @@ a.rank-row:focus-visible {
 }
 
 @media (max-width: 960px) {
+  :root {
+    --header-offset: 78px;
+  }
+
+  .header-bar {
+    grid-template-areas: "brand actions";
+    grid-template-rows: auto;
+    row-gap: 0;
+    padding: 10px 24px;
+  }
+
   .nav-desktop {
     display: none;
   }
@@ -2176,12 +2244,13 @@ a.rank-row:focus-visible {
   }
 
   .brand-text__full {
-    display: block;
+    display: flex;
+    flex-direction: column;
     max-width: 100%;
-    font-size: clamp(0.62rem, 2.85vw, 0.78rem);
+    font-size: clamp(0.64rem, 2.7vw, 0.74rem);
     letter-spacing: 0;
-    line-height: 1.15;
-    white-space: nowrap;
+    line-height: 1.08;
+    white-space: normal;
   }
 
   .brand-text__note {
@@ -2432,6 +2501,33 @@ picture.brand-block .brand-block-logo {
   height: 100%;
   margin: 0;
   object-fit: contain;
+}
+
+picture.brand-block .brand-block-logo.fbi-mark,
+.fbi-plaque__logo.fbi-mark,
+.footer-brand img.fbi-mark {
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+picture.brand-block .brand-block-logo.fbi-mark {
+  padding: 11%;
+}
+
+.fbi-plaque__logo.fbi-mark {
+  display: block;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  padding: 8px;
+}
+
+.footer-brand img.fbi-mark {
+  width: 48px;
+  height: 48px;
+  padding: 5px;
 }
 
 .club-gallery {
