@@ -23,7 +23,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/clubs/vada/hero-hall.webp" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css?v=20261212m" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
@@ -31,7 +31,8 @@
     .page-vada #gallery,
     .page-vada #videos,
     .page-vada #photos,
-    .page-vada #reviews {
+    .page-vada #reviews,
+    .page-vada #merch {
       scroll-margin-top: calc(var(--header-offset) + 16px);
     }
 
@@ -441,6 +442,435 @@
         transform: none;
       }
     }
+
+    .page-vada #merch {
+      --vm-ink: #101114;
+      --vm-graphite: #181A1F;
+      --vm-line: #22242B;
+      --vm-gold: #D4AF37;
+      --vm-brass: #C5A059;
+      --vm-green: rgba(14, 78, 54, 0.42);
+      position: relative;
+      border-top-color: rgba(212, 175, 55, 0.2);
+      background:
+        radial-gradient(ellipse 70% 46% at 50% 38%, var(--vm-green), transparent 70%),
+        linear-gradient(180deg, rgba(16, 17, 20, 0.2), rgba(24, 26, 31, 0.55) 40%, rgba(16, 17, 20, 0.15));
+    }
+
+    .page-vada .vm-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "badge badge"
+        "title link"
+        "lead tabs";
+      column-gap: 28px;
+      row-gap: 14px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .page-vada .vm-badge {
+      grid-area: badge;
+      color: var(--vm-gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .page-vada .vm-title {
+      grid-area: title;
+      margin: 0;
+      max-width: 16ch;
+      color: var(--color-white);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.15rem, 4vw, 3.35rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 0.96;
+    }
+
+    .page-vada .vm-lead {
+      grid-area: lead;
+      max-width: 46ch;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .page-vada .vm-all {
+      grid-area: link;
+      justify-self: end;
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--vm-gold);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .page-vada .vm-all svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .page-vada .vm-all:hover svg,
+    .page-vada .vm-all:focus-visible svg {
+      transform: translateX(4px);
+    }
+
+    .page-vada .vm-all:focus-visible {
+      outline: 2px solid var(--vm-gold);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .page-vada .vm-tabs {
+      grid-area: tabs;
+      justify-self: end;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .page-vada .vm-tab {
+      padding: 8px 14px;
+      border: 1px solid var(--vm-line);
+      border-radius: 999px;
+      background: rgba(16, 17, 20, 0.55);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .page-vada .vm-tab:hover,
+    .page-vada .vm-tab:focus-visible {
+      border-color: var(--vm-gold);
+      color: var(--vm-gold);
+      outline: none;
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.28);
+    }
+
+    .page-vada .vm-tab.is-active {
+      border-color: var(--vm-gold);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--vm-gold);
+    }
+
+    .page-vada .vm-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .page-vada .vm-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--vm-line);
+      border-radius: 18px;
+      background: rgba(24, 26, 31, 0.82);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 18px 40px rgba(0, 0, 0, 0.32);
+      transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .page-vada .vm-card[hidden],
+    .page-vada .vm-empty[hidden] {
+      display: none !important;
+    }
+
+    .page-vada .vm-card:hover {
+      border-color: rgba(212, 175, 55, 0.72);
+      transform: translateY(-3px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 0 0 1px rgba(212, 175, 55, 0.18),
+        0 22px 48px rgba(0, 0, 0, 0.4),
+        0 0 36px rgba(14, 78, 54, 0.28);
+    }
+
+    .page-vada .vm-card__frame {
+      position: relative;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background: var(--vm-ink);
+    }
+
+    .page-vada .vm-card__frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      object-position: center center;
+      --vm-zoom: 1;
+      transform: scale(var(--vm-zoom));
+      transform-origin: center center;
+      transition: transform 0.45s var(--ease);
+    }
+
+    .page-vada .vm-card--polo .vm-card__frame img {
+      --vm-zoom: 1.78;
+      object-position: left center;
+      transform-origin: 6% 44%;
+    }
+
+    .page-vada .vm-card:hover .vm-card__frame img {
+      transform: scale(calc(var(--vm-zoom) * 1.04));
+    }
+
+    .page-vada .vm-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 1;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--vm-brass);
+      color: var(--vm-ink);
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .page-vada .vm-tag--new {
+      background: var(--vm-gold);
+    }
+
+    .page-vada .vm-card__body {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 16px 18px;
+    }
+
+    .page-vada .vm-card__title {
+      margin: 0;
+      color: var(--color-white);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1.3;
+    }
+
+    .page-vada .vm-card__text {
+      margin: 0;
+      min-height: 2.8em;
+      color: rgba(255, 255, 255, 0.62);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .page-vada .vm-sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 28px;
+    }
+
+    .page-vada .vm-size {
+      min-width: 32px;
+      height: 28px;
+      padding: 0 7px;
+      border: 1px solid var(--vm-line);
+      border-radius: 7px;
+      background: rgba(16, 17, 20, 0.45);
+      color: rgba(255, 255, 255, 0.62);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .page-vada .vm-size:hover,
+    .page-vada .vm-size:focus-visible {
+      border-color: var(--vm-gold);
+      color: var(--vm-gold);
+      outline: none;
+    }
+
+    .page-vada .vm-size.is-active {
+      border-color: var(--vm-gold);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--vm-gold);
+    }
+
+    .page-vada .vm-card__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .page-vada .vm-price {
+      color: var(--vm-gold);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .page-vada .vm-buy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border: 1px solid rgba(212, 175, 55, 0.85);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--vm-gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .page-vada .vm-buy svg {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+    }
+
+    .page-vada .vm-buy:hover,
+    .page-vada .vm-buy:focus-visible {
+      background: rgba(212, 175, 55, 0.1);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+      outline: none;
+    }
+
+    .page-vada .vm-buy--solid {
+      border-color: var(--vm-brass);
+      background: linear-gradient(180deg, var(--vm-gold), var(--vm-brass));
+      color: var(--vm-ink);
+    }
+
+    .page-vada .vm-buy--solid:hover,
+    .page-vada .vm-buy--solid:focus-visible {
+      color: var(--vm-ink);
+      background: var(--vm-gold);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.48);
+    }
+
+    .page-vada .vm-empty {
+      margin: 0;
+      padding: 28px 22px;
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      border-radius: 16px;
+      background: rgba(16, 17, 20, 0.45);
+      color: rgba(255, 255, 255, 0.78);
+      text-align: center;
+    }
+
+    .page-vada .vm-perks {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px 22px;
+      margin-top: 18px;
+      padding: 16px 18px;
+      border: 1px solid var(--vm-line);
+      border-radius: 14px;
+      background: rgba(16, 17, 20, 0.62);
+    }
+
+    .page-vada .vm-perks li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .page-vada .vm-perks svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      margin-top: 1px;
+      color: var(--vm-gold);
+    }
+
+    @media (max-width: 980px) {
+      .page-vada .vm-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .page-vada .vm-grid .vm-card:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .page-vada .vm-top {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "badge"
+          "title"
+          "link"
+          "lead"
+          "tabs";
+      }
+
+      .page-vada .vm-title {
+        max-width: none;
+      }
+
+      .page-vada .vm-all,
+      .page-vada .vm-tabs {
+        justify-self: start;
+      }
+
+      .page-vada .vm-tabs {
+        justify-content: flex-start;
+      }
+
+      .page-vada .vm-perks {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .page-vada .vm-grid,
+      .page-vada .vm-grid .vm-card:last-child {
+        grid-template-columns: 1fr;
+        grid-column: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-vada .vm-card,
+      .page-vada .vm-card__frame img,
+      .page-vada .vm-all svg,
+      .page-vada .vm-tab,
+      .page-vada .vm-buy {
+        transition: none;
+      }
+
+      .page-vada .vm-card:hover,
+      .page-vada .vm-all:hover svg,
+      .page-vada .vm-all:focus-visible svg {
+        transform: none;
+      }
+
+      .page-vada .vm-card:hover .vm-card__frame img {
+        transform: scale(var(--vm-zoom));
+      }
+    }
   </style>
   <script src="https://unpkg.com/lucide@0.469.0" defer></script>
 </head>
@@ -501,6 +931,7 @@
       <span class="nav-mobile__sub nav-mobile__pending">Вавилон</span>
       <a href="index.html#reglament">Правила</a>
       <a href="index.html#reglament">Обучение</a>
+      <a href="#merch">Мерч клуба</a>
       <a href="#way">Как пройти</a>
       <a href="#contacts">Контакты клуба</a>
       <a href="tel:+79169977273" class="btn btn-gold">Забронировать стол</a>
@@ -627,6 +1058,160 @@
             </figcaption>
           </figure>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="merch" aria-labelledby="merchTitle">
+      <div class="container section-content">
+        <div class="vm-top reveal">
+          <p class="vm-badge">Клубная коллекция · VADA Merch 2026</p>
+          <h2 class="vm-title" id="merchTitle">Фирменный мерч клуба VADA</h2>
+          <p class="vm-lead">Ограниченная серия премиальной экипировки с клубной символикой и вышивкой. Точность в каждой детали.</p>
+          <a class="vm-all" href="#merch" data-vm-all>
+            Смотреть всё
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <div class="vm-tabs" role="tablist" aria-label="Категории мерча">
+            <button type="button" class="vm-tab is-active" role="tab" id="vmTabAll" aria-selected="true" aria-controls="merchGrid" data-vm-filter="all">Все товары</button>
+            <button type="button" class="vm-tab" role="tab" id="vmTabApparel" aria-selected="false" aria-controls="merchGrid" data-vm-filter="apparel">Одежда</button>
+            <button type="button" class="vm-tab" role="tab" id="vmTabHead" aria-selected="false" aria-controls="merchGrid" data-vm-filter="headwear">Головные уборы</button>
+            <button type="button" class="vm-tab" role="tab" id="vmTabAcc" aria-selected="false" aria-controls="merchGrid" data-vm-filter="accessories">Аксессуары</button>
+          </div>
+        </div>
+
+        <div class="vm-grid reveal" id="merchGrid">
+          <article class="vm-card vm-card--bomber" data-vm-cat="apparel" data-vm-name="Бейсбольный бомбер VADA">
+            <div class="vm-card__frame">
+              <img
+                src="./assets/clubs/vada/bomber.jpeg"
+                alt="Чёрный бейсбольный бомбер VADA Varsity: кожаные рукава, полоски на манжетах и золотая вышивка крылатых львов"
+                width="1248"
+                height="832"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="vm-tag">Bestseller</span>
+            </div>
+            <div class="vm-card__body">
+              <h3 class="vm-card__title">Бейсбольный бомбер VADA</h3>
+              <p class="vm-card__text">Материал: шерсть &amp; кожа, премиальная золотая вышивка, фурнитура в тон</p>
+              <div class="vm-sizes" role="group" aria-label="Размер бомбера">
+                <button type="button" class="vm-size" data-vm-size="S" aria-pressed="false">S</button>
+                <button type="button" class="vm-size is-active" data-vm-size="M" aria-pressed="true">M</button>
+                <button type="button" class="vm-size" data-vm-size="L" aria-pressed="false">L</button>
+                <button type="button" class="vm-size" data-vm-size="XL" aria-pressed="false">XL</button>
+                <button type="button" class="vm-size" data-vm-size="XXL" aria-pressed="false">XXL</button>
+              </div>
+              <div class="vm-card__foot">
+                <p class="vm-price">12&nbsp;500&nbsp;₽</p>
+                <a class="vm-buy" href="tel:+79169977273" aria-label="Купить бейсбольный бомбер VADA, размер M">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="8" cy="20" r="1" />
+                    <circle cx="17" cy="20" r="1" />
+                    <path d="M3 4h2l2.2 11h11.2l1.8-7H7" />
+                  </svg>
+                  Купить
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="vm-card vm-card--cap" data-vm-cat="headwear" data-vm-name="Бейсболка VADA Gold Edition">
+            <div class="vm-card__frame">
+              <img
+                src="./assets/clubs/vada/kepka.jpeg"
+                alt="Чёрная бейсболка VADA Gold Edition с золотым гербом крылатых львов и кантом козырька"
+                width="1248"
+                height="832"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="vm-tag vm-tag--new">New</span>
+            </div>
+            <div class="vm-card__body">
+              <h3 class="vm-card__title">Бейсболка VADA Gold Edition</h3>
+              <p class="vm-card__text">100% хлопок твил, объёмная вышивка, регулируемый ремешок</p>
+              <div class="vm-sizes" role="group" aria-label="Размер бейсболки">
+                <span class="vm-size is-active">Регулируемый</span>
+              </div>
+              <div class="vm-card__foot">
+                <p class="vm-price">3&nbsp;200&nbsp;₽</p>
+                <a class="vm-buy vm-buy--solid" href="tel:+79169977273" aria-label="Купить бейсболку VADA Gold Edition">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="8" cy="20" r="1" />
+                    <circle cx="17" cy="20" r="1" />
+                    <path d="M3 4h2l2.2 11h11.2l1.8-7H7" />
+                  </svg>
+                  Купить
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="vm-card vm-card--polo" data-vm-cat="apparel" data-vm-name="Поло VADA Club Black">
+            <div class="vm-card__frame">
+              <img
+                src="./assets/clubs/vada/polo.jpeg"
+                alt="Чёрное поло VADA Club Black с золотой отделкой воротника и вышитым гербом на груди"
+                width="1248"
+                height="832"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="vm-card__body">
+              <h3 class="vm-card__title">Поло VADA Club Black</h3>
+              <p class="vm-card__text">Премиальный пике-хлопок, золотая отделка воротника, вышивка VB на рукаве</p>
+              <div class="vm-sizes" role="group" aria-label="Размер поло">
+                <button type="button" class="vm-size" data-vm-size="S" aria-pressed="false">S</button>
+                <button type="button" class="vm-size is-active" data-vm-size="M" aria-pressed="true">M</button>
+                <button type="button" class="vm-size" data-vm-size="L" aria-pressed="false">L</button>
+                <button type="button" class="vm-size" data-vm-size="XL" aria-pressed="false">XL</button>
+                <button type="button" class="vm-size" data-vm-size="XXL" aria-pressed="false">XXL</button>
+              </div>
+              <div class="vm-card__foot">
+                <p class="vm-price">4&nbsp;800&nbsp;₽</p>
+                <a class="vm-buy" href="tel:+79169977273" aria-label="Купить поло VADA Club Black, размер M">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="8" cy="20" r="1" />
+                    <circle cx="17" cy="20" r="1" />
+                    <path d="M3 4h2l2.2 11h11.2l1.8-7H7" />
+                  </svg>
+                  Купить
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="vm-empty" data-vm-empty hidden>В категории «Аксессуары» коллекция 2026 пока не представлена. Смотрите одежду и головные уборы.</p>
+
+        <ul class="vm-perks reveal">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3.2l2.15 4.55 5 .7-3.65 3.45.9 5.05L12 14.6 7.6 16.95l.9-5.05L4.85 8.45l5-.7z" />
+            </svg>
+            <span>Премиальные материалы: 100% хлопок, шерсть и итальянская фурнитура</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 15c1.8-4.2 3.2-4.2 5 0s3.2 4.2 5 0 3.2-4.2 5 0" />
+              <path d="M14 5l5 5" />
+              <circle cx="8.5" cy="8.5" r="1.3" />
+            </svg>
+            <span>Объёмная машинная вышивка золотой нитью</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z" />
+              <circle cx="12" cy="10" r="2.1" />
+            </svg>
+            <span>Примерка и покупка на ресепшене клуба или заказ онлайн</span>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -1298,6 +1883,63 @@
         if (Math.abs(dx) < 48) return;
         show(index + (dx < 0 ? 1 : -1));
       }, { passive: true });
+    })();
+  </script>
+  <script>
+    (function () {
+      var root = document.getElementById("merch");
+      if (!root) return;
+
+      var tabs = root.querySelectorAll("[data-vm-filter]");
+      var cards = root.querySelectorAll("[data-vm-cat]");
+      var empty = root.querySelector("[data-vm-empty]");
+      var seeAll = root.querySelector("[data-vm-all]");
+
+      function apply(filter) {
+        var shown = 0;
+        Array.prototype.forEach.call(cards, function (card) {
+          var visible = filter === "all" || card.getAttribute("data-vm-cat") === filter;
+          card.hidden = !visible;
+          if (visible) shown += 1;
+        });
+        if (empty) empty.hidden = shown !== 0;
+        Array.prototype.forEach.call(tabs, function (tab) {
+          var on = tab.getAttribute("data-vm-filter") === filter;
+          tab.classList.toggle("is-active", on);
+          tab.setAttribute("aria-selected", on ? "true" : "false");
+        });
+      }
+
+      Array.prototype.forEach.call(tabs, function (tab) {
+        tab.addEventListener("click", function () {
+          apply(tab.getAttribute("data-vm-filter"));
+        });
+      });
+
+      if (seeAll) {
+        seeAll.addEventListener("click", function (event) {
+          event.preventDefault();
+          apply("all");
+        });
+      }
+
+      root.addEventListener("click", function (event) {
+        var size = event.target.closest("[data-vm-size]");
+        if (!size || !root.contains(size)) return;
+        var group = size.parentElement;
+        if (!group) return;
+        Array.prototype.forEach.call(group.querySelectorAll("[data-vm-size]"), function (button) {
+          var on = button === size;
+          button.classList.toggle("is-active", on);
+          button.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        var card = size.closest(".vm-card");
+        var buy = card && card.querySelector(".vm-buy");
+        var name = card && card.getAttribute("data-vm-name");
+        if (buy && name) {
+          buy.setAttribute("aria-label", "Купить " + name + ", размер " + size.getAttribute("data-vm-size"));
+        }
+      });
     })();
   </script>
 </body>
