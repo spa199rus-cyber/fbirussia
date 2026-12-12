@@ -3929,8 +3929,8 @@ body:has(#mobileNav:not([hidden])) .thumb-bar {
   letter-spacing: 0.01em;
 }
 
-.site-header.is-scrolled .page-vada .brand picture,
-.site-header.is-scrolled .page-vada .brand-logo--club,
+.page-vada .site-header.is-scrolled .brand picture,
+.page-vada .site-header.is-scrolled .brand-logo--club,
 .site-header.is-scrolled .page-sivakov .brand picture,
 .site-header.is-scrolled .page-sivakov .brand-logo--club {
   padding: 0;
@@ -3939,10 +3939,11 @@ body:has(#mobileNav:not([hidden])) .thumb-bar {
   box-shadow: none;
 }
 
-.site-header.is-scrolled .page-vada .brand picture,
-.site-header.is-scrolled .page-vada .brand-logo--club {
-  width: 56px;
-  height: 36px;
+.page-vada .site-header.is-scrolled .brand picture,
+.page-vada .site-header.is-scrolled .brand-logo--club {
+  width: 72px;
+  height: 46px;
+  padding: 0;
 }
 
 .site-header.is-scrolled .page-sivakov .brand picture,
@@ -3953,7 +3954,9 @@ body:has(#mobileNav:not([hidden])) .thumb-bar {
 
 @media (max-width: 640px) {
   .page-vada .brand picture,
-  .page-vada .brand-logo--club {
+  .page-vada .brand-logo--club,
+  .page-vada .site-header.is-scrolled .brand picture,
+  .page-vada .site-header.is-scrolled .brand-logo--club {
     width: 60px;
     height: 38px;
     padding: 0;
@@ -3978,6 +3981,8 @@ body:has(#mobileNav:not([hidden])) .thumb-bar {
 @media (max-width: 340px) {
   .page-vada .brand picture,
   .page-vada .brand-logo--club,
+  .page-vada .site-header.is-scrolled .brand picture,
+  .page-vada .site-header.is-scrolled .brand-logo--club,
   .page-sivakov .brand picture,
   .page-sivakov .brand-logo--club {
     width: 52px;
