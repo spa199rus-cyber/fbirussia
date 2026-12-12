@@ -206,12 +206,18 @@ function renderMarathonSchedule() {
   if (!root || !events?.marathonSchedule?.length) return;
 
   const venue = events.venues?.vada;
+  const clubPage = document.body.classList.contains("page-vada");
+  const head = clubPage
+    ? `<div class="section-kicker">Домашняя серия</div>
+        <p>Ближайший зимний цикл — февраль&nbsp;2027</p>`
+    : `<div class="section-kicker">Домашняя серия</div>
+        <h3>Марафоны клуба «ВАДА»</h3>
+        <p>${escapeHtml(venue?.full || "Коммунарка, Москва")} — сезонный график (кроме ближайшего зимнего цикла: февраль 2027)</p>`;
+
   root.innerHTML = `
     <div class="marathon-schedule__head">
       <div>
-        <div class="section-kicker">Домашняя серия</div>
-        <h3>Марафоны клуба «ВАДА»</h3>
-        <p>${escapeHtml(venue?.full || "Коммунарка, Москва")} — сезонный график (кроме ближайшего зимнего цикла: февраль 2027)</p>
+        ${head}
       </div>
     </div>
     <ol class="marathon-schedule__list">
