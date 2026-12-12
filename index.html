@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261212f" />
+  <link rel="stylesheet" href="styles.css?v=20261212s" />
   <script src="https://unpkg.com/lucide@0.469.0" defer></script>
 </head>
 <body class="page-home">
@@ -384,7 +384,18 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="container footer-stack">
+      <div class="footer-partners">
+        <span class="footer-partners__label">Партнёры</span>
+        <a class="footer-partner" href="https://клубштурм.рф/" target="_blank" rel="noopener noreferrer">
+          <picture>
+            <source srcset="assets/partners/shturm-logo.webp" type="image/webp" />
+            <img src="assets/partners/shturm-logo.png" alt="" width="32" height="32" loading="lazy" decoding="async" />
+          </picture>
+          <span>Клуб единоборств «ШТУРМ» — официальный партнёр</span>
+        </a>
+      </div>
+      <div class="footer-inner">
       <div class="footer-brand">
         <img class="fbi-mark" src="assets/img/logos/electric.lime.svg" alt="" width="48" height="48" loading="lazy" decoding="async" />
         <div>
@@ -398,6 +409,7 @@
         <a href="sivakov-brothers.html">Sivakov Brothers (Малаховка)</a>
         ·
         Почта: <a href="mailto:manager.ofd@gmail.com">manager.ofd@gmail.com</a>
+      </div>
       </div>
     </div>
   </footer>

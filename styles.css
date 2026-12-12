@@ -1900,6 +1900,74 @@ a.rank-row:focus-visible {
   color: var(--color-white);
 }
 
+.footer-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-partners {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(198, 240, 0, 0.12);
+}
+
+.footer-partners__label {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.footer-partner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  min-width: 0;
+  opacity: 0.75;
+  transition: opacity 0.28s var(--ease);
+}
+
+.footer-partner:hover,
+.footer-partner:focus-visible {
+  opacity: 1;
+}
+
+.footer-partner:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.footer-partner picture {
+  display: block;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+}
+
+.footer-partner img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.footer-partner span {
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
 /* =========================================================
    MODALS
    ========================================================= */
