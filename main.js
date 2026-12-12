@@ -550,11 +550,13 @@ function buildRankRow({ player, placeHtml, isChampion, collapsed }) {
     <a class="${classes}" href="${href}" data-rank-extra="${collapsed ? "true" : "false"}" aria-label="Карточка игрока ${escapeHtml(player.fullName || player.name)}">
       <div class="rank-row__place">${placeHtml}</div>
       ${buildAvatarHtml(player)}
-      <div class="rank-row__info">
-        <div class="rank-row__name">${escapeHtml(player.name)}</div>
-        <div class="rank-row__meta">${escapeHtml(meta)}</div>
+      <div class="rank-row__body">
+        <div class="rank-row__info">
+          <div class="rank-row__name">${escapeHtml(player.name)}</div>
+          <div class="rank-row__meta">${escapeHtml(meta)}</div>
+        </div>
+        <div class="rank-row__points">${formatPoints(player.points)}</div>
       </div>
-      <div class="rank-row__points">${formatPoints(player.points)}</div>
     </a>
   `;
 }

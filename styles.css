@@ -29,7 +29,7 @@
   --surface: rgba(16, 17, 20, 0.82);
   --surface-strong: rgba(16, 17, 20, 0.94);
   --font: "Montserrat", "Segoe UI", sans-serif;
-  --header-offset: 112px;
+  --header-offset: 84px;
   --brand-mark: 58px;
   --container: 1280px;
   --radius: 22px;
@@ -51,6 +51,13 @@
   --mist-pulse-duration: 2.7s;
   --mist-pulse-scale: 1.12;
   --mist-plate: #101114;
+
+  /* Геометрия строк рейтинга: одна высота, одна ось, аватар не вылезает */
+  --rank-row-height: 88px;
+  --rank-avatar: 68px;
+  --rank-place: 76px;
+  --rank-row-pad-x: 14px;
+  --rank-row-gap: 12px;
 }
 
 *,
@@ -573,16 +580,12 @@ main,
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "brand actions"
-    "nav nav";
+  display: flex;
   align-items: center;
-  column-gap: 16px;
-  row-gap: 2px;
+  justify-content: flex-start;
+  gap: 28px;
   min-height: 0;
-  padding: 10px 24px 6px;
+  padding: 12px 24px;
   border-radius: 0;
   background: transparent;
   border: 0;
@@ -716,15 +719,15 @@ main,
 }
 
 .nav-desktop {
-  grid-area: nav;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  flex: none;
-  flex-wrap: nowrap;
+  gap: 16px;
+  flex: 1 1 auto;
+  width: auto;
   min-width: 0;
+  flex-wrap: nowrap;
+  align-self: center;
 }
 
 .nav-desktop > a,
@@ -817,13 +820,19 @@ main,
 }
 
 .header-actions {
-  grid-area: actions;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 10px;
-  flex-shrink: 0;
+  flex: 0 0 auto;
   margin-left: 0;
+}
+
+/* На главной в шапке только бургер — на десктопе он скрыт и не должен сдвигать меню */
+@media (min-width: 961px) {
+  .page-home .header-actions {
+    display: none;
+  }
 }
 
 .burger {
@@ -1103,72 +1112,74 @@ main,
 .ranking-list {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  gap: 10px;
+  align-items: stretch;
+  flex: 1 1 auto;
+  gap: 8px;
   /* visible: зелье из-под строк рейтинга не обрезается */
   overflow: visible;
-  padding-bottom: 4px;
+  padding: 0;
+  margin: 0;
   min-height: 0;
 }
 
 .rank-row {
-  display: grid;
-  grid-template-columns: 48px 80px minmax(0, 1fr) auto;
+  display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 12px;
+  justify-content: flex-start;
+  gap: var(--rank-row-gap);
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--rank-row-height);
+  min-height: var(--rank-row-height);
+  max-height: var(--rank-row-height);
+  padding: 0 var(--rank-row-pad-x);
+  margin: 0;
   border-radius: 14px;
   color: inherit;
   text-decoration: none;
   cursor: pointer;
-  background: #101114;
+  background: var(--color-ink);
   border: 1px solid transparent;
-  transition: background 0.2s var(--ease), opacity 0.35s var(--ease),
-    max-height 0.45s var(--ease), padding 0.35s var(--ease), margin 0.35s var(--ease),
-    flex-basis 0.35s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
-  max-height: 120px;
-  opacity: 1;
-}
-
-/* Компакт: 4 видимых строки растягиваются на всю высоту колонки */
-.ranking-list[data-expanded="false"] > .rank-row:not(.is-collapsed) {
-  flex: 1 1 0;
-  max-height: none;
-  min-height: 84px;
-}
-
-.rank-row:hover {
-  background: #20272A;
-}
-
-a.rank-row:focus-visible {
-  outline: 1px solid var(--border-gold);
-  outline-offset: 2px;
-}
-
-.rank-row.is-champion {
-  background: #101114;
-  border-color: transparent;
   box-shadow: none;
+  transform: none;
+  translate: none;
+  flex: 0 0 var(--rank-row-height);
+  opacity: 1;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
+.rank-row:hover,
+.rank-row:focus-visible,
+.rank-row.is-champion,
 .rank-row.is-champion:hover,
 .rank-row.is-champion:focus-visible {
-  background: #20272A;
+  transform: none;
+  translate: none;
+  margin: 0;
+  padding: 0 var(--rank-row-pad-x);
+}
+
+.rank-row:hover,
+.rank-row:focus-visible,
+.rank-row.is-champion:hover,
+.rank-row.is-champion:focus-visible {
+  background: var(--color-graphite);
   border-color: var(--color-lime);
   box-shadow: 0 0 0 1px rgba(198, 240, 0, 0.28);
 }
 
+a.rank-row:focus-visible {
+  outline: none;
+}
+
+.rank-row.is-champion {
+  background: var(--color-ink);
+  border-color: transparent;
+  box-shadow: none;
+}
+
 .rank-row.is-collapsed {
-  max-height: 0;
-  opacity: 0;
-  padding-top: 0;
-  padding-bottom: 0;
-  margin: 0;
-  pointer-events: none;
-  overflow: hidden;
-  border: none;
-  visibility: hidden;
+  display: none;
 }
 
 .rank-row__place {
@@ -1177,23 +1188,36 @@ a.rank-row:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 2px;
+  flex: 0 0 var(--rank-place);
+  width: var(--rank-place);
+  min-width: var(--rank-place);
+  max-width: var(--rank-place);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  transform: none;
   color: var(--color-gold);
   font-weight: 800;
   font-size: 1.05rem;
   line-height: 1;
+  text-align: center;
 }
 
 .rank-row__place-label {
-  font-size: 0.55rem;
-  letter-spacing: 0.06em;
+  display: block;
+  max-width: 100%;
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   opacity: 0.85;
   font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
 .rank-row.is-champion .rank-row__place {
   font-size: 0.78rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
@@ -1215,19 +1239,22 @@ a.rank-row:focus-visible {
 .rank-row__avatar-frame {
   position: relative;
   display: block;
-  width: 80px;
-  height: 80px;
-  min-width: 80px;
-  max-width: 80px;
-  min-height: 80px;
-  max-height: 80px;
+  flex-shrink: 0;
+  width: var(--rank-avatar);
+  height: var(--rank-avatar);
+  min-width: var(--rank-avatar);
+  max-width: var(--rank-avatar);
+  min-height: var(--rank-avatar);
+  max-height: var(--rank-avatar);
   aspect-ratio: 1 / 1;
+  margin: 0;
+  padding: 0;
   border-radius: 50%;
   overflow: hidden;
-  flex-shrink: 0;
   border: 2px solid var(--border-gold);
   background: var(--color-graphite);
   box-sizing: border-box;
+  transform: none;
 }
 
 .rank-row__avatar-frame > .rank-row__avatar,
@@ -1237,8 +1264,8 @@ a.rank-row:focus-visible {
   display: block;
   width: 100%;
   height: 100%;
-  max-width: none;
-  max-height: none;
+  max-width: 100%;
+  max-height: 100%;
   min-width: 0;
   min-height: 0;
   margin: 0;
@@ -1246,7 +1273,8 @@ a.rank-row:focus-visible {
   border: 0;
   border-radius: 0;
   object-fit: cover;
-  object-position: 50% 20%;
+  object-position: 50% 15%;
+  transform: none;
 }
 
 .rank-row__avatar--placeholder {
@@ -1268,8 +1296,28 @@ a.rank-row:focus-visible {
   border-radius: 0;
 }
 
-.rank-row__info {
+.rank-row__body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1 1 auto;
+  align-self: stretch;
   min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  gap: 12px;
+  transform: none;
+}
+
+.rank-row__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  transform: none;
 }
 
 .rank-row__name {
@@ -1279,20 +1327,36 @@ a.rank-row:focus-visible {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  line-height: 1.2;
+  margin: 0;
 }
 
 .rank-row__meta {
   font-size: 0.76rem;
   color: var(--text-muted);
-  margin-top: 3px;
+  margin: 3px 0 0;
+  line-height: 1.25;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .rank-row__points {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  transform: none;
   font-size: 1rem;
   font-weight: 700;
+  line-height: 1;
   color: var(--color-gold);
   letter-spacing: 0.02em;
-  padding-right: 4px;
+  white-space: nowrap;
 }
 
 .ranking-toggle {
@@ -2056,11 +2120,7 @@ a.rank-row:focus-visible {
   .ranking-widget {
     max-width: 520px;
     width: 100%;
-    min-height: 440px;
-  }
-
-  .ranking-list[data-expanded="false"] > .rank-row:not(.is-collapsed) {
-    min-height: 92px;
+    min-height: 0;
   }
 
   .hero-bottom {
@@ -2074,9 +2134,7 @@ a.rank-row:focus-visible {
   }
 
   .header-bar {
-    grid-template-areas: "brand actions";
-    grid-template-rows: auto;
-    row-gap: 0;
+    gap: 12px;
     padding: 10px 24px;
   }
 
@@ -2195,33 +2253,30 @@ a.rank-row:focus-visible {
     grid-template-columns: 1fr;
   }
 
+  :root {
+    --rank-row-height: 80px;
+    --rank-avatar: 56px;
+    --rank-place: 64px;
+    --rank-row-pad-x: 12px;
+    --rank-row-gap: 10px;
+  }
+
   .ranking-widget {
     max-width: none;
-    min-height: 460px;
+    min-height: 0;
     padding: 16px 12px 14px;
   }
 
-  .rank-row {
-    grid-template-columns: 40px 72px minmax(0, 1fr) auto;
-    gap: 10px;
-    padding: 12px 10px;
+  .rank-row__name {
+    font-size: 0.92rem;
   }
 
-  .rank-row__avatar,
-  .rank-row__avatar-frame {
-    width: 72px;
-    height: 72px;
+  .rank-row__meta {
+    font-size: 0.7rem;
   }
 
-  .rank-row__avatar-frame {
-    min-width: 72px;
-    max-width: 72px;
-    min-height: 72px;
-    max-height: 72px;
-  }
-
-  .ranking-list[data-expanded="false"] > .rank-row:not(.is-collapsed) {
-    min-height: 96px;
+  .rank-row__points {
+    font-size: 0.95rem;
   }
 
   .marathon-schedule__list {
