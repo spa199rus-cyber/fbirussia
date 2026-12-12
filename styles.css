@@ -3441,6 +3441,71 @@ body:has(#mobileNav:not([hidden])) .thumb-bar {
   text-transform: none;
 }
 
+.page-sivakov .sb-about {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 0 36px;
+  text-align: center;
+}
+
+.page-sivakov .sb-about__kicker {
+  margin: 0 0 18px;
+  color: var(--color-lime);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+.page-sivakov .sb-about picture.brand-block {
+  display: block;
+  width: min(240px, 100%);
+  max-width: 100%;
+  height: auto;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-sivakov .sb-about .brand-block-logo {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.page-sivakov .sb-about__text {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 18px 0 0;
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+  text-align: center;
+  text-transform: none;
+  overflow-wrap: break-word;
+}
+
+.page-sivakov .club-shot__title {
+  color: var(--color-lime);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+.page-sivakov .club-shot__text {
+  overflow-wrap: break-word;
+}
+
 .way-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
