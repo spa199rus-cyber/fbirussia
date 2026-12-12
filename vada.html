@@ -27,15 +27,212 @@
   <link rel="preload" as="image" href="assets/clubs/vada/hero-hall.webp" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css?v=20261212f" />
   <style>
+    .page-vada #gallery,
+    .page-vada #videos,
+    .page-vada #photos {
+      scroll-margin-top: calc(var(--header-offset) + 16px);
+    }
+
+    .page-vada .vada-showcase {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .page-vada .vada-spot {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+      max-width: 100%;
+      height: 100%;
+    }
+
+    .page-vada .vada-media {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      max-width: 100%;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--mist-plate);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+    }
+
+    .page-vada .vada-video__frame,
+    .page-vada .vada-collage {
+      position: relative;
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--color-ink);
+    }
+
+    .page-vada .vada-video__frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: var(--color-ink);
+    }
+
+    .page-vada .vada-video__frame iframe:not([src]) {
+      visibility: hidden;
+    }
+
+    .page-vada .vada-media__title {
+      margin: 0;
+      padding: 14px 16px 16px;
+      color: var(--color-white);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .page-vada .vada-collage {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 0.95fr;
+      grid-template-rows: 1.15fr 0.85fr;
+      gap: 6px;
+      padding: 6px;
+      color: inherit;
+    }
+
+    .page-vada .vada-collage__shot--hall {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+    }
+
+    .page-vada .vada-collage__shot--group {
+      grid-column: 2 / span 2;
+      grid-row: 1;
+    }
+
+    .page-vada .vada-collage__shot--bar {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .page-vada .vada-collage__shot--door {
+      grid-column: 3;
+      grid-row: 2;
+    }
+
+    .page-vada .vada-collage__shot {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background: var(--color-ink);
+    }
+
+    .page-vada .vada-collage__shot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .page-vada .vada-collage:hover img,
+    .page-vada .vada-collage:focus-visible img {
+      transform: scale(1.035);
+    }
+
+    .page-vada .vada-media:has(.vada-collage:hover),
+    .page-vada .vada-media:has(.vada-collage:focus-visible) {
+      border-color: var(--color-lime);
+    }
+
+    .page-vada .vada-collage:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--color-lime);
+    }
+
+    .page-vada .vada-spot__cta {
+      width: 100%;
+      margin-top: auto;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .page-vada .vada-panel {
+      min-width: 0;
+      max-width: 100%;
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .page-vada .vada-panel[hidden] {
+      display: none !important;
+    }
+
+    .page-vada .vada-panel.is-open {
+      animation: vada-panel-in 0.42s var(--ease);
+    }
+
+    @keyframes vada-panel-in {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .page-vada .vada-panel__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+
+    .page-vada .vada-panel__head h3 {
+      margin: 0;
+      color: var(--color-white);
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+    }
+
+    .page-vada .vada-panel__back {
+      flex-shrink: 0;
+      color: var(--color-lime);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .page-vada .vada-panel__back:hover,
+    .page-vada .vada-panel__back:focus-visible {
+      color: var(--color-white);
+      outline: none;
+    }
+
     .page-vada .vada-videos,
     .page-vada .vada-photos {
       display: grid;
       gap: 16px;
       min-width: 0;
+      max-width: 100%;
     }
 
     .page-vada .vada-videos {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .page-vada .vada-photos {
@@ -47,35 +244,12 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
-      height: 100%;
+      max-width: 100%;
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-sm);
       background: var(--mist-plate);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
       overflow: hidden;
-    }
-
-    .page-vada .vada-video__frame {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-      background: var(--color-ink);
-    }
-
-    .page-vada .vada-video__frame::before {
-      content: "";
-      display: block;
-      padding-top: 56.25%;
-    }
-
-    .page-vada .vada-video__frame iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-      background: var(--color-ink);
     }
 
     .page-vada .vada-video__title {
@@ -107,7 +281,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
     }
 
     .page-vada .vada-photos__item:hover,
@@ -124,7 +297,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 64px 84px 28px;
+      padding: 64px 84px calc(var(--thumb-bar-space) + 18px);
       background: rgba(16, 17, 20, 0.94);
       overflow: hidden;
     }
@@ -148,8 +321,8 @@
       width: auto;
       height: auto;
       max-width: 100%;
-      max-height: calc(100vh - 150px);
-      max-height: calc(100dvh - 150px);
+      max-height: calc(100vh - var(--thumb-bar-space) - 150px);
+      max-height: calc(100dvh - var(--thumb-bar-space) - 150px);
       object-fit: contain;
       border-radius: 12px;
       background: var(--color-ink);
@@ -221,32 +394,48 @@
       overflow: hidden;
     }
 
+    @media (min-width: 900px) {
+      .page-vada .vada-showcase {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        align-items: stretch;
+      }
+    }
+
     @media (min-width: 960px) {
       .page-vada .vada-videos,
       .page-vada .vada-photos {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 16px;
       }
+    }
 
-      .page-vada .vada-video__title {
-        flex: 1 1 auto;
-        min-height: calc(2.7em + 30px);
+    @media (prefers-reduced-motion: reduce) {
+      .page-vada .vada-panel.is-open,
+      .page-vada .vada-collage__shot img {
+        animation: none;
+        transition: none;
+      }
+
+      .page-vada .vada-collage:hover img,
+      .page-vada .vada-collage:focus-visible img {
+        transform: none;
       }
     }
 
     @media (max-width: 700px) {
       .page-vada .vada-lightbox {
-        padding: 60px 12px 76px;
+        padding: 56px 12px calc(var(--thumb-bar-space) + 62px);
       }
 
       .page-vada .vada-lightbox__img {
-        max-height: calc(100vh - 190px);
-        max-height: calc(100dvh - 190px);
+        max-height: calc(100vh - var(--thumb-bar-space) - 180px);
+        max-height: calc(100dvh - var(--thumb-bar-space) - 180px);
       }
 
       .page-vada .vada-lightbox__nav {
         top: auto;
-        bottom: 14px;
+        bottom: calc(var(--thumb-bar-space) + 8px);
         transform: none;
       }
     }
@@ -462,125 +651,162 @@
       </div>
     </section>
 
-    <section class="section section--deep" id="videos" aria-labelledby="videosTitle">
+    <section class="section section--deep" id="gallery" aria-labelledby="galleryTitle">
       <div class="container section-content">
         <div class="section-head reveal">
-          <div class="section-kicker">Записи</div>
-          <h2 id="videosTitle">Видео клуба</h2>
-          <p>Турнирные встречи, игры, обучение и клубные моменты.</p>
+          <div class="section-kicker">Видео и фото</div>
+          <h2 id="galleryTitle">Галерея клуба</h2>
+          <p>Обучение, турнирные записи и кадры клубных вечеров.</p>
         </div>
-        <div class="vada-videos reveal">
-          <article class="vada-video">
-            <div class="vada-video__frame">
-              <iframe
-                src="https://vkvideo.ru/video_ext.php?oid=-242406149&amp;id=456239087&amp;hd=2"
-                title="Финал осеннего марафона"
-                loading="lazy"
-                allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
-                allowfullscreen
-              ></iframe>
-            </div>
-            <h3 class="vada-video__title">Финал осеннего марафона</h3>
-          </article>
-          <article class="vada-video">
-            <div class="vada-video__frame">
-              <iframe
-                src="https://vkvideo.ru/video_ext.php?oid=-242406149&amp;id=456239086&amp;hd=2"
-                title="Полуфинал осеннего марафона"
-                loading="lazy"
-                allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
-                allowfullscreen
-              ></iframe>
-            </div>
-            <h3 class="vada-video__title">Полуфинал осеннего марафона</h3>
-          </article>
-          <article class="vada-video">
-            <div class="vada-video__frame">
-              <iframe
-                src="https://vkvideo.ru/video_ext.php?oid=-242406149&amp;id=456239023&amp;hd=2"
-                title="Обучение игре в клубе VADA"
-                loading="lazy"
-                allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
-                allowfullscreen
-              ></iframe>
-            </div>
-            <h3 class="vada-video__title">Обучение игре в клубе VADA</h3>
-          </article>
-          <article class="vada-video">
-            <div class="vada-video__frame">
-              <iframe
-                src="https://vkvideo.ru/video_ext.php?oid=-242406149&amp;id=456239024&amp;hd=2"
-                title="Обучение игре в клубе VADA"
-                loading="lazy"
-                allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
-                allowfullscreen
-              ></iframe>
-            </div>
-            <h3 class="vada-video__title">Обучение игре в клубе VADA</h3>
-          </article>
-          <article class="vada-video">
-            <div class="vada-video__frame">
-              <iframe
-                src="https://vkvideo.ru/video_ext.php?oid=-242406149&amp;id=456239017&amp;hd=2"
-                title="Игра в колхоз"
-                loading="lazy"
-                allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
-                allowfullscreen
-              ></iframe>
-            </div>
-            <h3 class="vada-video__title">Игра в колхоз</h3>
-          </article>
-          <article class="vada-video">
-            <div class="vada-video__frame">
-              <iframe
-                src="https://vkvideo.ru/video_ext.php?oid=-242406149&amp;id=456239031&amp;hd=2"
-                title="Приколы"
-                loading="lazy"
-                allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
-                allowfullscreen
-              ></iframe>
-            </div>
-            <h3 class="vada-video__title">Приколы</h3>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <section class="section" id="gallery" aria-labelledby="galleryTitle">
-      <div class="container section-content">
-        <div class="section-head reveal">
-          <div class="section-kicker">Кадры</div>
-          <h2 id="galleryTitle">Фотогалерея клуба</h2>
-          <p>Зал, бар, трансляции и вход — фотографии клуба VADA.</p>
+        <div class="vada-showcase reveal" id="galleryShowcase">
+          <article class="vada-spot">
+            <div class="vada-media">
+              <div class="vada-video__frame">
+                <iframe
+                  src="https://vkvideo.ru/video_ext.php?oid=-242406149&amp;id=456239023&amp;hd=2&amp;autoplay=0"
+                  title="Обучение игре в клубе VADA"
+                  loading="lazy"
+                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <h3 class="vada-media__title">Обучение игре в клубе VADA</h3>
+            </div>
+            <a class="btn btn-gold vada-spot__cta" href="#videos" data-vada-open="videos">Все видео клуба</a>
+          </article>
+
+          <article class="vada-spot">
+            <div class="vada-media">
+              <a class="vada-collage" href="#photos" data-vada-open="photos" aria-label="Все фото клуба">
+                <span class="vada-collage__shot vada-collage__shot--hall">
+                  <img src="./assets/clubs/vada/galery/XXXL%20(1).webp" alt="" style="object-position: center 56%" loading="lazy" decoding="async" />
+                </span>
+                <span class="vada-collage__shot vada-collage__shot--group">
+                  <img src="./assets/clubs/vada/galery/XXXL%20(4).webp" alt="" style="object-position: center 34%" loading="lazy" decoding="async" />
+                </span>
+                <span class="vada-collage__shot vada-collage__shot--bar">
+                  <img src="./assets/clubs/vada/galery/XXXL%20(6).webp" alt="" style="object-position: center 34%" loading="lazy" decoding="async" />
+                </span>
+                <span class="vada-collage__shot vada-collage__shot--door">
+                  <img src="./assets/clubs/vada/galery/XXXL%20(8).webp" alt="" style="object-position: center 48%" loading="lazy" decoding="async" />
+                </span>
+              </a>
+              <p class="vada-media__title">Кадры клубных мероприятий</p>
+            </div>
+            <a class="btn btn-gold vada-spot__cta" href="#photos" data-vada-open="photos">Все фото клуба</a>
+          </article>
         </div>
-        <div class="vada-photos reveal">
-          <a class="vada-photos__item" href="./assets/clubs/vada/galery/XXXL.webp" aria-label="Игровой зал клуба VADA: столы русского бильярда под лампами">
-            <img src="./assets/clubs/vada/galery/XXXL.webp" alt="Игровой зал клуба VADA: столы русского бильярда под лампами" loading="lazy" decoding="async" />
-          </a>
-          <a class="vada-photos__item" href="./assets/clubs/vada/galery/XXXL%20(1).webp" aria-label="Ряд столов и лампы над сукном в клубе VADA">
-            <img src="./assets/clubs/vada/galery/XXXL%20(1).webp" alt="Ряд столов и лампы над сукном в клубе VADA" loading="lazy" decoding="async" />
-          </a>
-          <a class="vada-photos__item" href="./assets/clubs/vada/galery/XXXL%20(2).webp" aria-label="Стол с шарами и кий в зале клуба VADA">
-            <img src="./assets/clubs/vada/galery/XXXL%20(2).webp" alt="Стол с шарами и кий в зале клуба VADA" loading="lazy" decoding="async" />
-          </a>
-          <a class="vada-photos__item" href="./assets/clubs/vada/galery/XXXL%20(3).webp" aria-label="Дом клуба VADA в Испанских кварталах">
-            <img src="./assets/clubs/vada/galery/XXXL%20(3).webp" alt="Дом клуба VADA в Испанских кварталах" loading="lazy" decoding="async" />
-          </a>
-          <a class="vada-photos__item" href="./assets/clubs/vada/galery/XXXL%20(4).webp" aria-label="Игроки клуба VADA с дипломами у стола">
-            <img src="./assets/clubs/vada/galery/XXXL%20(4).webp" alt="Игроки клуба VADA с дипломами у стола" loading="lazy" decoding="async" />
-          </a>
-          <a class="vada-photos__item" href="./assets/clubs/vada/galery/XXXL%20(5).webp" aria-label="Витрина бара с напитками и закусками в клубе VADA">
-            <img src="./assets/clubs/vada/galery/XXXL%20(5).webp" alt="Витрина бара с напитками и закусками в клубе VADA" loading="lazy" decoding="async" />
-          </a>
-          <a class="vada-photos__item" href="./assets/clubs/vada/galery/XXXL%20(6).webp" aria-label="Барная стойка клуба VADA">
-            <img src="./assets/clubs/vada/galery/XXXL%20(6).webp" alt="Барная стойка клуба VADA" loading="lazy" decoding="async" />
-          </a>
-          <a class="vada-photos__item" href="./assets/clubs/vada/galery/XXXL%20(7).webp" aria-label="Экран спортивной трансляции в зале клуба VADA">
-            <img src="./assets/clubs/vada/galery/XXXL%20(7).webp" alt="Экран спортивной трансляции в зале клуба VADA" loading="lazy" decoding="async" />
-          </a>
-          <a class="vada-photos__item" href="./assets/clubs/vada/galery/XXXL%20(8).webp" aria-label="Вход в бильярдный клуб VADA">
-            <img src="./assets/clubs/vada/galery/XXXL%20(8).webp" alt="Вход в бильярдный клуб VADA" loading="lazy" decoding="async" />
-          </a>
+
+        <div class="vada-panel" id="videos" aria-labelledby="videosTitle" hidden>
+          <div class="vada-panel__head">
+            <h3 id="videosTitle" tabindex="-1">Все видео клуба</h3>
+            <a class="vada-panel__back" href="#gallery" data-vada-shut="videos">К витрине</a>
+          </div>
+          <div class="vada-videos">
+            <article class="vada-video">
+              <div class="vada-video__frame">
+                <iframe
+                  data-src="https://vkvideo.ru/video_ext.php?oid=-242406149&amp;id=456239087&amp;hd=2&amp;autoplay=0"
+                  title="Финал осеннего марафона"
+                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <h3 class="vada-video__title">Финал осеннего марафона</h3>
+            </article>
+            <article class="vada-video">
+              <div class="vada-video__frame">
+                <iframe
+                  data-src="https://vkvideo.ru/video_ext.php?oid=-242406149&amp;id=456239086&amp;hd=2&amp;autoplay=0"
+                  title="Полуфинал осеннего марафона"
+                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <h3 class="vada-video__title">Полуфинал осеннего марафона</h3>
+            </article>
+            <article class="vada-video">
+              <div class="vada-video__frame">
+                <iframe
+                  data-src="https://vkvideo.ru/video_ext.php?oid=-242406149&amp;id=456239023&amp;hd=2&amp;autoplay=0"
+                  title="Обучение игре в клубе VADA"
+                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <h3 class="vada-video__title">Обучение игре в клубе VADA</h3>
+            </article>
+            <article class="vada-video">
+              <div class="vada-video__frame">
+                <iframe
+                  data-src="https://vkvideo.ru/video_ext.php?oid=-242406149&amp;id=456239024&amp;hd=2&amp;autoplay=0"
+                  title="Обучение игре в клубе VADA"
+                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <h3 class="vada-video__title">Обучение игре в клубе VADA</h3>
+            </article>
+            <article class="vada-video">
+              <div class="vada-video__frame">
+                <iframe
+                  data-src="https://vkvideo.ru/video_ext.php?oid=-242406149&amp;id=456239017&amp;hd=2&amp;autoplay=0"
+                  title="Игра в колхоз"
+                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <h3 class="vada-video__title">Игра в колхоз</h3>
+            </article>
+            <article class="vada-video">
+              <div class="vada-video__frame">
+                <iframe
+                  data-src="https://vkvideo.ru/video_ext.php?oid=-242406149&amp;id=456239031&amp;hd=2&amp;autoplay=0"
+                  title="Приколы"
+                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <h3 class="vada-video__title">Приколы</h3>
+            </article>
+          </div>
+        </div>
+
+        <div class="vada-panel" id="photos" aria-labelledby="photosTitle" hidden>
+          <div class="vada-panel__head">
+            <h3 id="photosTitle" tabindex="-1">Все фото клуба</h3>
+            <a class="vada-panel__back" href="#gallery" data-vada-shut="photos">К витрине</a>
+          </div>
+          <div class="vada-photos">
+            <a class="vada-photos__item" href="./assets/clubs/vada/galery/XXXL.webp" aria-label="Игровой зал клуба VADA: столы русского бильярда под лампами">
+              <img src="./assets/clubs/vada/galery/XXXL.webp" alt="Игровой зал клуба VADA: столы русского бильярда под лампами" style="object-position: center 60%" loading="lazy" decoding="async" />
+            </a>
+            <a class="vada-photos__item" href="./assets/clubs/vada/galery/XXXL%20(1).webp" aria-label="Ряд столов и лампы над сукном в клубе VADA">
+              <img src="./assets/clubs/vada/galery/XXXL%20(1).webp" alt="Ряд столов и лампы над сукном в клубе VADA" style="object-position: center 56%" loading="lazy" decoding="async" />
+            </a>
+            <a class="vada-photos__item" href="./assets/clubs/vada/galery/XXXL%20(2).webp" aria-label="Стол с шарами и кий в зале клуба VADA">
+              <img src="./assets/clubs/vada/galery/XXXL%20(2).webp" alt="Стол с шарами и кий в зале клуба VADA" style="object-position: center 42%" loading="lazy" decoding="async" />
+            </a>
+            <a class="vada-photos__item" href="./assets/clubs/vada/galery/XXXL%20(3).webp" aria-label="Дом клуба VADA в Испанских кварталах">
+              <img src="./assets/clubs/vada/galery/XXXL%20(3).webp" alt="Дом клуба VADA в Испанских кварталах" style="object-position: center 36%" loading="lazy" decoding="async" />
+            </a>
+            <a class="vada-photos__item" href="./assets/clubs/vada/galery/XXXL%20(4).webp" aria-label="Игроки клуба VADA с дипломами у стола">
+              <img src="./assets/clubs/vada/galery/XXXL%20(4).webp" alt="Игроки клуба VADA с дипломами у стола" style="object-position: center 34%" loading="lazy" decoding="async" />
+            </a>
+            <a class="vada-photos__item" href="./assets/clubs/vada/galery/XXXL%20(5).webp" aria-label="Витрина бара с напитками и закусками в клубе VADA">
+              <img src="./assets/clubs/vada/galery/XXXL%20(5).webp" alt="Витрина бара с напитками и закусками в клубе VADA" style="object-position: center 50%" loading="lazy" decoding="async" />
+            </a>
+            <a class="vada-photos__item" href="./assets/clubs/vada/galery/XXXL%20(6).webp" aria-label="Барная стойка клуба VADA">
+              <img src="./assets/clubs/vada/galery/XXXL%20(6).webp" alt="Барная стойка клуба VADA" style="object-position: center 38%" loading="lazy" decoding="async" />
+            </a>
+            <a class="vada-photos__item" href="./assets/clubs/vada/galery/XXXL%20(7).webp" aria-label="Экран спортивной трансляции в зале клуба VADA">
+              <img src="./assets/clubs/vada/galery/XXXL%20(7).webp" alt="Экран спортивной трансляции в зале клуба VADA" style="object-position: center 46%" loading="lazy" decoding="async" />
+            </a>
+            <a class="vada-photos__item" href="./assets/clubs/vada/galery/XXXL%20(8).webp" aria-label="Вход в бильярдный клуб VADA">
+              <img src="./assets/clubs/vada/galery/XXXL%20(8).webp" alt="Вход в бильярдный клуб VADA" style="object-position: center 50%" loading="lazy" decoding="async" />
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -803,6 +1029,91 @@
 
   <script src="data/events-data.js?v=20261209g"></script>
   <script src="main.js?v=20261212e" defer></script>
+  <script>
+    (function () {
+      var showcase = document.getElementById("galleryShowcase");
+      var openers = document.querySelectorAll("[data-vada-open]");
+      var closers = document.querySelectorAll("[data-vada-shut]");
+      if (!showcase || !openers.length) return;
+
+      var motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function panelById(id) {
+        return document.getElementById(id);
+      }
+
+      function mountFrames(panel) {
+        var frames = panel.querySelectorAll("iframe[data-src]");
+        Array.prototype.forEach.call(frames, function (frame) {
+          if (!frame.getAttribute("src")) frame.setAttribute("src", frame.getAttribute("data-src"));
+        });
+      }
+
+      function unmountFrames(panel) {
+        var frames = panel.querySelectorAll("iframe[data-src]");
+        Array.prototype.forEach.call(frames, function (frame) {
+          frame.removeAttribute("src");
+        });
+      }
+
+      function closePanel(id) {
+        var panel = panelById(id);
+        if (!panel || panel.hidden) return;
+        unmountFrames(panel);
+        panel.classList.remove("is-open");
+        panel.hidden = true;
+      }
+
+      function openPanel(id, updateHash) {
+        var panel = panelById(id);
+        if (!panel) return;
+        ["videos", "photos"].forEach(function (other) {
+          if (other !== id) closePanel(other);
+        });
+        panel.hidden = false;
+        panel.classList.add("is-open");
+        mountFrames(panel);
+        if (updateHash && window.history && history.replaceState) {
+          history.replaceState(null, "", "#" + id);
+        }
+        var heading = panel.querySelector("h3");
+        if (heading && heading.focus) heading.focus({ preventScroll: true });
+        window.requestAnimationFrame(function () {
+          panel.scrollIntoView({ behavior: motionOk ? "smooth" : "auto", block: "start" });
+        });
+      }
+
+      function shutToShowcase(event) {
+        if (event) event.preventDefault();
+        closePanel("videos");
+        closePanel("photos");
+        if (window.history && history.replaceState) {
+          history.replaceState(null, "", "#gallery");
+        }
+        showcase.scrollIntoView({ behavior: motionOk ? "smooth" : "auto", block: "start" });
+      }
+
+      Array.prototype.forEach.call(openers, function (link) {
+        link.addEventListener("click", function (event) {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          openPanel(link.getAttribute("data-vada-open"), true);
+        });
+      });
+
+      Array.prototype.forEach.call(closers, function (link) {
+        link.addEventListener("click", shutToShowcase);
+      });
+
+      window.addEventListener("hashchange", function () {
+        var hash = (location.hash || "").replace("#", "");
+        if (hash === "videos" || hash === "photos") openPanel(hash, false);
+      });
+
+      var initial = (location.hash || "").replace("#", "");
+      if (initial === "videos" || initial === "photos") openPanel(initial, false);
+    })();
+  </script>
   <script>
     (function () {
       var lightbox = document.getElementById("vadaLightbox");
