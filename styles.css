@@ -2347,6 +2347,15 @@ a.rank-row:focus-visible {
   max-width: 38ch;
 }
 
+.hero-panel__price {
+  margin: 0;
+  max-width: 36ch;
+  color: var(--color-lime);
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
 .page-club .section-head p + p {
   margin-top: 14px;
 }
@@ -3110,11 +3119,292 @@ body:has(#mobileNav:not([hidden])) .thumb-bar {
 
 .way-block {
   margin-top: 28px;
+  min-width: 0;
+  max-width: 100%;
+  scroll-margin-top: calc(var(--header-offset) + 16px);
   scroll-margin-bottom: calc(var(--thumb-bar-space, 78px) + 16px);
 }
 
 .way-block .section-head {
   margin-bottom: 18px;
+}
+
+.way-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: 16px;
+}
+
+.way-map__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--color-graphite);
+}
+
+.way-map__address {
+  margin: 0;
+  color: var(--color-white);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.way-map__stats {
+  margin: 0;
+  color: var(--color-lime);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+
+.way-map__from {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.way-map__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.way-map__actions .btn,
+.way-map__geo {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+.way-map__geo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.way-map__geo:hover,
+.way-map__geo:focus-visible {
+  border-color: var(--color-lime);
+  color: var(--color-lime);
+  outline: none;
+}
+
+.way-map__geo:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.way-routes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.way-routes__btn {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-white);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.way-routes__btn.is-active {
+  background: var(--color-lime);
+  border-color: var(--color-lime);
+  color: var(--color-ink);
+}
+
+.way-routes__btn:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 2px;
+}
+
+.way-map__frame {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 300px;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-sm);
+  background: var(--color-ink);
+}
+
+.way-map__canvas,
+.way-map__canvas.leaflet-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  background: var(--color-ink);
+}
+
+.way-map__canvas[hidden] {
+  display: none !important;
+}
+
+.way-map__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.way-map__fallback[hidden] {
+  display: none !important;
+}
+
+.leaflet-div-icon.way-pin {
+  background: transparent;
+  border: none;
+}
+
+.way-pin--start,
+.way-pin--end {
+  display: block;
+  border-radius: 50%;
+  border: 2px solid var(--color-lime);
+  box-shadow: 0 0 0 5px rgba(198, 240, 0, 0.22);
+}
+
+.way-pin--start {
+  background: var(--color-ink);
+}
+
+.way-pin--end {
+  background: var(--color-lime);
+}
+
+.way-map .leaflet-bar {
+  border: 1px solid var(--border-gold);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.way-map .leaflet-bar a {
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  background: var(--color-ink);
+  color: var(--color-lime);
+  border-bottom-color: rgba(198, 240, 0, 0.28);
+}
+
+.way-map .leaflet-bar a:hover,
+.way-map .leaflet-bar a:focus {
+  background: var(--color-graphite);
+  color: var(--color-white);
+}
+
+.way-map .leaflet-control-attribution {
+  max-width: calc(100% - 12px);
+  background: rgba(16, 17, 20, 0.82);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.way-map .leaflet-control-attribution a {
+  color: var(--color-lime);
+}
+
+@media (min-width: 900px) {
+  .way-map {
+    grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.22fr);
+    align-items: stretch;
+  }
+
+  .way-map__frame {
+    height: 100%;
+    min-height: 360px;
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .way-map__actions .btn,
+  .way-map__geo {
+    width: 100%;
+  }
+}
+
+.page-vada #hall .section-head,
+.page-vada .vada-about {
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.page-vada .vada-about__kicker {
+  margin-bottom: 14px;
+  color: var(--color-lime);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.page-vada .vada-about picture.brand-block {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-vada .vada-about__text {
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.page-vada .vada-about__text p {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
 }
 
 .way-grid {

@@ -25,7 +25,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/clubs/sivakov-brothers/hero-hall.webp" type="image/webp" fetchpriority="high" />
-  <link rel="stylesheet" href="styles.css?v=20261212h" />
+  <link rel="stylesheet" href="styles.css?v=20261212j" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     .page-sivakov #gallery,
     .page-sivakov #videos,
@@ -33,99 +34,6 @@
     .page-sivakov #reviews,
     .page-sivakov #way {
       scroll-margin-top: calc(var(--header-offset) + 16px);
-    }
-
-    .page-sivakov .way-map {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
-      min-width: 0;
-      max-width: 100%;
-      margin-bottom: 16px;
-    }
-
-    .page-sivakov .way-map__meta {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-      min-width: 0;
-      padding: 18px 18px 16px;
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-sm);
-      background: var(--color-graphite);
-    }
-
-    .page-sivakov .way-map__address {
-      margin: 0;
-      color: var(--color-white);
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1.4;
-      overflow-wrap: anywhere;
-    }
-
-    .page-sivakov .way-map__meta .btn {
-      max-width: 100%;
-      white-space: normal;
-      text-align: center;
-    }
-
-    .page-sivakov .way-routes {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      width: 100%;
-      min-width: 0;
-    }
-
-    .page-sivakov .way-routes__btn {
-      flex: 1 1 9.2rem;
-      min-width: 0;
-      margin: 0;
-      padding: 10px 12px;
-      border: 1px solid var(--border-gold);
-      border-radius: 999px;
-      background: var(--color-ink);
-      color: var(--color-white);
-      font: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      line-height: 1.25;
-      text-align: center;
-      white-space: normal;
-      cursor: pointer;
-    }
-
-    .page-sivakov .way-routes__btn.is-active {
-      background: var(--color-lime);
-      border-color: var(--color-lime);
-      color: var(--color-ink);
-    }
-
-    .page-sivakov .way-routes__btn:focus-visible {
-      outline: 2px solid var(--color-lime);
-      outline-offset: 2px;
-    }
-
-    .page-sivakov .way-map__frame {
-      position: relative;
-      width: 100%;
-      min-width: 0;
-      min-height: 280px;
-      aspect-ratio: 16 / 11;
-      overflow: hidden;
-      border: 1px solid var(--border-gold);
-      border-radius: var(--radius-sm);
-      background: var(--color-ink);
-    }
-
-    .page-sivakov .way-map__frame iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
     }
 
     .page-sivakov .sb-showcase {
@@ -486,17 +394,6 @@
     }
 
     @media (min-width: 900px) {
-      .page-sivakov .way-map {
-        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-        align-items: stretch;
-      }
-
-      .page-sivakov .way-map__frame {
-        height: 100%;
-        min-height: 340px;
-        aspect-ratio: auto;
-      }
-
       .page-sivakov .sb-showcase {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: stretch;
@@ -511,12 +408,6 @@
     }
 
     @media (max-width: 700px) {
-      .page-sivakov .way-map__meta .btn,
-      .page-sivakov .way-routes__btn {
-        width: 100%;
-        flex-basis: 100%;
-      }
-
       .page-sivakov .sb-lightbox {
         padding: 56px 12px calc(var(--thumb-bar-space) + 62px);
       }
@@ -1056,21 +947,37 @@
             <p>Адрес, маршрут на Яндекс Картах, вывеска на фасаде и часы работы.</p>
           </div>
 
-          <div class="way-map reveal">
+          <div
+            class="way-map reveal"
+            data-route
+            data-lat="55.625704"
+            data-lon="38.010630"
+            data-from-lat="55.645317"
+            data-from-lon="38.007842"
+            data-from-label="от станции Малаховка"
+            data-place="https://yandex.ru/maps/org/sivakov_brothers/180922862983/"
+          >
             <div class="way-map__meta">
               <p class="way-map__address">Быковское ш., 48/4, п. г. т. Малаховка, этаж 2</p>
-              <a class="btn btn-gold mist-glow" id="wayMapOpen" href="https://yandex.ru/maps/org/sivakov_brothers/180922862983/?ll=38.010630%2C55.625704&amp;z=17" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a>
+              <p class="way-map__stats" data-route-stats aria-live="polite">Считаем маршрут…</p>
+              <p class="way-map__from" data-route-from>от станции Малаховка</p>
+              <div class="way-map__actions">
+                <a class="btn btn-gold mist-glow" data-route-open href="https://yandex.ru/maps/org/sivakov_brothers/180922862983/" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a>
+                <button type="button" class="way-map__geo" data-route-geo>От моего места</button>
+              </div>
               <div class="way-routes" role="group" aria-label="Способ пути">
                 <button type="button" class="way-routes__btn is-active" data-rtt="auto" aria-pressed="true">На машине</button>
+                <button type="button" class="way-routes__btn" data-rtt="mt" aria-pressed="false">Общественным транспортом</button>
                 <button type="button" class="way-routes__btn" data-rtt="pd" aria-pressed="false">Пешком</button>
-                <button type="button" class="way-routes__btn" data-rtt="mt" aria-pressed="false">На общественном транспорте</button>
               </div>
             </div>
             <div class="way-map__frame">
+              <div class="way-map__canvas" data-route-map role="region" aria-label="Маршрут до бильярдного клуба Sivakov Brothers"></div>
               <iframe
-                id="wayMapFrame"
+                class="way-map__fallback"
+                data-route-fallback
                 title="Маршрут до бильярдного клуба Sivakov Brothers на Яндекс Картах"
-                src="https://yandex.ru/map-widget/v1/?ll=38.010630%2C55.625704&amp;z=16&amp;mode=routes&amp;rtext=~55.625704%2C38.010630&amp;rtt=auto"
+                hidden
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
               ></iframe>
@@ -1238,36 +1145,8 @@
   </div>
 
   <script src="main.js?v=20261212g" defer></script>
-  <script>
-    (function () {
-      var frame = document.getElementById("wayMapFrame");
-      var openLink = document.getElementById("wayMapOpen");
-      var buttons = document.querySelectorAll(".way-routes__btn");
-      if (!frame || !buttons.length) return;
-      var lat = "55.625704";
-      var lon = "38.010630";
-      var place = "https://yandex.ru/maps/org/sivakov_brothers/180922862983/";
-
-      function widgetSrc(rtt) {
-        return "https://yandex.ru/map-widget/v1/?ll=" + lon + "%2C" + lat + "&z=16&mode=routes&rtext=~" + lat + "%2C" + lon + "&rtt=" + rtt;
-      }
-
-      Array.prototype.forEach.call(buttons, function (btn) {
-        btn.addEventListener("click", function () {
-          var rtt = btn.getAttribute("data-rtt");
-          frame.src = widgetSrc(rtt);
-          Array.prototype.forEach.call(buttons, function (item) {
-            var on = item === btn;
-            item.classList.toggle("is-active", on);
-            item.setAttribute("aria-pressed", on ? "true" : "false");
-          });
-          if (openLink) {
-            openLink.href = place + "?ll=" + lon + "%2C" + lat + "&z=17&mode=routes&rtext=~" + lat + "%2C" + lon + "&rtt=" + rtt;
-          }
-        });
-      });
-    })();
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="club-route.js?v=20261212k"></script>
   <script>
     (function () {
       var showcase = document.getElementById("galleryShowcase");

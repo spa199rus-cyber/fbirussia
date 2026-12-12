@@ -25,7 +25,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/clubs/vada/hero-hall.webp" type="image/webp" fetchpriority="high" />
-  <link rel="stylesheet" href="styles.css?v=20261212h" />
+  <link rel="stylesheet" href="styles.css?v=20261212j" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     .page-vada #gallery,
     .page-vada #videos,
@@ -515,9 +516,9 @@
             <h1 id="heroTitle">Бильярдный клуб VADA</h1>
             <p class="hero-panel__subtitle">Бульвар Веласкеса, 3, корп. 1 · 2 этаж</p>
             <p class="hero-panel__lead">
-              Камерный зал рядом с домом: четыре стола русского бильярда, стол американского пула,
-              бар и спокойный вечер без лишнего шума.
+              Камерный зал рядом с домом, 4 стола русский бильярд, стол американского пула, бар, спокойный вечер без лишнего шума.
             </p>
+            <p class="hero-panel__price">Русский бильярд — 1&nbsp;000&nbsp;руб. · Американский пул — 800&nbsp;руб.</p>
             <ul class="hero-facts">
               <li>4 стола русского бильярда</li>
               <li>1 стол пула</li>
@@ -525,7 +526,6 @@
             </ul>
             <div class="hero-panel__actions">
               <a href="tel:+79169977273" class="btn btn-gold mist-glow">Забронировать стол</a>
-              <a href="#info" class="btn btn-gold-outline mist-glow">Условия и цены</a>
             </div>
           </div>
 
@@ -549,9 +549,8 @@
     <section class="section" id="hall" aria-labelledby="hallTitle">
       <div class="container section-content">
         <div class="section-head reveal">
-          <div class="section-kicker">Зал</div>
-          <h2 id="hallTitle">Столы, лаунж и вечер в клубе</h2>
-          <p>Зелёное сукно, лампы над столами и камерный зал на втором этаже испанских кварталов.</p>
+          <div class="section-kicker">О клубе</div>
+          <h2 id="hallTitle">Клуб Vada</h2>
         </div>
         <div class="club-gallery">
           <figure class="club-shot mist-glow reveal">
@@ -570,9 +569,8 @@
               </picture>
             </div>
             <figcaption>
-              <div class="section-kicker">Русский бильярд</div>
-              <div class="club-shot__title">Игра за столом</div>
-              <p class="club-shot__text">Четыре стола пирамиды — для вечерней партии и плотной игры на счёт.</p>
+              <div class="club-shot__title">Русский бильярд</div>
+              <p class="club-shot__text">Четыре двенадцатифутовых стола для русского бильярда.</p>
             </figcaption>
           </figure>
           <figure class="club-shot mist-glow reveal">
@@ -590,9 +588,8 @@
               </picture>
             </div>
             <figcaption>
-              <div class="section-kicker">Пул</div>
-              <div class="club-shot__title">Лаунж и стол пула</div>
-              <p class="club-shot__text">Отдельный стол американского пула, мягкий свет и место для компании.</p>
+              <div class="club-shot__title">Американский пул</div>
+              <p class="club-shot__text">Отдельный стол американского пула.</p>
             </figcaption>
           </figure>
           <figure class="club-shot mist-glow reveal">
@@ -611,9 +608,8 @@
               </picture>
             </div>
             <figcaption>
-              <div class="section-kicker">Турниры клуба</div>
-              <div class="club-shot__title">Награды на сукне</div>
-              <p class="club-shot__text">Дипломы и призы сезонных марафонов раскладывают прямо на игровом столе.</p>
+              <div class="club-shot__title">Соревнования в клубе</div>
+              <p class="club-shot__text">В клубе регулярно проводятся соревнования по бильярду.</p>
             </figcaption>
           </figure>
         </div>
@@ -622,8 +618,8 @@
 
     <section class="section" id="about" aria-labelledby="aboutTitle">
       <div class="container section-content">
-        <div class="section-head reveal">
-          <div class="section-kicker">О клубе VADA</div>
+        <div class="section-head vada-about reveal">
+          <h2 id="aboutTitle" class="vada-about__kicker">О клубе VADA</h2>
           <picture class="brand-block">
             <source srcset="assets/clubs/vada/Logog-VADA.webp" type="image/webp" />
             <img
@@ -636,18 +632,14 @@
               decoding="async"
             />
           </picture>
-          <h2 id="aboutTitle">Камерный клуб русского бильярда рядом с домом</h2>
-          <p>
-            VADA — камерный бильярдный клуб в Коммунарке (ЖК «Испанские кварталы», бульвар Веласкеса, 3, корп. 1, 2 этаж),
-            куда приходят за спокойным вечером с друзьями, вдумчивой партией в русский бильярд и живым клубным азартом
-            без лишнего пафоса и суеты. Здесь комфортно и тем, кто берёт кий после работы рядом с домом, и тем, кто любит
-            плотную игру на счёт и турнирную борьбу.
-          </p>
-          <p>
-            В зале собраны 4 стола русского бильярда и 1 стол американского пула — можно выбрать классическую позиционную
-            игру или более лёгкий формат для компании. Вечерняя обстановка располагает к общению: в клубе есть бар
-            с напитками и закусками, а на экранах идут спортивные трансляции.
-          </p>
+          <div class="vada-about__text">
+            <p>
+              Четыре стола русского бильярда и один стол американского пула. В баре — напитки и закуски, на экранах идут спортивные трансляции.
+            </p>
+            <p>
+              Регулярные турниры, классная компания и приятная атмосфера — вечер, в который хочется вернуться.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -917,8 +909,8 @@
           <h2 id="infoTitle">Игра, атмосфера и актуальные тарифы</h2>
           <p>
             В клубе VADA можно выбрать русский бильярд или американский пул, остаться после партии у бара и следить
-            за спортивными трансляциями. Актуальные цены на аренду стола и бар уточняйте по телефону — администратор
-            подскажет свободные слоты и формат вечера.
+            за спортивными трансляциями. Русский бильярд — 1&nbsp;000&nbsp;руб., американский пул — 800&nbsp;руб.
+            Свободный стол администратор подскажет по телефону.
           </p>
         </div>
 
@@ -936,19 +928,56 @@
           <article class="glass-card reveal">
             <div class="org-role">Тарифы</div>
             <h3 class="org-name">Актуальные цены</h3>
-            <p>
-              Стоимость часа игры зависит от времени суток и формата. Чтобы не публиковать устаревшие цифры,
-              актуальный прайс сообщаем при звонке.
-            </p>
-            <a href="tel:+79169977273" class="btn btn-gold mist-glow contact-cta">Узнать цены по телефону</a>
+            <ul class="t-list">
+              <li><span>Русский бильярд</span><span>1&nbsp;000&nbsp;руб.</span></li>
+              <li><span>Американский пул</span><span>800&nbsp;руб.</span></li>
+            </ul>
+            <a href="tel:+79169977273" class="btn btn-gold mist-glow contact-cta">Забронировать стол</a>
           </article>
         </div>
 
         <div class="way-block" id="way">
           <div class="section-head reveal">
             <div class="section-kicker">Маршрут</div>
-            <h2>Как найти и как пройти в клуб</h2>
-            <p>Коммунарка, ЖК «Испанские кварталы»: адрес, ориентир, путь на второй этаж и часы зала.</p>
+            <h2>Как пройти</h2>
+            <p>бульвар Веласкеса, 3, корп. 1. Линия пути, время и расстояние — на машине, транспортом или пешком.</p>
+          </div>
+
+          <div
+            class="way-map reveal"
+            data-route
+            data-lat="55.592792"
+            data-lon="37.45728"
+            data-from-lat="55.585785"
+            data-from-lon="37.433228"
+            data-from-label="от метро «Прокшино»"
+            data-place="https://yandex.ru/maps/org/vada/160335725245/"
+          >
+            <div class="way-map__meta">
+              <p class="way-map__address">бульвар Веласкеса, 3, корп. 1</p>
+              <p class="way-map__stats" data-route-stats aria-live="polite">Считаем маршрут…</p>
+              <p class="way-map__from" data-route-from>от метро «Прокшино»</p>
+              <div class="way-map__actions">
+                <a class="btn btn-gold mist-glow" data-route-open href="https://yandex.ru/maps/org/vada/160335725245/" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a>
+                <button type="button" class="way-map__geo" data-route-geo>От моего места</button>
+              </div>
+              <div class="way-routes" role="group" aria-label="Способ пути">
+                <button type="button" class="way-routes__btn is-active" data-rtt="auto" aria-pressed="true">На машине</button>
+                <button type="button" class="way-routes__btn" data-rtt="mt" aria-pressed="false">Общественным транспортом</button>
+                <button type="button" class="way-routes__btn" data-rtt="pd" aria-pressed="false">Пешком</button>
+              </div>
+            </div>
+            <div class="way-map__frame">
+              <div class="way-map__canvas" data-route-map role="region" aria-label="Маршрут до бильярдного клуба VADA"></div>
+              <iframe
+                class="way-map__fallback"
+                data-route-fallback
+                title="Маршрут до бильярдного клуба VADA на Яндекс Картах"
+                hidden
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
           </div>
 
           <div class="way-grid">
@@ -1111,6 +1140,8 @@
 
   <script src="data/events-data.js?v=20261209g"></script>
   <script src="main.js?v=20261212g" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="club-route.js?v=20261212k"></script>
   <script>
     (function () {
       var showcase = document.getElementById("galleryShowcase");
