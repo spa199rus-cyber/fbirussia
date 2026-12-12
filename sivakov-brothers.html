@@ -423,9 +423,105 @@
       }
     }
 
+    .page-sivakov .sb-merch {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .page-sivakov .sb-merch__card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-width: 0;
+      max-width: 100%;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--color-ink);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+
+    .page-sivakov .sb-merch__card:hover {
+      border-color: var(--color-lime);
+      transform: translateY(-2px);
+    }
+
+    .page-sivakov .sb-merch__frame {
+      position: relative;
+      flex: 0 0 auto;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background: var(--color-graphite);
+    }
+
+    .page-sivakov .sb-merch__frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .page-sivakov .sb-merch__caption {
+      display: flex;
+      flex: 1 0 auto;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 108px;
+      padding: 14px 16px 16px;
+    }
+
+    .page-sivakov .sb-merch__label {
+      color: var(--color-lime);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .page-sivakov .sb-merch__title {
+      margin: 0;
+      color: var(--color-white);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .page-sivakov .sb-merch__text {
+      margin: 0;
+      min-height: 2.8em;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 720px) {
+      .page-sivakov .sb-merch {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .page-sivakov .sb-panel.is-open {
         animation: none;
+      }
+
+      .page-sivakov .sb-merch__card {
+        transition: none;
+      }
+
+      .page-sivakov .sb-merch__card:hover {
+        transform: none;
       }
     }
   </style>
@@ -653,6 +749,69 @@
             <figcaption>
               <div class="club-shot__title">Турниры клуба</div>
               <p class="club-shot__text">В бильярдном клубе Сиваков Brothers регулярно проводятся различные соревнования по бильярду.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="merch" aria-labelledby="merchTitle">
+      <div class="container section-content">
+        <div class="section-head reveal">
+          <div class="section-kicker">Коллекция</div>
+          <h2 id="merchTitle">Мерч клуба</h2>
+          <p>Бейсболка, поло и верхний слой Sivakov Brothers — чёрная форма с золотой вышивкой.</p>
+        </div>
+        <div class="sb-merch">
+          <figure class="sb-merch__card reveal">
+            <div class="sb-merch__frame">
+              <img
+                src="./assets/clubs/sivakov-brothers/kepka.png"
+                alt="Чёрная бейсболка Sivakov Brothers с золотой вышивкой и монограммой SB"
+                width="1536"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="sb-merch__caption">
+              <div class="sb-merch__label">Кепка</div>
+              <div class="sb-merch__title">Бейсболка</div>
+              <p class="sb-merch__text">Чёрный хлопок, золотая вышивка и монограмма SB.</p>
+            </figcaption>
+          </figure>
+          <figure class="sb-merch__card reveal">
+            <div class="sb-merch__frame">
+              <img
+                src="./assets/clubs/sivakov-brothers/polo.png"
+                alt="Чёрная футболка поло Sivakov Brothers с золотой каймой и эмблемой клуба"
+                width="1536"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="sb-merch__caption">
+              <div class="sb-merch__label">Поло</div>
+              <div class="sb-merch__title">Футболка поло</div>
+              <p class="sb-merch__text">Чёрное поло с золотой каймой и эмблемой клуба.</p>
+            </figcaption>
+          </figure>
+          <figure class="sb-merch__card reveal">
+            <div class="sb-merch__frame">
+              <img
+                src="./assets/clubs/sivakov-brothers/kurtka.jpeg"
+                alt="Чёрный бомбер Sivakov Brothers с золотой вышивкой и монограммой SB"
+                width="1248"
+                height="832"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="sb-merch__caption">
+              <div class="sb-merch__label">Верхний слой</div>
+              <div class="sb-merch__title">Бомбер</div>
+              <p class="sb-merch__text">Чёрный бомбер с золотой вышивкой и монограммой SB.</p>
             </figcaption>
           </figure>
         </div>
