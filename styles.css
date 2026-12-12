@@ -2536,8 +2536,21 @@ a.rank-row:focus-visible {
   object-position: center 42%;
 }
 
+.page-sivakov .hero-panel h1 {
+  max-width: none;
+  font-size: clamp(1.45rem, 2.15vw, 2.05rem);
+  line-height: 1.08;
+}
+
+.page-sivakov .hero-panel__subtitle,
+.page-sivakov .hero-panel__price {
+  max-width: none;
+  line-height: 1.35;
+}
+
 .page-sivakov .hero-panel__photo--hall {
-  object-position: center 30%;
+  /* вывеска и арка шаров, без урны и плитки внизу кадра */
+  object-position: 40% 8%;
 }
 
 .hero-facts {
