@@ -514,16 +514,16 @@ if (contactForm) {
    ========================================================= */
 function buildAvatarHtml(player) {
   const initials = escapeHtml(getInitials(player.name));
-  if (player.photo) {
-    return `<img class="rank-row__avatar" src="${escapeHtml(player.photo)}" alt="" width="80" height="80" loading="lazy" data-initials="${initials}" />`;
-  }
-  return `<div class="rank-row__avatar rank-row__avatar--placeholder" aria-hidden="true">${initials}</div>`;
+  const inner = player.photo
+    ? `<img class="rank-row__avatar" src="${escapeHtml(player.photo)}" alt="" width="80" height="80" loading="lazy" data-initials="${initials}" />`
+    : `<span class="rank-row__avatar rank-row__avatar--placeholder" aria-hidden="true">${initials}</span>`;
+  return `<span class="rank-row__avatar-frame">${inner}</span>`;
 }
 
 function bindAvatarFallbacks(root) {
   root.querySelectorAll("img.rank-row__avatar[data-initials]").forEach((img) => {
     img.addEventListener("error", () => {
-      const placeholder = document.createElement("div");
+      const placeholder = document.createElement("span");
       placeholder.className = "rank-row__avatar rank-row__avatar--placeholder";
       placeholder.setAttribute("aria-hidden", "true");
       placeholder.textContent = img.getAttribute("data-initials") || "?";
