@@ -577,13 +577,14 @@ main,
 
 .header-bar {
   pointer-events: auto;
+  position: relative;
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 28px;
+  justify-content: space-between;
+  gap: 16px;
   min-height: 0;
   padding: 12px 24px;
   border-radius: 0;
@@ -719,15 +720,19 @@ main,
 }
 
 .nav-desktop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex: 1 1 auto;
-  width: auto;
+  justify-content: center;
+  gap: 18px;
+  flex: 0 0 auto;
+  width: max-content;
   min-width: 0;
   flex-wrap: nowrap;
-  align-self: center;
+  z-index: 2;
 }
 
 .nav-desktop > a,
@@ -2113,6 +2118,16 @@ a.rank-row:focus-visible {
    RESPONSIVE
    ========================================================= */
 @media (max-width: 1100px) {
+  .nav-desktop {
+    gap: 12px;
+  }
+
+  .nav-desktop > a,
+  .nav-drop__toggle {
+    font-size: 0.72rem;
+    letter-spacing: 0.045em;
+  }
+
   .hero-top {
     grid-template-columns: 1fr;
   }
@@ -3552,6 +3567,134 @@ body:has(#mobileNav:not([hidden])) .thumb-bar {
   .rank-row:focus-visible::after {
     transform: translate3d(0, 8px, 0) scaleX(1) scaleY(0.85) !important;
     opacity: calc(var(--mist-intensity) * 0.7);
+  }
+}
+
+/* Клуб в шапке: миниатюра герба и имя клуба, без эмблемы федерации */
+.page-vada .brand picture,
+.page-sivakov .brand picture {
+  display: block;
+  flex-shrink: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+}
+
+.page-vada .brand picture,
+.page-vada .brand-logo--club {
+  width: 72px;
+  height: 46px;
+  padding: 0;
+  object-fit: contain;
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+}
+
+.page-sivakov .brand picture,
+.page-sivakov .brand-logo--club {
+  width: 80px;
+  height: 46px;
+  padding: 0;
+  object-fit: contain;
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+}
+
+.page-club .brand picture img {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+}
+
+.brand-text--club .brand-text__name {
+  display: block;
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-shadow: 0 1px 10px rgba(1, 2, 3, 0.9);
+}
+
+.page-sivakov .brand-text--club .brand-text__name {
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+}
+
+.site-header.is-scrolled .page-vada .brand picture,
+.site-header.is-scrolled .page-vada .brand-logo--club,
+.site-header.is-scrolled .page-sivakov .brand picture,
+.site-header.is-scrolled .page-sivakov .brand-logo--club {
+  padding: 0;
+  object-fit: contain;
+  filter: none;
+  box-shadow: none;
+}
+
+.site-header.is-scrolled .page-vada .brand picture,
+.site-header.is-scrolled .page-vada .brand-logo--club {
+  width: 56px;
+  height: 36px;
+}
+
+.site-header.is-scrolled .page-sivakov .brand picture,
+.site-header.is-scrolled .page-sivakov .brand-logo--club {
+  width: 62px;
+  height: 36px;
+}
+
+@media (max-width: 640px) {
+  .page-vada .brand picture,
+  .page-vada .brand-logo--club {
+    width: 60px;
+    height: 38px;
+    padding: 0;
+  }
+
+  .page-sivakov .brand picture,
+  .page-sivakov .brand-logo--club {
+    width: 64px;
+    height: 36px;
+    padding: 0;
+  }
+
+  .brand-text--club .brand-text__name {
+    font-size: 0.92rem;
+  }
+
+  .page-sivakov .brand-text--club .brand-text__name {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .page-vada .brand picture,
+  .page-vada .brand-logo--club,
+  .page-sivakov .brand picture,
+  .page-sivakov .brand-logo--club {
+    width: 52px;
+    height: 32px;
+    padding: 0;
+    object-fit: contain;
+    filter: none;
+    box-shadow: none;
+  }
+
+  .page-vada .brand-text--club .brand-text__name {
+    font-size: 0.82rem;
+  }
+
+  .page-sivakov .brand-text--club .brand-text__name {
+    font-size: 0.68rem;
   }
 }
 
