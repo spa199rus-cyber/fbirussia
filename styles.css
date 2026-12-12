@@ -4141,22 +4141,6 @@ body:has(#mobileNav:not([hidden])) .thumb-bar {
   text-shadow: 0 1px 10px rgba(1, 2, 3, 0.9);
 }
 
-.page-vada .brand-text--club {
-  flex-shrink: 0;
-}
-
-.page-vada .brand-wordmark {
-  display: block;
-  height: 60px;
-  width: auto;
-  max-width: none;
-  aspect-ratio: 1251 / 479;
-  object-fit: contain;
-  object-position: left center;
-  flex-shrink: 0;
-  background: transparent;
-}
-
 .page-sivakov .brand-text--club .brand-text__name {
   font-size: 0.92rem;
   letter-spacing: 0.01em;
@@ -4206,10 +4190,6 @@ body:has(#mobileNav:not([hidden])) .thumb-bar {
     font-size: 0.92rem;
   }
 
-  .page-vada .brand-wordmark {
-    height: 56px;
-  }
-
   .page-sivakov .brand-text--club .brand-text__name {
     font-size: 0.78rem;
   }
@@ -4228,10 +4208,6 @@ body:has(#mobileNav:not([hidden])) .thumb-bar {
     object-fit: contain;
     filter: none;
     box-shadow: none;
-  }
-
-  .page-vada .brand-wordmark {
-    height: 44px;
   }
 
   .page-vada .brand-text--club .brand-text__name {
