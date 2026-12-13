@@ -71,6 +71,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-offset) + 12px);
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -83,6 +85,7 @@ body {
   -webkit-font-smoothing: antialiased;
   position: relative;
   overflow-x: hidden;
+  max-width: 100%;
 }
 
 body.modal-open {
@@ -181,6 +184,56 @@ main,
 .site-footer {
   position: relative;
   z-index: 2;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.page-club,
+.page-club main,
+.page-club .container,
+.page-club .site-header,
+.page-club .nav-mobile,
+.page-club .site-footer,
+.page-club .section,
+.page-club .section-content,
+.page-club .hero-screen,
+.page-club .hero-screen__inner,
+.page-club .hero-panel,
+.page-club .hero-panel__copy,
+.page-club .hero-panel__media,
+.page-club .way-block,
+.page-club .way-map,
+.page-club .way-map__frame,
+.page-club .way-map__meta,
+.page-club .way-map__actions,
+.page-club .glass-card,
+.page-club .club-merch,
+.page-club .club-merch__card,
+.page-club .club-ad,
+.page-club .club-ad__grid,
+.page-club .club-ad__card,
+.page-club .club-ad__bar,
+.page-club .club-ad__channels,
+.page-club .review-block,
+.page-club .review-grid,
+.page-club .review-card,
+.page-club .fbi-plaque,
+.page-club .footer-stack,
+.page-club .footer-inner,
+.page-club .footer-partners,
+.page-club .footer-partner,
+.page-club .footer-brand,
+.page-club .thumb-bar,
+.page-club .modal,
+.page-club .social-row,
+.page-club .grid-2,
+.page-club .way-grid {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.page-club .thumb-bar {
+  max-width: 100%;
 }
 
 .modal-backdrop {
@@ -1960,6 +2013,42 @@ a.rank-row:focus-visible {
   object-fit: contain;
 }
 
+.page-vada .footer-partner picture,
+.page-vada .footer-partner img {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.page-sivakov .footer-partner picture,
+.page-sivakov .footer-partner img {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 44px;
+  object-fit: contain;
+}
+
+@media (max-width: 390px) {
+  .page-sivakov .footer-partner picture,
+  .page-sivakov .footer-partner img {
+    flex: 0 0 68px;
+    width: 68px;
+    height: 42px;
+  }
+}
+
+.site-footer .fbi-plaque {
+  margin-bottom: 18px;
+}
+
+.footer-club-social {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 18px;
+  box-sizing: border-box;
+}
+
 .footer-partner span {
   min-width: 0;
   color: var(--text-secondary);
@@ -3418,16 +3507,13 @@ body:has(#mobileNav:not([hidden])) .thumb-bar {
   color: var(--color-white);
 }
 
-.way-map .leaflet-control-attribution {
-  max-width: calc(100% - 12px);
-  background: rgba(16, 17, 20, 0.82);
-  color: rgba(255, 255, 255, 0.55);
-  font-size: 10px;
-  line-height: 1.3;
-}
-
-.way-map .leaflet-control-attribution a {
-  color: var(--color-lime);
+.way-map .leaflet-control-attribution,
+.way-map .leaflet-control-attribution a,
+.way-map [class*="copyright"],
+.way-map [class*="copyrights"],
+.way-map [class*="map-copyrights"] {
+  display: none !important;
+  max-width: 100%;
 }
 
 .page-vada .leaflet-control-attribution svg,
@@ -3624,9 +3710,10 @@ body:has(#mobileNav:not([hidden])) .thumb-bar {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 168px));
   justify-content: start;
   gap: 10px;
-  width: max-content;
+  width: 100%;
   max-width: 100%;
   min-width: 0;
+  box-sizing: border-box;
 }
 
 .social-link {
@@ -4130,20 +4217,43 @@ body:has(#mobileNav:not([hidden])) .thumb-bar {
   filter: none;
 }
 
+.page-club .brand-text--club {
+  justify-content: center;
+  gap: 0;
+  height: 46px;
+  max-height: 46px;
+  overflow: hidden;
+}
+
 .brand-text--club .brand-text__name {
   display: block;
   color: var(--color-white);
   font-weight: 700;
-  font-size: 1.02rem;
-  letter-spacing: 0.04em;
-  line-height: 1.1;
+  letter-spacing: 0.02em;
   white-space: nowrap;
   text-shadow: 0 1px 10px rgba(1, 2, 3, 0.9);
 }
 
+.page-vada .brand-text--club .brand-text__name {
+  font-size: 11px;
+  line-height: 13px;
+}
+
+.page-vada .brand-text--club .brand-text__name:last-child {
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+}
+
 .page-sivakov .brand-text--club .brand-text__name {
-  font-size: 0.92rem;
+  font-size: 13px;
+  line-height: 16px;
   letter-spacing: 0.01em;
+}
+
+.page-sivakov .brand-text--club .brand-text__name:last-child {
+  font-size: 15px;
+  line-height: 18px;
 }
 
 .page-vada .site-header.is-scrolled .brand picture,
@@ -4186,12 +4296,34 @@ body:has(#mobileNav:not([hidden])) .thumb-bar {
     padding: 0;
   }
 
-  .brand-text--club .brand-text__name {
-    font-size: 0.92rem;
+  .page-club .brand-text--club {
+    height: 38px;
+    max-height: 38px;
+  }
+
+  .page-sivakov .brand-text--club {
+    height: 36px;
+    max-height: 36px;
+  }
+
+  .page-vada .brand-text--club .brand-text__name {
+    font-size: 9px;
+    line-height: 11px;
+  }
+
+  .page-vada .brand-text--club .brand-text__name:last-child {
+    font-size: 12px;
+    line-height: 14px;
   }
 
   .page-sivakov .brand-text--club .brand-text__name {
-    font-size: 0.78rem;
+    font-size: 11px;
+    line-height: 13px;
+  }
+
+  .page-sivakov .brand-text--club .brand-text__name:last-child {
+    font-size: 12px;
+    line-height: 14px;
   }
 }
 
@@ -4210,12 +4342,26 @@ body:has(#mobileNav:not([hidden])) .thumb-bar {
     box-shadow: none;
   }
 
-  .page-vada .brand-text--club .brand-text__name {
-    font-size: 0.82rem;
+  .page-club .brand-text--club,
+  .page-sivakov .brand-text--club {
+    height: 32px;
+    max-height: 32px;
   }
 
-  .page-sivakov .brand-text--club .brand-text__name {
-    font-size: 0.68rem;
+  .page-vada .brand-text--club .brand-text__name {
+    font-size: 8px;
+    line-height: 9px;
+  }
+
+  .page-vada .brand-text--club .brand-text__name:last-child {
+    font-size: 10px;
+    line-height: 12px;
+  }
+
+  .page-sivakov .brand-text--club .brand-text__name,
+  .page-sivakov .brand-text--club .brand-text__name:last-child {
+    font-size: 10px;
+    line-height: 12px;
   }
 }
 

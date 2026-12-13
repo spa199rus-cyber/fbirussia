@@ -155,45 +155,21 @@
       if (!on && map) map.invalidateSize();
     }
 
-    function stripAttributionIcons() {
-      var box = canvas.querySelector(".leaflet-control-attribution");
-      if (!box) return;
-      var icons = box.querySelectorAll("svg, img, .leaflet-attribution-flag");
-      for (var i = 0; i < icons.length; i++) {
-        if (icons[i].parentNode) icons[i].parentNode.removeChild(icons[i]);
-      }
-    }
-
     function ensureMap() {
       if (map || !window.L) return;
       map = L.map(canvas, {
         scrollWheelZoom: false,
         zoomControl: true,
-        attributionControl: true
+        attributionControl: false
       }).setView([dest.lat, dest.lon], 14);
-      if (map.attributionControl && map.attributionControl.setPrefix) {
-        map.attributionControl.setPrefix(
-          '<a href="https://leafletjs.com" title="A JavaScript library for interactive maps">Leaflet</a>'
-        );
-      }
-      stripAttributionIcons();
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-        maxZoom: 16,
-        attribution: '&copy; Esri, OpenStreetMap'
-      }).addTo(map);
-      map.createPane("labels");
-      map.getPane("labels").style.zIndex = "350";
-      map.getPane("labels").style.pointerEvents = "none";
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
-        maxZoom: 16,
-        pane: "labels"
+      L.tileLayer("https://core-renderer-tiles.maps.yandex.net/tiles?l=map&x={x}&y={y}&z={z}&scale=1&lang=ru_RU&projection=web_mercator", {
+        maxZoom: 16
       }).addTo(map);
       endMark = L.marker([dest.lat, dest.lon], {
         icon: L.divIcon({ className: "way-pin way-pin--end", iconSize: [16, 16], iconAnchor: [8, 8] }),
         keyboard: false,
         title: "Клуб"
       }).addTo(map);
-      stripAttributionIcons();
     }
 
     function draw(points) {
