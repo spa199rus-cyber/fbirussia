@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/clubs/vada/hero-hall.webp" type="image/webp" fetchpriority="high" />
-  <link rel="stylesheet" href="styles.css?v=20261213club1" />
+  <link rel="stylesheet" href="styles.css?v=20261213col1" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     .page-vada #gallery,
@@ -1066,35 +1066,35 @@
 
   <footer class="site-footer">
     <div class="container footer-stack">
-      <aside class="fbi-plaque reveal" aria-label="Федерация бильярдного искусства">
-        <img
-          src="assets/img/logos/electric.lime.svg"
-          alt="Эмблема Федерации бильярдного искусства"
-          class="fbi-plaque__logo fbi-mark"
-          width="72"
-          height="72"
-          loading="lazy"
-          decoding="async"
-        />
-        <div class="fbi-plaque__copy">
-          <div class="section-kicker">Площадка партнёра</div>
-          <h2>Федерация бильярдного искусства</h2>
-          <p>На столах VADA идут рейтинговые турниры ФБИ. Положения, общий рейтинг игроков и единый регламент — на сайте федерации.</p>
-        </div>
-        <div class="fbi-plaque__actions">
-          <a href="index.html#ranking" class="btn btn-gold-outline btn-sm">Рейтинг</a>
-          <a href="index.html#tournaments" class="btn btn-gold-outline btn-sm">Турниры</a>
-          <button type="button" class="btn btn-gold btn-sm" data-open-modal="contactModal" data-role="player">Написать в ФБИ</button>
-        </div>
-      </aside>
-      <div class="footer-partners">
-        <span class="footer-partners__label">Партнёры</span>
+      <div class="footer-partners" aria-labelledby="partnersTitle">
+        <h2 class="footer-partners__label" id="partnersTitle">Партнёры</h2>
+        <a class="footer-partner" href="https://fbirussia.ru/">
+          <span class="footer-partner__mark">
+            <img
+              src="assets/img/logos/electric.lime.svg"
+              alt=""
+              width="72"
+              height="72"
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <span class="footer-partner__copy">
+            <strong>Федерация бильярдного искусства</strong>
+            <small>Рейтинг и турниры</small>
+          </span>
+        </a>
         <a class="footer-partner" href="https://клубштурм.рф/" target="_blank" rel="noopener noreferrer">
-          <picture>
-            <source srcset="assets/partners/shturm-logo.webp" type="image/webp" />
-            <img src="assets/partners/shturm-logo.png" alt="" width="64" height="44" loading="lazy" decoding="async" />
-          </picture>
-          <span>Клуб единоборств «ШТУРМ» — официальный партнёр</span>
+          <span class="footer-partner__mark">
+            <picture>
+              <source srcset="assets/partners/shturm-logo.webp" type="image/webp" />
+              <img src="assets/partners/shturm-logo.png" alt="" width="72" height="72" loading="lazy" decoding="async" />
+            </picture>
+          </span>
+          <span class="footer-partner__copy">
+            <strong>Клуб единоборств «ШТУРМ»</strong>
+            <small>Официальный партнёр</small>
+          </span>
         </a>
       </div>
       <div class="social-row social-row--club footer-club-social" aria-label="Соцсети клуба VADA">
