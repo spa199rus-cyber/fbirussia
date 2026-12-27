@@ -180,15 +180,16 @@
       if (line) map.removeLayer(line);
       if (startMark) map.removeLayer(startMark);
       var dash = mode === "pd" ? "3 9" : mode === "mt" ? "1 8" : "12 10";
+      var routeColor = (getComputedStyle(document.body).getPropertyValue("--color-lime") || "").trim() || "#C6F000";
       track = L.polyline(points, {
-        color: "#C6F000",
+        color: routeColor,
         weight: 12,
         opacity: 0.22,
         lineCap: "round",
         lineJoin: "round"
       }).addTo(map);
       line = L.polyline(points, {
-        color: "#C6F000",
+        color: routeColor,
         weight: 4,
         opacity: 1,
         dashArray: dash,
